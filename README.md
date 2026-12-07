@@ -31,3 +31,6 @@ Dual host SD card PCB designed to be controlled by RP2040 MCU over ethernet to a
 
 ## v2.1
 Order-ready 110 mm flex SD gerbers, EasyEDA ProDoc, and stiffener ordering notes are in `v2.1/flex-sd-110mm/`.
+
+## v3
+Work in progress on the `v3` branch, under `hardware/v3/`. The design splits into an AC board and an SD MCU board. 120 V North America only. Hardware only in this repo.
