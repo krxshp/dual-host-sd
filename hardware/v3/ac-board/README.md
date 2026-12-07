@@ -23,7 +23,7 @@ KiCad 10 project for the Dual-Host SD v3 AC / mains board. 120 V North America o
 ## Files in this folder
 
 - `ac-board.kicad_sch` — Complete v3 AC board schematic (0 ERC errors, 0 warnings).
-- `ac-board.kicad_pcb` — 145 x 90 mm 2-layer 2 oz board with all 119 footprints placed, priority high-current AC mains tracks, SELV ground plane, SELV power rails, and isolated SELV signals routed (0 DRC violations; mains-side logic/meter/fast-trip signals remain for final routing).
+- `ac-board.kicad_pcb` — 145 x 90 mm 2-layer 2 oz board with all 122 footprints placed and 100% routed (0 DRC errors/warnings, 0 unconnected items, 0 schematic parity issues).
 - `ac-board.kicad_pro` & `ac-board.kicad_dru` — Project settings, net classes, and 120 VAC PD2 / reinforced isolation DRC rules.
 - `lib/dhsd_v3_ac.kicad_sym` & `lib/dhsd_v3_ac.pretty/` — Local symbol and footprint libraries (registered via `sym-lib-table` and `fp-lib-table`).
 - `renders/` — Exported schematic PDF/SVG, front/back PCB SVG/PDF plots, and top/bottom 3D PNG renders.

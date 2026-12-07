@@ -715,7 +715,7 @@
 				)
 			)
 		)
-		(property "Footprint" "dhsd_v3_ac:SSOP-10_3.9x4.9mm_P0.635mm_BL0942"
+		(property "Footprint" "Package_SO:SSOP-10_3.9x4.9mm_P1.00mm"
 			(at 0 0 0)
 			(effects
 				(font

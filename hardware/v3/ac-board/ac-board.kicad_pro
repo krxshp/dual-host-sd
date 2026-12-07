@@ -287,6 +287,120 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.4,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Mains_L",
+        "pcb_color": "rgba(230, 50, 50, 0.902)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.5,
+        "tuning_profile": "",
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Mains_Logic",
+        "pcb_color": "rgba(230, 150, 40, 0.902)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.3,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Mains_N",
+        "pcb_color": "rgba(50, 120, 230, 0.902)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.5,
+        "tuning_profile": "",
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.5,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Mains_PE",
+        "pcb_color": "rgba(40, 170, 60, 0.902)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.5,
+        "tuning_profile": "",
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "SELV_Power",
+        "pcb_color": "rgba(170, 60, 220, 0.902)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.4,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "SELV_Signal",
+        "pcb_color": "rgba(40, 190, 210, 0.902)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -294,7 +408,324 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Mains_L",
+        "pattern": "/AC_L_IN"
+      },
+      {
+        "netclass": "Mains_L",
+        "pattern": "/AC_L_FUSED"
+      },
+      {
+        "netclass": "Mains_L",
+        "pattern": "/AC_L_RELAY"
+      },
+      {
+        "netclass": "Mains_L",
+        "pattern": "/OUTLET_L"
+      },
+      {
+        "netclass": "Mains_L",
+        "pattern": "/OPTO_MT2"
+      },
+      {
+        "netclass": "Mains_L",
+        "pattern": "/TRIAC_GATE"
+      },
+      {
+        "netclass": "Mains_L",
+        "pattern": "unconnected-(K1-Pad4)"
+      },
+      {
+        "netclass": "Mains_L",
+        "pattern": "unconnected-(U3-NC-Pad5)"
+      },
+      {
+        "netclass": "Mains_N",
+        "pattern": "/AC_N"
+      },
+      {
+        "netclass": "Mains_N",
+        "pattern": "/OUTLET_N"
+      },
+      {
+        "netclass": "Mains_PE",
+        "pattern": "/PE"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/+3V3_MAINS"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/+5V_MAINS"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/AMP_INN"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/AMP_INP"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/AMP_OUT"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/BL0942_RX"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/BL0942_TX"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/BL_IN"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/BL_IP"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/BL_VP"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/BTN_RESET"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/FAULT_N_M"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/GND_MAINS"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/I_PEAK"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/LED_GREEN"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/LED_RED"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/NRST"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/NTC_SENSE"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_TRIP"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OPTO_LED_A"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OSC32_IN"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OSC32_OUT"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OUTLET_REQ_M"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/RELAY_COIL_LO"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/RELAY_EN"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/SWCLK"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/SWDIO"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/TRIAC_EN"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/UART_AC_RX_M"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/UART_AC_TX_M"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/V_TRIP_REF"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "Net-(D4-A)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "Net-(D5-A)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "Net-(Q2-B)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "Net-(Q3-B)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "Net-(R2-Pad2)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "Net-(R3-Pad2)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "Net-(R4-Pad2)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "unconnected-(U1-NC-Pad4)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "unconnected-(U3-NC-Pad3)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "unconnected-(U4-CF1-Pad6)"
+      },
+      {
+        "netclass": "SELV_Power",
+        "pattern": "/+12V_RAW"
+      },
+      {
+        "netclass": "SELV_Power",
+        "pattern": "/+12V_FUSED"
+      },
+      {
+        "netclass": "SELV_Power",
+        "pattern": "/+5V_SELV"
+      },
+      {
+        "netclass": "SELV_Power",
+        "pattern": "/+3V3_SELV"
+      },
+      {
+        "netclass": "SELV_Power",
+        "pattern": "/+5V_MCU"
+      },
+      {
+        "netclass": "SELV_Power",
+        "pattern": "/VBUS_USBC"
+      },
+      {
+        "netclass": "SELV_Power",
+        "pattern": "/GND_SELV"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/BUCK5_SW"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/BUCK5_BST"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/BUCK33_SW"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/BUCK33_FB"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "Net-(R23-Pad2)"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/UART_AC_TX"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/UART_AC_RX"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/OUTLET_REQ"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/FAULT_N"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/HOST5V_EN"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/USBC5V_EN"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/ISET_MCU"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/ISET_USBC"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/USBC_CC1"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/USBC_CC2"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/USBC_DP"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/USBC_DN"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "unconnected-(J3-Pin_8-Pad8)"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "unconnected-(J4-SBU1-PadA8)"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "unconnected-(J4-SBU2-PadB8)"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
