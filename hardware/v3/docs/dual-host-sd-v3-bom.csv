@@ -71,16 +71,22 @@ SD MCU board,SD sharing,Mux 2:1 (PI3A27518),PI3A27518ZDEX,C3001682,TQFN-24(4x4),
 SD MCU board,SD sharing,USB card reader GL823K,GL823K-HCY04,C284879,SSOP-16-150mil,1,105405,0.3243,0.324,,
 SD MCU board,SD sharing,Reverse-blocking load switch TPS22917,TPS22917DBVR,C2681320,SOT-23-6,2,24130,0.2788,0.558,,
 SD MCU board,SD sharing,microSD socket (printer / farm card),JBL-102010052,C49441431,SMD,1,8915,0.0576,0.058,,"This is the printer's muxed card, kept. MCU cache is onboard eMMC, not this socket."
-SD MCU board,Storage,8 GB eMMC (onboard MCU cache; replaces the module TF card),8 GB eMMC (not chosen),n/a,n/a,1,n/a,4.00,4.00,estimate,"ESTIMATE, not a quote. Locked 7 Dec 2026: 8 GB onboard eMMC replaces the Waveshare module TF /cache slot. Pick the part at schematic time."
+SD MCU board,Storage,"8 GB eMMC, 3.3 V VCC and VCCQ, 4-bit cache",THGBMJG6C1LBAIL,C524518,FBGA-153 11.5x13,1,730,3.6131,3.613,,"Schematic pick 7 Dec 2026. Kioxia 8 GB eMMC 5.1, 3.3 V I/O, no 1.8 V switch. LCSC price at qty 100 from the 7 Dec listing."
 SD MCU board,SD sharing,Flex connector 8-pin 1 mm FPC,AFA07-S08FCA-00,C262714,"SMD,P=1mm,Surface Mount,Right Angle",1,39785,0.0937,0.094,,
 SD MCU board,SD sharing,"SD flex (110 mm, 2-layer ENIG, stiffeners)",SD flex PCB (ESTIMATE),,-,1,,3.0,3.000,,"ESTIMATE, not a quote. Flex pricing varies a lot with size and quantity"
-SD MCU board,Camera,"Camera FPC connector 15-pin 1 mm (placeholder, confirm pinout)",AFA07-S15FCA-00,C262721,"SMD,P=1mm,Surface Mount,Right Angle",1,6285,0.0957,0.096,,Camera connector not chosen: depends on the camera and the module breakout
+SD MCU board,Camera,"Camera FPC 15-pin 1 mm, Raspberry Pi CSI pinout",AFA07-S15FCA-00,C262721,"SMD,P=1mm,Surface Mount,Right Angle",1,6285,0.0957,0.096,,"Pinout written 7 Dec 2026: Raspberry Pi 15-pin CSI. Pin 11 is GPIO31 enable, pin 12 is GPIO34, pin 13 SCL GPIO30, pin 14 SDA GPIO29, pin 15 is 3.3 V."
 SD MCU board,Peripherals,Addressable LEDs WS2812B-2020,WS2812B-2020-V6,C52917434,SMD2020-4P,4,843185,0.0743,0.297,,
 SD MCU board,Peripherals,Blower header 4-pin,KF2510-4AGW-GW,C722747,"Through Hole,Right Angle,P=2.54mm",1,5540,0.0375,0.037,,
 SD MCU board,Peripherals,Servo header 3-pin,PZ254R-11-03P,C492411,"Through Hole,Right Angle,P=2.54mm",1,78020,0.0263,0.026,,
 SD MCU board,Peripherals,Blower driver MOSFET,AO3400A,C20917,SOT-23,1,446490,0.0595,0.059,,
 SD MCU board,Peripherals,Blower flyback diode SS34,SS34,C8678,SMA(DO-214AC),1,953180,0.0347,0.035,,
-SD MCU board,Fab,PCB 4-layer ~60x55 mm + SMT assembly,PCB + assembly (ESTIMATE),,-,1,,5.0,5.000,,"ESTIMATE not a quote: 4 layer, one side SMT, ~35 parts types"
+SD MCU board,Power,"3.3 V buck from the switched 5 V, one rail for the module and the board",TLV62569DBVR,C141836,SOT-23-5,1,297100,0.0515,0.052,,Same part as the AC board buck. 330k + 120k over 100k sets 3.3 V. Module VBAT is tied to this rail.
+SD MCU board,Power,3.3 V buck inductor 2.2 uH,CXP0530-2R2M-AG(2.2uh),C7461347,"SMD,5.7x5.2mm",1,2370,0.099,0.099,,
+SD MCU board,USB,USB series 22 ohm 0402 on D+ and D-,22 ohm 0402,,0402,2,,0.001,0.002,,Between GPIO26/GPIO27 and the GL823K
+SD MCU board,USB,USB ESD on the card-reader pair,USBLC6-2SC6,C7519,SOT-23-6,1,18830,0.1377,0.138,,
+SD MCU board,Peripherals,"WS2812 level shifter, 3.3 V in, 5 V out",SN74AHCT1G125DBVR,,SOT-23-5,1,,0.05,0.050,,LEDs run from 5 V. Confirm the in-stock SOT-23-5 at order time.
+SD MCU board,Ethernet,PHY ISET resistor 6.19 kohm 1 percent 0402,6.19k 1% 0402,,0402,1,,0.002,0.002,,Required by the IP101GRI
+SD MCU board,Fab,PCB 4-layer 132 x 106 mm + SMT assembly,PCB + assembly (ESTIMATE),,-,1,,8.0,8.000,,"ESTIMATE not a quote. Outline grew from 60 x 55 mm to fit the module, RJ45, eMMC, and SD path. Routing is not done."
 USB MCU board,MCU module,"Smaller ESP32-P4 module, P4-only (Waveshare ESP32-P4-Core class)",Waveshare ESP32-P4-Core (or similar),,module 24x20,1,,9.99,9.990,,"Retail price qty 1, not an LCSC part. Same module class as the SD MCU board. P4-ETH is prototyping only."
 USB MCU board,Ethernet,Ethernet PHY IP101GRI,IP101GRI,C910373,QFN-32-EP(4x4),1,257,1.2002,1.200,low stock,257 in stock: low
 USB MCU board,Ethernet,RJ45 jack with magnetics,HR911105A,C12074,Through Hole,1,72583,1.0195,1.020,,
