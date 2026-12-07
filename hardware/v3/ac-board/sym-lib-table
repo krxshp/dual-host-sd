@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "dhsd_v3_ac")(type "KiCad")(uri "${KIPRJMOD}/lib/dhsd_v3_ac.kicad_sym")(options "")(descr "DHSD v3 AC board local symbols"))
+)

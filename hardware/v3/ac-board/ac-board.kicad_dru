@@ -1,0 +1,46 @@
+(version 1)
+
+(rule "Reinforced_Mains_to_SELV"
+  (condition "(A.NetClass == 'Mains_L' || A.NetClass == 'Mains_N' || A.NetClass == 'Mains_PE' || A.NetClass == 'Mains_Logic') && (B.NetClass == 'SELV_Power' || B.NetClass == 'SELV_Signal')")
+  (constraint clearance (min 6.0mm))
+)
+
+(rule "Mains_L_to_N"
+  (condition "A.NetClass == 'Mains_L' && B.NetClass == 'Mains_N'")
+  (constraint clearance (min 2.5mm))
+)
+
+(rule "Mains_L_to_PE"
+  (condition "A.NetClass == 'Mains_L' && B.NetClass == 'Mains_PE'")
+  (constraint clearance (min 2.5mm))
+)
+
+(rule "Mains_N_to_PE"
+  (condition "A.NetClass == 'Mains_N' && B.NetClass == 'Mains_PE'")
+  (constraint clearance (min 2.5mm))
+)
+
+(rule "Mains_L_to_Logic"
+  (condition "A.NetClass == 'Mains_L' && B.NetClass == 'Mains_Logic' && A.Reference != 'R2'")
+  (constraint clearance (min 2.5mm))
+)
+
+(rule "Mains_L_Same_Phase_Switch"
+  (condition "A.NetClass == 'Mains_L' && B.NetClass == 'Mains_L'")
+  (constraint clearance (min 0.4mm))
+)
+
+(rule "Mains_N_Shunt"
+  (condition "A.NetClass == 'Mains_N' && B.NetClass == 'Mains_N'")
+  (constraint clearance (min 0.5mm))
+)
+
+(rule "Mains_N_to_Logic"
+  (condition "A.NetClass == 'Mains_N' && B.NetClass == 'Mains_Logic'")
+  (constraint clearance (min 0.3mm))
+)
+
+(rule "Mains_Edge_Clearance"
+  (condition "A.NetClass == 'Mains_L' || A.NetClass == 'Mains_N' || A.NetClass == 'Mains_PE'")
+  (constraint edge_clearance (min 1.5mm))
+)
