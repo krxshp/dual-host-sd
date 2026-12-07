@@ -28,3 +28,6 @@ Dual host SD card PCB designed to be controlled by RP2040 MCU over ethernet to a
 - Only one SD host connected at a time, RP2040-ETH must disconnect via the MUX before the printer powers on
 - Confirm stiffener thickness with your manufacturer for the flex PCB
 - North American 120 V mains path
+
+## v2.1
+Order-ready 110 mm flex SD gerbers, EasyEDA ProDoc, and stiffener ordering notes are in `v2.1/flex-sd-110mm/`.
