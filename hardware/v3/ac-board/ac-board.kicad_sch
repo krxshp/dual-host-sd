@@ -1,0 +1,22 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "688bc626-7f9f-430f-a20a-db279db8e875")
+	(paper "A3")
+	(title_block
+		(title "DHSD v3 AC board")
+		(date "2026-12-07")
+		(rev "0.1")
+		(company "Krish Patel")
+		(comment 1 "120 V North America only. Clearance and creepage at 120 V only.")
+		(comment 2 "Triac plus series backup relay. Outlet normally open, off at power-up.")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

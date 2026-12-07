@@ -1,1 +1,10 @@
 .DS_Store
+
+# KiCad
+*-backups/
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.kicad_prl
+fp-info-cache
+*.auto_saved_files*
+~$.*
