@@ -1,14 +1,18 @@
 # DHSD v3 SD MCU board
 
-KiCad 9 project for the Dual-Host SD v3 MCU board. No mains on this board. The schematic and the footprint placement are in this folder. Routing is the next pass: the ratsnest is still open on purpose.
+KiCad 9 project for the Dual-Host SD v3 MCU board. No mains on this board. The schematic, the footprints, and the routed board are in this folder.
 
-`gen_board.py` rebuilds the schematic, the project footprints, and the placement. Footprints that came from the v2.1 board (the 8-pin flex connector, the push-push microSD, and the WS2812B-2020 land) are copied from `v2.1/easyeda-json/` so the 110 mm flex still mates.
+`gen_board.py` rebuilds the schematic, the project footprints, and the placement. `route_board.py` routes the board on top of that. Footprints that came from the v2.1 board (the 8-pin flex connector, the push-push microSD, and the WS2812B-2020 land) are copied from `v2.1/easyeda-json/` so the 110 mm flex still mates.
 
 ## Board
 
-4-layer, 132 x 106 mm. The starting 60 x 55 mm outline was too small for the module, the RJ45, the eMMC, and the SD path. Inner 1 is the ground plane and inner 2 is the power plane once the board is routed. Clearance is 0.15 mm so the 0.5 mm-pitch mux can use its normal land pattern.
+4-layer, 80.0 x 65.5 mm. Parts sit on both sides. The RJ45 opens off the top edge.
 
-Nothing on the module is cut. USB D− is module pin 56 and USB D+ is pin 39, at opposite corners of the stamp. Full-speed USB does not need the length match of high-speed USB, and the traces go around the pins.
+The outline is set by three things stacked in Y and three in X. In Y, the RJ45 body is about 22 mm deep with its plug face on the board edge, the module sits under it, and the right-angle headers along the bottom are about 11 mm deep. In X, the 9-pin XH is on the left edge, the module is in the middle, and the microSD socket is on the right. Passives are on the back and do not grow the outline.
+
+Inner 1 is a solid ground plane. Inner 2 is a solid 3.3 V plane. Signals are on the outer layers. Clearance is 0.15 mm so the 0.5 mm-pitch mux can use its normal land pattern. Power vias are 0.42 mm with a 0.20 mm drill, which clears the eMMC ball pitch.
+
+Nothing on the module is cut. USB D− is module pin 56 and USB D+ is pin 39, at opposite corners of the stamp. The controlled pair is the run from the 22 Ω resistors to the GL823K: 0.20 mm traces, 0.15 mm gap, over the ground plane. Full-speed USB does not need the length match of high-speed USB. The eMMC CLK/CMD/DAT runs are 15.6 to 23.0 mm. The USB pair, that eMMC bus, and the ground and 3.3 V vias are routed. The rest of the ratsnest is still open.
 
 ## Power
 

@@ -2,7 +2,7 @@
 """Generate the DHSD v3 SD MCU schematic, footprints, and placement.
 
 Re-run from this directory: python3 gen_board.py
-KiCad 9. Placement only; routing is the next pass.
+KiCad 9. Routing is a second step: python3 route_board.py
 """
 
 from __future__ import annotations
@@ -1573,7 +1573,11 @@ def place_board():
     settings.m_TrackMinWidth = pcbnew.FromMM(0.15)
     settings.m_NetSettings.GetDefaultNetclass().SetClearance(pcbnew.FromMM(0.15))
     settings.m_CopperEdgeClearance = pcbnew.FromMM(0.5)
-    settings.m_MinHoleClearance = pcbnew.FromMM(0.25)
+    settings.m_HoleClearance = pcbnew.FromMM(0.2)
+    settings.m_MinThroughDrill = pcbnew.FromMM(0.2)
+    settings.m_ViasMinSize = pcbnew.FromMM(0.4)
+    settings.m_ViasMinAnnularWidth = pcbnew.FromMM(0.1)
+    settings.m_HoleToHoleMin = pcbnew.FromMM(0.25)
     tb = board.GetTitleBlock()
     tb.SetTitle("DHSD v3 SD MCU board")
     tb.SetDate("2026-12-07")
@@ -1589,29 +1593,17 @@ def place_board():
             nets[name] = item
         return nets[name]
 
-    for c in COMPS:
+    def load_fp(c):
         nick, fpname = c["footprint"].split(":", 1)
         libpath = lib_dir(nick)
-        try:
-            fp = pcbnew.FootprintLoad(libpath, fpname)
-        except Exception as exc:
-            raise SystemExit(f"{c['ref']} {c['footprint']} {libpath}: {exc}") from exc
+        fp = pcbnew.FootprintLoad(libpath, fpname)
         if fp is None:
             raise SystemExit(f"missing footprint {c['footprint']} for {c['ref']}")
         fp.SetReference(c["ref"])
         fp.SetValue(c["value"])
-        fp.SetPosition(pcbnew.VECTOR2I_MM(c["x"], c["y"]))
-        fp.SetOrientation(pcbnew.EDA_ANGLE(c["rot"], pcbnew.DEGREES_T))
-        ref = fp.Reference()
-        ref.SetLayer(pcbnew.F_Fab)
-        ref.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8)))
-        ref.SetTextThickness(pcbnew.FromMM(0.12))
-        board.Add(fp)
-        court = fp.GetCourtyard(pcbnew.F_CrtYd)
-        if court.OutlineCount():
-            box = court.BBox()
-            top = max(box.GetTop(), box.GetBottom())
-            ref.SetPosition(pcbnew.VECTOR2I(fp.GetPosition().x, int(top + pcbnew.FromMM(1.0))))
+        return fp
+
+    def assign_nets(fp, c):
         by_num = {}
         for pad in fp.Pads():
             by_num.setdefault(pad.GetNumber(), []).append(pad)
@@ -1619,24 +1611,142 @@ def place_board():
             num, _name, etype, _side, net = p
             if net is None or etype == "no_connect":
                 continue
-            for pad in by_num.get(num, []):
+            pads = by_num.get(num)
+            if not pads:
+                raise SystemExit(f"{c['ref']} missing pad {num}")
+            for pad in pads:
                 pad.SetNet(net_of(net))
-        missing = [p[0] for p in c["pins"] if p[4] and p[2] != "no_connect" and p[0] not in by_num]
-        if missing:
-            raise SystemExit(f"{c['ref']} missing pads {missing}")
 
-    # outline, grown past 60 x 55. Top edge opens the RJ45.
-    # Jack origin is (92, 78); the plug face is about 16 mm above the origin.
-    # 4-layer outline. Grown past 60 x 55 so the module, jack, eMMC, and SD path fit.
-    # The top edge is the RJ45 opening (jack origin y=88, plug face about 16 mm above it).
-    w, h = 132.0, 106.0
+    def put(fp, c, x, y, rot, back):
+        fp.SetPosition(pcbnew.VECTOR2I_MM(x, y))
+        fp.SetOrientation(pcbnew.EDA_ANGLE(rot, pcbnew.DEGREES_T))
+        board.Add(fp)
+        if back:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
+        ref = fp.Reference()
+        ref.SetLayer(pcbnew.F_Fab if not back else pcbnew.B_Fab)
+        ref.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8)))
+        ref.SetTextThickness(pcbnew.FromMM(0.12))
+        assign_nets(fp, c)
+        c["x"], c["y"], c["rot"] = x, y, rot
+
+    for c in COMPS:
+        if c.get("back"):
+            continue
+        put(load_fp(c), c, c["x"], c["y"], c["rot"], False)
+
+    # Pack the back side under the module, clear of through-hole drills.
+    holes = []
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            drill = pad.GetDrillSize()
+            if drill.x > 0:
+                holes.append((pad.GetPosition().x, pad.GetPosition().y, drill.x / 2 + pcbnew.FromMM(1.2)))
+
+    def hits_hole(cx, cy, hw, hh):
+        for hx, hy, hr in holes:
+            if abs(cx - hx) < hw + hr and abs(cy - hy) < hh + hr:
+                return True
+        return False
+
+    def extent(fp, layer):
+        court = fp.GetCourtyard(layer)
+        box = court.BBox() if court.OutlineCount() else fp.GetBoundingBox()
+        x0, x1 = box.GetLeft(), box.GetRight()
+        y0, y1 = min(box.GetTop(), box.GetBottom()), max(box.GetTop(), box.GetBottom())
+        return x0, y0, x1, y1
+
+    pinned_boxes = []
+    for c in COMPS:
+        if c["ref"] not in PINNED_BACK:
+            continue
+        x, y, rot = PINNED_BACK[c["ref"]]
+        fp = load_fp(c)
+        put(fp, c, x, y, rot, True)
+        x0b, y0b, x1b, y1b = extent(fp, pcbnew.B_CrtYd)
+        pinned_boxes.append((x0b, y0b, x1b, y1b))
+
+    def hits_pinned(cx, cy, hw, hh):
+        for x0b, y0b, x1b, y1b in pinned_boxes:
+            if cx + hw > x0b and cx - hw < x1b and cy + hh > y0b and cy - hh < y1b:
+                return True
+        return False
+
+    back = [c for c in COMPS if c.get("back") and c["ref"] not in PINNED_BACK]
+    loaded = []
+    for c in back:
+        fp = load_fp(c)
+        fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+        x0b, y0b, x1b, y1b = extent(fp, pcbnew.F_CrtYd)
+        loaded.append((c, fp, x1b - x0b, y1b - y0b))
+    loaded.sort(key=lambda t: -(t[2] * t[3]))
+    fx0, fy0, fx1, fy1 = None, None, None, None
+    for fp in board.GetFootprints():
+        if fp.IsFlipped():
+            continue
+        x0b, y0b, x1b, y1b = extent(fp, pcbnew.F_CrtYd)
+        fx0 = x0b if fx0 is None else min(fx0, x0b)
+        fy0 = y0b if fy0 is None else min(fy0, y0b)
+        fx1 = x1b if fx1 is None else max(fx1, x1b)
+        fy1 = y1b if fy1 is None else max(fy1, y1b)
+    x0 = fx0 + pcbnew.FromMM(1.5)
+    y_lo = fy0 + pcbnew.FromMM(2)
+    x_hi = fx1 - pcbnew.FromMM(1.5)
+    cx = x0
+    cy = y_lo
+    row_h = 0
+    gap = pcbnew.FromMM(0.4)
+    for c, fp, w, h in loaded:
+        if cx + w > x_hi:
+            cx = x0
+            cy += row_h + gap
+            row_h = 0
+        guard = 0
+        while (hits_hole(cx + w / 2, cy + h / 2, w / 2, h / 2) or hits_pinned(cx + w / 2, cy + h / 2, w / 2, h / 2)) and guard < 800:
+            cx += pcbnew.FromMM(1.0)
+            if cx + w > x_hi:
+                cx = x0
+                cy += row_h + gap
+                row_h = 0
+            guard += 1
+        put(fp, c, (cx + w / 2) / 1e6, (cy + h / 2) / 1e6, 0, True)
+        cx += w + gap
+        row_h = max(row_h, h)
+
+    # Outline from the front courtyards. Top edge stays on the RJ45 face.
+    left = right = bottom = top = None
+    for fp in board.GetFootprints():
+        if fp.IsFlipped():
+            continue
+        x0b, y0b, x1b, y1b = extent(fp, pcbnew.F_CrtYd)
+        left = x0b if left is None else min(left, x0b)
+        right = x1b if right is None else max(right, x1b)
+        bottom = y0b if bottom is None else min(bottom, y0b)
+        top = y1b if top is None else max(top, y1b)
+    margin = pcbnew.FromMM(1.0)
+    left -= margin
+    right += margin
+    bottom -= margin
+    # Shift so the lower-left margin lands on the origin.
+    dx, dy = -left, -bottom
+    for fp in board.GetFootprints():
+        pos = fp.GetPosition()
+        fp.SetPosition(pcbnew.VECTOR2I(pos.x + dx, pos.y + dy))
+    right += dx
+    top += dy
+    # Snap outward to 0.5 mm.
+    def snap_up(v):
+        step = pcbnew.FromMM(0.5)
+        return ((v + step - 1) // step) * step
+    right, top = snap_up(right), snap_up(top)
     rect = pcbnew.PCB_SHAPE(board)
     rect.SetShape(pcbnew.SHAPE_T_RECT)
-    rect.SetStart(pcbnew.VECTOR2I_MM(0, 0))
-    rect.SetEnd(pcbnew.VECTOR2I_MM(w, h))
+    rect.SetStart(pcbnew.VECTOR2I(0, 0))
+    rect.SetEnd(pcbnew.VECTOR2I(right, top))
     rect.SetLayer(pcbnew.Edge_Cuts)
     rect.SetWidth(pcbnew.FromMM(0.1))
     board.Add(rect)
+    print(f"outline {right/1e6:.1f} x {top/1e6:.1f} mm")
 
     title = pcbnew.PCB_TEXT(board)
     title.SetText("DHSD v3 SD MCU")
@@ -1647,7 +1757,7 @@ def place_board():
     board.Add(title)
 
     note = pcbnew.PCB_TEXT(board)
-    note.SetText("4-layer. In1 GND, In2 power when routed. Do not cut module pins.")
+    note.SetText("4-layer. In1 solid GND, In2 solid 3.3 V. Do not cut module pins.")
     note.SetPosition(pcbnew.VECTOR2I_MM(40, 4))
     note.SetLayer(pcbnew.Cmts_User)
     note.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(1.0), pcbnew.FromMM(1.0)))
@@ -1661,17 +1771,19 @@ def place_board():
 def report_overlaps(board):
     items = []
     for fp in board.GetFootprints():
-        court = fp.GetCourtyard(pcbnew.F_CrtYd)
+        layer = pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd
+        court = fp.GetCourtyard(layer)
         box = court.BBox() if court.OutlineCount() else fp.GetBoundingBox()
-        items.append((fp.GetReference(), box))
+        items.append((fp.GetReference(), fp.IsFlipped(), box))
     hits = []
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
-            a, b = items[i][1], items[j][1]
-            if a.Intersects(b):
+            if items[i][1] != items[j][1]:
+                continue
+            if items[i][2].Intersects(items[j][2]):
                 hits.append((items[i][0], items[j][0]))
     print(f"courtyard overlaps: {len(hits)}")
-    for a, b in hits[:40]:
+    for a, b in hits[:30]:
         print(f"  {a} {b}")
 
 
@@ -1685,70 +1797,77 @@ def write_lib_table():
     )
 
 
+def is_back(ref: str) -> bool:
+    """Passives and the small power parts sit on the back so the outline can shrink."""
+    return ref[0] in ("R", "C") or ref in {"U2", "L1", "U8", "Q1", "D1"}
+
+
+# Pre-shift coordinates. These stay next to the parts they serve instead of the shelf.
+PINNED_BACK = {
+    # 22 ohm series resistors, under the gap between the module and the card reader.
+    "R45": (54.5, 39.0, 90),
+    "R46": (54.5, 36.5, 90),
+    # eMMC pull-ups and decoupling, on the back of the eMMC.
+    "R37": (22.1, 45.8, 0),
+    "R38": (24.6, 45.8, 0),
+    "R39": (27.1, 45.8, 0),
+    "R40": (29.6, 45.8, 0),
+    "R41": (32.1, 45.8, 0),
+    "R42": (34.6, 45.8, 0),
+    "C28": (20.0, 54.0, 0),
+    "C29": (23.2, 54.0, 0),
+    "C30": (26.4, 54.0, 0),
+    "C31": (29.6, 54.0, 0),
+    "C32": (32.6, 54.0, 0),
+}
+
+
 def relayout():
-    """PCB coordinates in mm, Y up. Chosen so courtyards do not overlap."""
-    pos = {
-        # center
-        "U1": (72, 52, 0),
-        "C7": (60, 70, 0), "C8": (65, 70, 0), "C9": (70, 70, 0),
-        "C10": (75, 70, 0), "C11": (80, 70, 0), "C12": (85, 70, 0), "C13": (90, 70, 0),
-        "R12": (60, 75, 0), "C14": (65, 75, 0), "R13": (70, 75, 0), "R14": (75, 75, 0),
-        # power and 9-pin
-        "J1": (16, 44, 0),
-        "U2": (24, 60, 0), "L1": (34, 60, 0),
-        "R1": (20, 54, 0), "R2": (24, 54, 0), "R3": (28, 54, 0),
-        "C1": (18, 66, 0), "C2": (26, 66, 0),
-        "C3": (16, 34, 0), "C4": (22, 34, 0), "C5": (28, 34, 0), "C6": (34, 34, 0),
-        "R4": (44, 52, 0), "R5": (48, 52, 0), "R6": (52, 52, 0),
-        "R7": (44, 48, 0), "R8": (48, 48, 0), "R9": (52, 48, 0),
-        "R10": (44, 44, 0), "R11": (48, 44, 0),
-        # eMMC, upper left
-        "U6": (22, 84, 0),
-        "R37": (8, 80, 0), "R38": (8, 84, 0), "R39": (8, 88, 0),
-        "R40": (12, 80, 0), "R41": (12, 84, 0), "R42": (12, 88, 0),
-        "C28": (8, 96, 0), "C29": (12, 96, 0), "C30": (16, 96, 0),
-        "C31": (20, 96, 0), "C32": (24, 96, 0),
-        "R43": (30, 96, 0), "R44": (34, 96, 0),
-        # status LEDs and buttons
-        "LED3": (46, 98, 0), "LED4": (52, 98, 0), "LED5": (58, 98, 0), "LED6": (64, 98, 0),
-        "U8": (74, 98, 0), "R20": (80, 98, 0),
-        "C15": (46, 92, 0), "C16": (50, 92, 0), "C17": (54, 92, 0),
-        "C18": (58, 92, 0), "C19": (64, 92, 0),
-        "SW1": (60, 32, 0), "SW2": (66, 32, 0), "SW3": (72, 32, 0),
-        "SW4": (78, 32, 0), "SW5": (84, 32, 0),
-        "R15": (60, 27, 0), "R16": (64, 27, 0), "R17": (68, 27, 0),
-        "LED1": (92, 32, 0), "LED2": (98, 32, 0),
-        "R18": (92, 27, 0), "R19": (98, 27, 0),
-        # camera along the bottom, flex toward the edge
-        "J3": (72, 16, 0),
-        # headers, bottom left
-        "J5": (10, 10, 0), "J6": (28, 10, 0), "J7": (46, 10, 0),
-        "Q1": (12, 24, 0), "D1": (24, 24, 0),
-        "R21": (34, 24, 0), "R22": (38, 24, 0), "R23": (42, 24, 0), "R24": (46, 24, 0),
-        # ethernet, jack opening at the top edge
-        "U7": (102, 62, 0), "Y1": (114, 62, 0),
-        "C20": (114, 56, 0), "C21": (118, 56, 0),
-        "R27": (94, 54, 0), "R28": (98, 54, 0), "R29": (102, 54, 0), "R30": (106, 54, 0),
-        "R31": (94, 50, 0), "R32": (98, 50, 0), "R33": (102, 50, 0), "R34": (106, 50, 0),
-        "R35": (94, 46, 0), "R36": (98, 46, 0), "C22": (102, 46, 0),
-        "C23": (106, 46, 0), "C24": (110, 46, 0), "C25": (100, 56, 0), "C26": (110, 42, 0),
-        "J2": (104, 88, 0), "C27": (90, 80, 0),
-        # SD path
-        "U5": (100, 36, 0), "U11": (88, 36, 0),
-        "R45": (88, 42, 0), "R46": (92, 42, 0),
-        "U4": (100, 24, 0), "U9": (88, 24, 0), "U10": (112, 24, 0),
-        "C33": (72, 40, 0), "C34": (72, 36, 0), "C35": (72, 28, 0), "C36": (76, 28, 0),
-        "U3": (124, 46, 90), "J4": (100, 12, 0),
-        "J8": (118, 12, 0), "R25": (110, 18, 0), "R26": (114, 18, 0),
+    """Top side holds the module, jack, eMMC, SD path, and the connectors.
+
+    The RJ45 opens off the top edge. Passives are packed later, on the back.
+    """
+    top = {
+        # Module. CSI edge faces down. eMMC and the RJ45 sit above it. SD path is to the right.
+        "U1": (40, 32, 0),
+        "J1": (12, 36, 90),
+        "U6": (26, 51, 0),
+        "U7": (42, 51, 0),
+        "Y1": (50, 51, 90),
+        "J2": (64, 43, 0),
+        "J3": (40, 14, 0),
+        "U5": (58, 28, 0),
+        "U4": (58, 20, 0),
+        "U11": (58, 36, 0),
+        "U9": (66, 28, 0),
+        "U10": (66, 20, 0),
+        "U3": (78, 30, 0),
+        "J4": (78, 18, 0),
+        "SW1": (23, 22, 0),
+        "SW2": (23, 26, 0),
+        "SW3": (23, 30, 0),
+        "SW4": (23, 34, 0),
+        "SW5": (23, 18, 0),
+        "LED1": (20, 14, 0),
+        "LED2": (26, 14, 0),
+        "LED3": (11, 47, 0),
+        "LED4": (11, 51, 0),
+        "LED5": (11, 55, 0),
+        "LED6": (16, 55, 0),
+        "J5": (58, 6, 180),
+        "J6": (72, 6, 180),
+        "J7": (84.5, 6, 180),
+        "J8": (44, 6, 180),
     }
-    missing = []
     for c in COMPS:
-        if c["ref"] not in pos:
-            missing.append(c["ref"])
-            continue
-        c["x"], c["y"], c["rot"] = pos[c["ref"]]
-    if missing:
-        raise SystemExit(f"no placement for {missing}")
+        if c["ref"] in top:
+            c["x"], c["y"], c["rot"] = top[c["ref"]]
+            c["back"] = False
+        elif is_back(c["ref"]):
+            c["x"], c["y"], c["rot"] = (0.0, 0.0, 0)
+            c["back"] = True
+        else:
+            raise SystemExit(f"no placement for {c['ref']}")
 
 
 def main():
