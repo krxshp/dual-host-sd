@@ -86,7 +86,7 @@ SD MCU board,USB,USB series 22 ohm 0402 on D+ and D-,22 ohm 0402,,0402,2,,0.001,
 SD MCU board,USB,USB ESD on the card-reader pair,USBLC6-2SC6,C7519,SOT-23-6,1,18830,0.1377,0.138,,
 SD MCU board,Peripherals,"WS2812 level shifter, 3.3 V in, 5 V out",SN74AHCT1G125DBVR,,SOT-23-5,1,,0.05,0.050,,LEDs run from 5 V. Confirm the in-stock SOT-23-5 at order time.
 SD MCU board,Ethernet,PHY ISET resistor 6.19 kohm 1 percent 0402,6.19k 1% 0402,,0402,1,,0.002,0.002,,Required by the IP101GRI
-SD MCU board,Fab,PCB 4-layer 132 x 106 mm + SMT assembly,PCB + assembly (ESTIMATE),,-,1,,8.0,8.000,,"ESTIMATE not a quote. Outline grew from 60 x 55 mm to fit the module, RJ45, eMMC, and SD path. Routing is not done."
+SD MCU board,Fab,PCB 4-layer 80.0 x 65.5 mm + SMT assembly,PCB + assembly (ESTIMATE),,-,1,,6.0,6.000,,"ESTIMATE not a quote. 80.0 x 65.5 mm. RJ45 on the top edge, headers along the bottom, microSD on the right. Both sides loaded."
 USB MCU board,MCU module,"Smaller ESP32-P4 module, P4-only (Waveshare ESP32-P4-Core class)",Waveshare ESP32-P4-Core (or similar),,module 24x20,1,,9.99,9.990,,"Retail price qty 1, not an LCSC part. Same module class as the SD MCU board. P4-ETH is prototyping only."
 USB MCU board,Ethernet,Ethernet PHY IP101GRI,IP101GRI,C910373,QFN-32-EP(4x4),1,257,1.2002,1.200,low stock,257 in stock: low
 USB MCU board,Ethernet,RJ45 jack with magnetics,HR911105A,C12074,Through Hole,1,72583,1.0195,1.020,,
