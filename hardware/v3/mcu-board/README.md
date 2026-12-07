@@ -10,9 +10,9 @@ KiCad 9 project for the Dual-Host SD v3 MCU board. No mains on this board. The s
 
 The outline is set by three things stacked in Y and three in X. In Y, the RJ45 body is about 22 mm deep with its plug face on the board edge, the module sits under it, and the right-angle headers along the bottom are about 11 mm deep. In X, the 9-pin XH is on the left edge, the module is in the middle, and the microSD socket is on the right. Passives are on the back and do not grow the outline.
 
-Inner 1 is a solid ground plane. Inner 2 is a solid 3.3 V plane. Signals are on the outer layers. Clearance is 0.15 mm so the 0.5 mm-pitch mux can use its normal land pattern. Power vias are 0.42 mm with a 0.20 mm drill, which clears the eMMC ball pitch.
+Inner 1 is a solid ground plane. Inner 2 is a solid 3.3 V plane. Signals are on the outer layers. Clearance is 0.15 mm so the 0.5 mm-pitch mux can use its normal land pattern. Vias on the 0.5 mm eMMC balls are 0.35 mm with a 0.15 mm drill. Other vias are 0.42 mm with a 0.20 mm drill.
 
-Nothing on the module is cut. USB D− is module pin 56 and USB D+ is pin 39, at opposite corners of the stamp. The controlled pair is the run from the 22 Ω resistors to the GL823K: 0.20 mm traces, 0.15 mm gap, over the ground plane. Full-speed USB does not need the length match of high-speed USB. The eMMC CLK/CMD/DAT runs are 15.6 to 23.0 mm. The USB pair, that eMMC bus, and the ground and 3.3 V vias are routed. The rest of the ratsnest is still open.
+Nothing on the module is cut. USB D− is module pin 56 and USB D+ is pin 39, at opposite corners of the stamp. The controlled pair is the run from the 22 Ω resistors to the GL823K: 0.20 mm traces, 0.15 mm gap, over the ground plane. Full-speed USB does not need the length match of high-speed USB. The eMMC CLK/CMD/DAT runs are 15.6 to 23.0 mm. The ratsnest is closed. Board check: 0 errors, 0 warnings, 0 unconnected. Schematic ERC is 0.
 
 ## Power
 
