@@ -13,7 +13,7 @@ The CA-IS3742CLW (4 channels, 2 each way) sits on the AC board and is the safety
 | 5 | UART_AC_RX | MCU to AC | Isolated UART, MCU TX |
 | 6 | OUTLET_REQ | MCU to AC | Isolated, request outlet on, active high |
 | 7 | FAULT_N | AC to MCU | Isolated, fault, active low (CA-IS3742CLW default low = fail-safe fault on mains loss) |
-| 8 | NC | reserved | Unconnected (all four CA-IS3742CLW channels are used by pins 4-7) |
+| 8 | PGOOD | AC to MCU | SELV sense into MCU GPIO11, 10 kΩ pull-up. Not an isolator channel. The AC board leaves the pin open for now. |
 | 9 | GND | power | Second SELV ground |
 
-All four CA-IS3742CLW channels (2 each way) are allocated in the v3 AC board schematic: `UART_AC_TX` and `FAULT_N` (AC to MCU), `UART_AC_RX` and `OUTLET_REQ` (MCU to AC). Pin 8 is left unconnected (no-connect) rather than adding a second isolator or bridging across the barrier.
+All four CA-IS3742CLW channels (2 each way) are pins 4-7: `UART_AC_TX` and `FAULT_N` (AC to MCU), `UART_AC_RX` and `OUTLET_REQ` (MCU to AC). Pin 8 is not a fifth isolator channel. The MCU board has a SELV power-good input there (GPIO11, 10 kΩ pull-up). The AC board schematic does not drive it yet.
