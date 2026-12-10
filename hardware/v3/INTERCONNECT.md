@@ -7,14 +7,16 @@ Use the manufacturer’s **component-side** PCB drawings when assigning pad numb
 | Contact | Function | Direction | Notes |
 |---:|---|---|---|
 | 1 | SELV ground | Common | Ground return |
-| 2 | Fused +12 V | AC to MCU | 0.75 A nominal PTC hold current |
-| 3 | Switched +5 V | AC to MCU | Approximately 1.45 A nominal current limit |
-| 4 | UART_AC_TX | AC to MCU | MCU UART RX, 3.3 V logic |
-| 5 | UART_AC_RX | MCU to AC | MCU UART TX, 3.3 V logic |
-| 6 | OUTLET_REQ | MCU to AC | Active high, AC-side SELV pull-down, 3.3 V logic |
-| 7 | FAULT_N | AC to MCU | Active low, 3.3 V logic |
-| 8 | PGOOD | AC to MCU | Reserved for SELV power-good. AC leaves open, MCU has a local pull-up to 3.3 V. |
+| 2 | Fused +12 V | AC to MCU | 0.75 A nominal PTC hold current. Available only from the AC board. |
+| 3 | Current-limited +5 V | AC to MCU | Approximately 1.45 A nominal current limit. Feeds the priority input of the MCU power mux. |
+| 4 | Reserved | — | Open on both boards |
+| 5 | Reserved | — | Open on both boards |
+| 6 | OUTLET_REQ | MCU to AC | Active high, 3.3 V logic. AC-side pull-down keeps the normally open outlet relay off during reset or when the MCU is absent. |
+| 7 | Reserved | — | Open on both boards |
+| 8 | Reserved | — | Open on both boards |
 | 9 | SELV ground | Common | Second ground return |
-| 10 | Reserved | — | Leave open on both boards |
+| 10 | Reserved | — | Open on both boards |
 
-The interface carries SELV power, returns and four isolated logic signals. Line, neutral, protective earth and mains-referenced logic stay on the 120 V AC board. Budget up to 2.20 A combined nominal return current at the two rail limits. Molex rates the receptacle at up to 8.0 A per contact and gives board-to-board derating curves in the product specification. The rail limits are lower than the 12-circuit reference of 3.7 A per contact through about 74 °C. Both rail loads share the AC board supply budget.
+Line, neutral and protective earth stay on the 120 V AC board. The relay isolates the outlet contacts from its SELV coil. The two rail loads share the AC power supply budget. The MCU power mux blocks reverse current into the connector when the MCU runs from USB-C.
+
+Both mating edges measure **88.00 mm**. The MCU left edge aligns with the AC right edge at X = **133.00 mm** in the assembly frame. Top and bottom edges and the 66.00 mm connector centerlines agree at **0.00 mm offset**. The assembled PCB outline is **203.00 × 88.00 mm**. The nominal J3/J1 pin 1 setbacks are 5.59 mm and 15.19 mm. The body datums span the Molex 24.40 mm fully mated dimension. [Molex mated drawing, section 8.2](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/443/44300/PS-44300-001-001.pdf#page=22)

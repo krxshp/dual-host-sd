@@ -1,20 +1,20 @@
 # DHSD v3 SD MCU board
 
-KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs on SELV power from the AC board. The schematic, footprints, placement-only PCB and [component BOM](BOM.csv) are in this folder.
+KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs from the AC board’s SELV 5 V rail or USB-C VBUS. The schematic, footprints, placement-only PCB and [component BOM](BOM.csv) are in this folder.
 
 Use the checked-in KiCad files for placement review. `gen_board.py` and `route_board.py` describe an earlier revision and are useful in scratch copies. The 8-pin flex connector, push-push microSD, and WS2812B-2020 lands come from `v2.1/easyeda-json/`. The 110 mm printer flex still mates.
 
 ## Board
 
-The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy both sides. The servo, GPIO, fan and UART connectors face out of the top edge. The microSD socket faces right and the RJ45 jack faces down. The camera ribbon inserts perpendicular to the PCB into J3.
+The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy both sides. The servo, GPIO, fan and UART connectors face out of the top edge. The microSD socket and USB-C receptacle face right and the RJ45 jack faces down. The camera ribbon inserts perpendicular to the PCB into J3.
 
 J1 mates off the left edge to J3 on the AC board. The two mating edges are 88.00 mm long. See the [interconnect pinout](../INTERCONNECT.md) and [placement measurements](../../../RESULT.md). The PCB contains zero traces, routing vias and copper zones. Routing starts after placement approval.
 
 ## Power
 
-J1 brings switched 5 V and fused, always-on 12 V from the AC board. A TLV62569 makes one 3.3 V rail from 5 V (330 kΩ + 120 kΩ over 100 kΩ, so 0.6 V × 5.5 = 3.3 V). The ESP32-P4-Core and its VBAT pin use that rail.
+J1 brings current-limited 5 V and fused 12 V from the AC board. The TPS2121 selects between J1’s 5 V and USB-C VBUS with priority for the AC source. A TLV62569 makes one 3.3 V rail from 5 V (330 kΩ + 120 kΩ over 100 kΩ, so 0.6 V × 5.5 = 3.3 V). The ESP32-P4-Core and its VBAT pin use that rail.
 
-Cycling the switched 5 V resets the MCU. The 12 V blower supply stays up.
+The 12 V blower supply is available with the AC board. J9 exposes native USB Serial/JTAG for programming, debug and serial data.
 
 ## Parts chosen at schematic time
 
@@ -39,14 +39,12 @@ GPIO14 through GPIO19 are not brought out of the P4-Core, so the mux, the two ca
 | Servo | 20 | 20 | 16 |
 | USB D− to GL823K | 26 | 26 | 56 |
 | USB D+ to GL823K | 27 | 27 | 39 |
+| USB-C Serial/JTAG D− | — | 24 | 37 |
+| USB-C Serial/JTAG D+ | — | 25 | 38 |
 | Mux select | 14 | 6 | 8 |
 | Reader card power | 15 | 7 | 9 |
 | Printer card power | 16 | 8 | 10 |
 | Outlet request | 17 (relay) | 9 | 11 |
-| UART TX to the AC board | 23 (single inverted UART) | 23 | 19 |
-| UART RX from the AC board | — | 28 | 40 |
-| Fault in | — | 10 | 12 |
-| Power-good in (J1 pin 8) | — | 11 | 13 |
 | Aux 1 | 18 | 12 | 14 |
 | Aux 2 | 19 | 13 | 15 |
 | PHY reset | — | 43 | 61 |
