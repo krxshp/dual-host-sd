@@ -1,14 +1,14 @@
 # DHSD v3 SD MCU board
 
-KiCad 9 project for the Dual-Host SD v3 MCU board. No mains on this board. The schematic, the footprints, and the routed board are in this folder.
+KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs on SELV power from the AC board. The schematic, footprints, and routed PCB are in this folder.
 
-`gen_board.py` rebuilds the schematic, the project footprints, and the placement. `route_board.py` routes the board on top of that. Footprints that came from the v2.1 board (the 8-pin flex connector, the push-push microSD, and the WS2812B-2020 land) are copied from `v2.1/easyeda-json/` so the 110 mm flex still mates.
+Use the checked-in KiCad files for the compact board. `gen_board.py` and `route_board.py` are starting points for generating the schematic, placement, and initial routes in a scratch copy. The 8-pin flex connector, push-push microSD, and WS2812B-2020 lands come from `v2.1/easyeda-json/`. The 110 mm printer flex still mates.
 
 ## Board
 
-4-layer, 80.0 x 65.5 mm. Parts sit on both sides. The RJ45 opens off the top edge.
+4-layer, 77.70 × 62.95 mm bounding box. Parts sit on both sides. The RJ45 opens off the long edge opposite the accessory headers. J1 faces the AC board off the MCU board's left edge.
 
-The outline is set by three things stacked in Y and three in X. In Y, the RJ45 body is about 22 mm deep with its plug face on the board edge, the module sits under it, and the right-angle headers along the bottom are about 11 mm deep. In X, the 9-pin XH is on the left edge, the module is in the middle, and the microSD socket is on the right. Passives are on the back and do not grow the outline.
+The outline steps in beside the RJ45. The right-angle Molex Micro-Fit BMI header mates directly with J3 on the AC board. See the [interconnect pinout](../INTERCONNECT.md) and [layout and check results](RESULT.md).
 
 Inner 1 is a solid ground plane. Inner 2 is a solid 3.3 V plane. Signals are on the outer layers. Clearance is 0.15 mm so the 0.5 mm-pitch mux can use its normal land pattern. Vias on the 0.5 mm eMMC balls are 0.35 mm with a 0.15 mm drill. Other vias are 0.42 mm with a 0.20 mm drill.
 
@@ -16,7 +16,7 @@ Nothing on the module is cut. USB D− is module pin 56 and USB D+ is pin 39, at
 
 ## Power
 
-The 9-pin connector brings switched 5 V and always-on 12 V from the AC board. A TLV62569 on this board makes one 3.3 V rail from that 5 V (330 kΩ + 120 kΩ over 100 kΩ, so 0.6 V × 5.5 = 3.3 V). The ESP32-P4-Core is a 3.3 V module, and its VBAT pin is tied to the same rail. v2.1 kept a separate board 3.3 V and a separate module 3.3 V that shared only ground. v3 does not.
+J1 brings switched 5 V and fused, always-on 12 V from the AC board. A TLV62569 makes one 3.3 V rail from 5 V (330 kΩ + 120 kΩ over 100 kΩ, so 0.6 V × 5.5 = 3.3 V). The ESP32-P4-Core and its VBAT pin use that rail.
 
 Cycling the switched 5 V resets the MCU. The 12 V blower supply stays up.
 
@@ -50,7 +50,7 @@ GPIO14 through GPIO19 are not brought out of the P4-Core, so the mux, the two ca
 | UART TX to the AC board | 23 (single inverted UART) | 23 | 19 |
 | UART RX from the AC board | — | 28 | 40 |
 | Fault in | — | 10 | 12 |
-| Power-good in (9-pin pin 8) | — | 11 | 13 |
+| Power-good in (J1 pin 8) | — | 11 | 13 |
 | Aux 1 | 18 | 12 | 14 |
 | Aux 2 | 19 | 13 | 15 |
 | PHY reset | — | 43 | 61 |
@@ -111,7 +111,7 @@ Raspberry Pi 15-pin CSI, for an OV5647-class camera. The module already has the 
 
 ## Other connectors
 
-Fan, same as v2.1: pin 1 GND, pin 2 12 V, pin 3 tach, pin 4 PWM. PWM is open-drain through the AO3400A, with 10 kΩ to 5 V. Tach has 10 kΩ to 3.3 V. The SS34 sits across 12 V.
+Fan, same as v2.1: pin 1 GND, pin 2 12 V, pin 3 tach, pin 4 PWM. PWM is open-drain through the AO3400A, with 10 kΩ to 5 V. Tach has 10 kΩ to 3.3 V. D1 is a PMEG4030ER with its cathode on 12 V and anode on ground.
 
 Servo: pin 1 signal (GPIO20), pin 2 5 V, pin 3 GND.
 
