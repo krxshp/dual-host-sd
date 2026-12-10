@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "filename": "mcu-usb.kicad_pro",
+    "version": 3
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": [
+      "dhsd_usb"
+    ]
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "drawing": {
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0,
+      "field_names": [],
+      "intersheets_ref_own_page": false,
+      "intersheets_ref_prefix": "",
+      "intersheets_ref_short": false,
+      "intersheets_ref_show": false,
+      "intersheets_ref_suffix": "",
+      "junction_size_choice": 3,
+      "label_size_ratio": 0.375,
+      "pin_symbol_size": 25.0,
+      "text_offset_ratio": 0.15
+    }
+  },
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    },
+    "rule_severities": {
+      "single_global_label": "error",
+      "bus_definition_conflict": "error",
+      "bus_entry_needed": "error",
+      "bus_to_bus_conflict": "error",
+      "bus_to_net_conflict": "error",
+      "conflicting_netclasses": "error",
+      "different_unit_footprint": "error",
+      "different_unit_net": "error",
+      "duplicate_reference": "error",
+      "duplicate_sheet_names": "error",
+      "endpoint_off_grid": "warning",
+      "extra_units": "error",
+      "global_label_dangling": "warning",
+      "hier_label_mismatch": "error",
+      "label_dangling": "error",
+      "lib_symbol_issues": "warning",
+      "lib_symbol_mismatch": "warning",
+      "missing_bidi_pin": "warning",
+      "missing_input_pin": "warning",
+      "missing_power_pin": "error",
+      "missing_unit": "warning",
+      "multiple_net_names": "warning",
+      "net_not_bus_member": "warning",
+      "no_connect_connected": "warning",
+      "no_connect_dangling": "warning",
+      "pin_not_connected": "error",
+      "pin_not_driven": "error",
+      "pin_to_pin": "warning",
+      "power_pin_not_driven": "error",
+      "similar_labels": "warning",
+      "unannotated": "error",
+      "unit_value_mismatch": "warning",
+      "unresolved_variable": "error",
+      "wire_dangling": "error"
+    }
+  },
+  "sheets": [
+    [
+      "11110000-4a1b-4c2d-8e3f-000000000001",
+      ""
+    ],
+    [
+      "11110000-4a1b-4c2d-8e3f-000000000002",
+      "Power & AC Interconnect"
+    ],
+    [
+      "11110000-4a1b-4c2d-8e3f-000000000003",
+      "Dual-Host USB 2.0 HS Flash Drive Sharing"
+    ],
+    [
+      "11110000-4a1b-4c2d-8e3f-000000000004",
+      "MCU, Camera CSI & Peripherals"
+    ],
+    [
+      "11110000-4a1b-4c2d-8e3f-000000000005",
+      "Ethernet PHY & 8 GB eMMC Cache"
+    ]
+  ],
+  "text_variables": {}
+}
