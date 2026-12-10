@@ -1,0 +1,9 @@
+#VRML V2.0 utf8
+# Simplified component envelope for assembly review.
+Transform { translation 0.00000 0.94488 0.66535 children [ Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.67 } } geometry Box { size 5.80709 5.70866 0.08661 } } ] }
+Transform { translation -2.85433 0.94488 0.32677 children [ Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.67 } } geometry Box { size 0.09843 5.70866 0.64961 } } ] }
+Transform { translation 2.85433 0.94488 0.32677 children [ Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.67 } } geometry Box { size 0.09843 5.70866 0.64961 } } ] }
+Transform { translation 0.00000 -1.72441 0.23228 children [ Shape { appearance Appearance { material Material { diffuseColor 0.095 0.09 0.08 } } geometry Box { size 5.70866 0.33858 0.46457 } } ] }
+Transform { translation 0.00000 0.94488 0.06299 children [ Shape { appearance Appearance { material Material { diffuseColor 0.095 0.09 0.08 } } geometry Box { size 5.66929 5.70866 0.12205 } } ] }
+Transform { translation -2.69685 1.24016 0.27559 children [ Shape { appearance Appearance { material Material { diffuseColor 0.095 0.09 0.08 } } geometry Box { size 0.35433 5.00000 0.27559 } } ] }
+Transform { translation 2.71654 1.24016 0.27559 children [ Shape { appearance Appearance { material Material { diffuseColor 0.095 0.09 0.08 } } geometry Box { size 0.34646 5.00000 0.27559 } } ] }

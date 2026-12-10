@@ -1,18 +1,14 @@
 # DHSD v3 SD MCU board
 
-KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs on SELV power from the AC board. The schematic, footprints, and routed PCB are in this folder.
+KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs on SELV power from the AC board. The schematic, footprints, placement-only PCB and [component BOM](BOM.csv) are in this folder.
 
-Use the checked-in KiCad files for the compact board. `gen_board.py` and `route_board.py` are starting points for generating the schematic, placement, and initial routes in a scratch copy. The 8-pin flex connector, push-push microSD, and WS2812B-2020 lands come from `v2.1/easyeda-json/`. The 110 mm printer flex still mates.
+Use the checked-in KiCad files for placement review. `gen_board.py` and `route_board.py` describe an earlier revision and are useful in scratch copies. The 8-pin flex connector, push-push microSD, and WS2812B-2020 lands come from `v2.1/easyeda-json/`. The 110 mm printer flex still mates.
 
 ## Board
 
-4-layer, 77.70 × 62.95 mm bounding box. Parts sit on both sides. The RJ45 opens off the long edge opposite the accessory headers. J1 faces the AC board off the MCU board's left edge.
+The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy both sides. The servo, GPIO, fan and UART connectors face out of the top edge. The microSD socket faces right and the RJ45 jack faces down. The camera ribbon inserts perpendicular to the PCB into J3.
 
-The outline steps in beside the RJ45. The right-angle Molex Micro-Fit BMI header mates directly with J3 on the AC board. See the [interconnect pinout](../INTERCONNECT.md) and [layout and check results](RESULT.md).
-
-Inner 1 is a solid ground plane. Inner 2 is a solid 3.3 V plane. Signals are on the outer layers. Clearance is 0.15 mm so the 0.5 mm-pitch mux can use its normal land pattern. Vias on the 0.5 mm eMMC balls are 0.35 mm with a 0.15 mm drill. Other vias are 0.42 mm with a 0.20 mm drill.
-
-Nothing on the module is cut. USB D− is module pin 56 and USB D+ is pin 39, at opposite corners of the stamp. The controlled pair is the run from the 22 Ω resistors to the GL823K: 0.20 mm traces, 0.15 mm gap, over the ground plane. Full-speed USB does not need the length match of high-speed USB. The eMMC CLK/CMD/DAT runs are 15.6 to 23.0 mm. The ratsnest is closed. Board check: 0 errors, 0 warnings, 0 unconnected. Schematic ERC is 0.
+J1 mates off the left edge to J3 on the AC board. The two mating edges are 88.00 mm long. See the [interconnect pinout](../INTERCONNECT.md) and [placement measurements](../../../RESULT.md). The PCB contains zero traces, routing vias and copper zones. Routing starts after placement approval.
 
 ## Power
 
@@ -24,7 +20,7 @@ Cycling the switched 5 V resets the MCU. The 12 V blower supply stays up.
 
 - Module: Waveshare ESP32-P4-Core, 24 × 20 mm, 1 mm stamp, 16 MB flash, 32 MB PSRAM. A 100-piece quote is still open. The footprint follows the module schematic: pin 1 is ESP_EN at the top of the short side, then counter-clockwise.
 - eMMC: Kioxia THGBMJG6C1LBAIL, LCSC C524518, 8 GB, 153-ball, 11.5 × 13 mm. VCC and VCCQ are both 3.3 V. There is no 1.8 V switch. It is a cache, not the boot device. Boot is the module's own SPI flash.
-- Camera connector: AFA07-S15FCA-00 with the Raspberry Pi 15-pin CSI pinout (below).
+- Camera connector: TE 1-1734248-5, LCSC C2922285, with top entry, 15 contacts at 1 mm pitch and the CSI pinout below.
 
 ## Pin map
 
