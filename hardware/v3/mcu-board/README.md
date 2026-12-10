@@ -1,4 +1,4 @@
-# DHSD v3 SD MCU board
+# DHSD v3 USB MCU board
 
 KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs from the AC board’s SELV 5 V rail or USB-C VBUS. The schematic, footprints, placement-only PCB and [component BOM](BOM.csv) are in this folder.
 
@@ -6,7 +6,7 @@ Use the checked-in KiCad files for placement review. `gen_board.py` and `route_b
 
 ## Board
 
-The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy both sides. The servo, GPIO, fan and UART headers stand vertically along the top edge. The microSD socket and USB-C receptacle face right. The RJ45, camera and printer flex face outward along the bottom edge.
+The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy both sides. The servo, GPIO, fan and UART headers stand vertically along the top edge. The upright USB-A host, microSD socket and USB-C programming receptacle face right. The RJ45, camera and printer flex face outward along the bottom edge. [USB variant placement and sourcing](../../../RESULT_USB.md)
 
 J1 mates off the left edge to J3 on the AC board. The two mating edges are 88.00 mm long. See the [interconnect pinout](../INTERCONNECT.md) and [R3b placement measurements](../../../RESULT_R3B.md). The PCB contains zero traces, routing vias and copper zones. Routing starts after placement approval.
 
@@ -14,7 +14,7 @@ J1 mates off the left edge to J3 on the AC board. The two mating edges are 88.00
 
 J1 brings current-limited 5 V and fused 12 V from the AC board. The TPS2121 selects between J1’s 5 V and USB-C VBUS with priority for the AC source. A TLV62569 makes one 3.3 V rail from 5 V (330 kΩ + 120 kΩ over 100 kΩ, so 0.6 V × 5.5 = 3.3 V). The ESP32-P4-Core and its VBAT pin use that rail.
 
-The 12 V blower supply is available with the AC board. J9 exposes native USB Serial/JTAG for programming, debug and serial data.
+The 12 V blower supply is available with the AC board. J9 exposes native USB Serial/JTAG for programming, debug and serial data. J10 uses the AC board's 5 V rail through a TPS2553DBVR current-limited switch. A 150 µF capacitor buffers VBUS at the host port. The MCU can run and be programmed from USB-C alone. USB-A storage power requires the AC board.
 
 ## Parts chosen at schematic time
 
@@ -41,6 +41,8 @@ GPIO14 through GPIO19 are not brought out of the P4-Core, so the mux, the two ca
 | USB D+ to GL823K | 27 | 27 | 39 |
 | USB-C Serial/JTAG D− | — | 24 | 37 |
 | USB-C Serial/JTAG D+ | — | 25 | 38 |
+| USB-A High-Speed host D− | — | Dedicated DM | 35 |
+| USB-A High-Speed host D+ | — | Dedicated DP | 36 |
 | Mux select | 14 | 6 | 8 |
 | Reader card power | 15 | 7 | 9 |
 | Printer card power | 16 | 8 | 10 |

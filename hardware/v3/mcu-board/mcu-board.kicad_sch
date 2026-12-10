@@ -5,14 +5,629 @@
 	(uuid "0e71e50d-ec65-4f45-9571-da8a271215be")
 	(paper "A0")
 	(title_block
-		(title "DHSD v3 SD MCU board")
+		(title "DHSD v3 USB MCU board")
 		(date "2026-12-07")
 		(rev "0.3")
 		(company "Krish Patel")
-		(comment 1 "ESP32-P4-Core. Ethernet, camera, eMMC, and the muxed farm card are on this board.")
+		(comment 1 "ESP32-P4-Core with USB-A host, Ethernet, camera, eMMC and muxed microSD.")
 		(comment 2 "No pin cutting. One shared 3.3 V rail. WS2812 from 5 V.")
 	)
 	(lib_symbols
+		(symbol "Device:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286) (xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794) (xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Power_Protection:TPD2EUSB30"
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPD2EUSB30"
+				(at 7.62 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:Texas_DRT-3"
+				(at -19.05 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tpd2eusb30a.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "2-Channel ESD Protection for Super-Speed USB 3.0 Interface, DRT-3"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "ESD protection USB 3.0"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Texas*DRT*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPD2EUSB30_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 0) (xy -3.175 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 2.54) (xy -2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 -1.27) (xy -2.54 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -3.175 3.81)
+					(end 3.175 -3.81)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -3.175 0)
+					(radius 0.2794)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 1.27) (xy -3.81 1.27) (xy -3.175 2.54) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54) (xy -3.81 -2.54) (xy -3.175 -1.27) (xy -2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 3.81)
+					(radius 0.2794)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.81) (xy 0 -5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -3.81)
+					(radius 0.2794)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.508) (xy -0.635 -0.508) (xy 0 0.762) (xy 0.635 -0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.762) (xy -0.762 0.762) (xy -0.762 0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 3.81 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -1.27) (xy 3.81 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 3.175 0)
+					(radius 0.2794)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 1.27) (xy 2.54 1.27) (xy 3.175 2.54) (xy 3.81 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.81 -2.54) (xy 2.54 -2.54) (xy 3.175 -1.27) (xy 3.81 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 3.175 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TPD2EUSB30_1_1"
+				(pin passive line
+					(at -10.16 0 0)
+					(length 5.08)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 5.08)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -10.16 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "dhsd:TPS2553DBVR"
+			(pin_names (offset 0.762))
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U" (at 0 8.89 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "TPS2553DBVR" (at 0 11.43 0) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2553.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol "TPS2553DBVR_0_1"
+				(rectangle (start -10.16 6.35) (end 10.16 -6.35) (stroke (width 0.254) (type default)) (fill (type background)))
+			)
+			(symbol "TPS2553DBVR_1_1"
+				(pin power_in line (at -12.7 2.54 0) (length 2.54)
+					(name "IN" (effects (font (size 1.016 1.016))))
+					(number "1" (effects (font (size 1.016 1.016))))
+				)
+				(pin power_in line (at 0 -8.89 90) (length 2.54)
+					(name "GND" (effects (font (size 1.016 1.016))))
+					(number "2" (effects (font (size 1.016 1.016))))
+				)
+				(pin input line (at -12.7 -2.54 0) (length 2.54)
+					(name "EN" (effects (font (size 1.016 1.016))))
+					(number "3" (effects (font (size 1.016 1.016))))
+				)
+				(pin open_collector line (at 12.7 -2.54 180) (length 2.54)
+					(name "FAULT" (effects (font (size 1.016 1.016))))
+					(number "4" (effects (font (size 1.016 1.016))))
+				)
+				(pin passive line (at 12.7 0 180) (length 2.54)
+					(name "ILIM" (effects (font (size 1.016 1.016))))
+					(number "5" (effects (font (size 1.016 1.016))))
+				)
+				(pin power_out line (at 12.7 2.54 180) (length 2.54)
+					(name "OUT" (effects (font (size 1.016 1.016))))
+					(number "6" (effects (font (size 1.016 1.016))))
+				)
+			)
+		)
+		(symbol "dhsd:USB-226-BRW"
+			(pin_names (offset 0.762))
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J" (at 0 11.43 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "USB-226-BRW" (at 0 13.97 0) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "dhsd:USB_A_XUNPU_USB-226-BRW_Upright" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a3a0d8f8c417cff46a9020242f2dba17.pdf?productCode=C720524" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol "USB-226-BRW_0_1"
+				(rectangle (start -7.62 8.89) (end 7.62 -8.89) (stroke (width 0.254) (type default)) (fill (type background)))
+			)
+			(symbol "USB-226-BRW_1_1"
+				(pin power_in line (at -10.16 5.08 0) (length 2.54)
+					(name "VBUS" (effects (font (size 1.016 1.016))))
+					(number "1" (effects (font (size 1.016 1.016))))
+				)
+				(pin bidirectional line (at -10.16 2.54 0) (length 2.54)
+					(name "D-" (effects (font (size 1.016 1.016))))
+					(number "2" (effects (font (size 1.016 1.016))))
+				)
+				(pin bidirectional line (at -10.16 0 0) (length 2.54)
+					(name "D+" (effects (font (size 1.016 1.016))))
+					(number "3" (effects (font (size 1.016 1.016))))
+				)
+				(pin power_in line (at -10.16 -2.54 0) (length 2.54)
+					(name "GND" (effects (font (size 1.016 1.016))))
+					(number "4" (effects (font (size 1.016 1.016))))
+				)
+				(pin passive line (at -10.16 -5.08 0) (length 2.54)
+					(name "Shield" (effects (font (size 1.016 1.016))))
+					(number "SH" (effects (font (size 1.016 1.016))))
+				)
+			)
+		)
 		(symbol "dhsd:U2"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -545,8 +1160,8 @@
 				(pin bidirectional line (at -26.67 -31.75 180) (length 2.54) (name "CSI_D1_N" (effects (font (size 1.27 1.27)))) (number "32" (effects (font (size 1.27 1.27)))))
 				(pin bidirectional line (at -26.67 -34.29 180) (length 2.54) (name "CSI_D1_P" (effects (font (size 1.27 1.27)))) (number "33" (effects (font (size 1.27 1.27)))))
 				(pin power_in line (at -26.67 -36.83 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "34" (effects (font (size 1.27 1.27)))))
-				(pin no_connect line (at -26.67 -39.37 180) (length 2.54) (name "USBD_N" (effects (font (size 1.27 1.27)))) (number "35" (effects (font (size 1.27 1.27)))))
-				(pin no_connect line (at -26.67 -41.91 180) (length 2.54) (name "USBD_P" (effects (font (size 1.27 1.27)))) (number "36" (effects (font (size 1.27 1.27)))))
+				(pin bidirectional line (at -26.67 -39.37 180) (length 2.54) (name "USBD_N" (effects (font (size 1.27 1.27)))) (number "35" (effects (font (size 1.27 1.27)))))
+				(pin bidirectional line (at -26.67 -41.91 180) (length 2.54) (name "USBD_P" (effects (font (size 1.27 1.27)))) (number "36" (effects (font (size 1.27 1.27)))))
 				(pin bidirectional line (at -26.67 -44.45 180) (length 2.54) (name "USB_FS_N" (effects (font (size 1.27 1.27)))) (number "37" (effects (font (size 1.27 1.27)))))
 				(pin bidirectional line (at -26.67 -46.99 180) (length 2.54) (name "USB_FS_P" (effects (font (size 1.27 1.27)))) (number "38" (effects (font (size 1.27 1.27)))))
 				(pin bidirectional line (at 26.67 46.99 0) (length 2.54) (name "GPIO27" (effects (font (size 1.27 1.27)))) (number "39" (effects (font (size 1.27 1.27)))))
@@ -17026,7 +17641,7 @@
 		(pin "1" (uuid "9e184d7c-ee88-42d8-b423-6a763fe44dec"))
 		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "#PWR194") (unit 1))))
 	)
-	(text "DHSD v3 SD MCU. One 3.3 V rail from the switched 5 V powers the P4-Core and the board. GPIO14-19 are not on this module: mux GPIO6, reader power GPIO7, printer power GPIO8, aux GPIO12/13. Card power never both on. Mux low (100k pulldown) keeps the card with the printer. eMMC is Kioxia THGBMJG6C1LBAIL, 8 GB, 4-bit, 3.3 V VCC and VCCQ. WS2812 chain runs from 5 V through a 74AHCT1G125. USB D+/D- have 22 ohm and USBLC6. No module pin is cut."
+	(text "DHSD v3 USB MCU. One 3.3 V rail from the switched 5 V powers the P4-Core and the board. GPIO14-19 are not on this module: mux GPIO6, reader power GPIO7, printer power GPIO8, aux GPIO12/13. Card power never both on. Mux low (100k pulldown) keeps the card with the printer. eMMC is Kioxia THGBMJG6C1LBAIL, 8 GB, 4-bit, 3.3 V VCC and VCCQ. WS2812 chain runs from 5 V through a 74AHCT1G125. The internal SD reader and USB-C debug pairs have 22 ohm and USBLC6 protection. No module pin is cut."
 		(at 25 20 0)
 		(effects (font (size 1.27 1.27)))
 		(uuid "ab2066fb-435d-47a8-b476-24d2643a60ce")
@@ -17640,4 +18255,267 @@
 		(pin "1" (uuid "4e248349-353f-41c4-b411-1d3928e208b5"))
 		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "#PWR001") (unit 1))))
 	)
+	(wire (pts (xy 180.34 497.84) (xy 175.26 497.84)) (stroke (width 0) (type default)) (uuid "5602004c-3138-491b-acc7-0966eea89ef7"))
+	(global_label "USB_HOST_DM" (shape passive) (at 175.26 497.84 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "1e957d23-bdcd-4fab-9fb7-7f85b3a7d184"))
+	(wire (pts (xy 180.34 500.38) (xy 175.26 500.38)) (stroke (width 0) (type default)) (uuid "fbfaac08-8755-4843-9fb0-4de052f16415"))
+	(global_label "USB_HOST_DP" (shape passive) (at 175.26 500.38 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "c3f65919-55e6-4567-b015-68958bb85505"))
+	(text "USB-A storage host" (at 414.02 606.425 0) (effects (font (size 2.54 2.54)) (justify left)) (uuid "a867fed7-8f5e-464d-8001-086bb8566b7c"))
+	(text "Dedicated USB 2.0 High-Speed OTG PHY on U1 pads 35 and 36." (at 414.02 613.41 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f5059f85-f367-4fde-bf8d-260e3fa3bb3c"))
+	(text "VBUS comes from the AC board 5 V input. USB-C-only power is for the MCU and programming." (at 414.02 619.76 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ac8ce6ae-3e41-4c58-91e6-4c5dea2877bf"))
+	(symbol
+		(lib_id "dhsd:USB-226-BRW")
+		(at 635 650.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "281d6952-6a2f-4dd6-9a3b-9e1dd7fc2c30")
+		(property "Reference" "J10" (at 635 637.54 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "USB-226-BRW" (at 635 640.08 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "dhsd:USB_A_XUNPU_USB-226-BRW_Upright" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a3a0d8f8c417cff46a9020242f2dba17.pdf?productCode=C720524" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "USB-226-BRW" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C720524" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "370f3bba-5cbd-4108-a20f-7a72a6ab03f9"))
+		(pin "2" (uuid "465f3057-2396-4101-9a31-5060001532b5"))
+		(pin "3" (uuid "7bc932d7-8e4a-4120-bb89-3f5a8b965b73"))
+		(pin "4" (uuid "802f5ef8-63bd-468b-b1d0-234984c5b492"))
+		(pin "SH" (uuid "aa5c79a2-8346-4535-9776-de1abfa0ea9e"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "J10") (unit 1))))
+	)
+	(wire (pts (xy 624.84 645.16) (xy 613.41 645.16)) (stroke (width 0) (type default)) (uuid "77258377-5249-4603-a237-c4320e5d7821"))
+	(global_label "USB_HOST_VBUS" (shape passive) (at 613.41 645.16 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "cacb67d7-27cc-4635-9da1-896992dc1d4a"))
+	(wire (pts (xy 624.84 647.7) (xy 613.41 647.7)) (stroke (width 0) (type default)) (uuid "6645d01a-dcac-4a25-ac26-a0cc287af7dd"))
+	(global_label "USB_HOST_DM" (shape passive) (at 613.41 647.7 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "bc8661c1-34dd-4ee0-b895-82d3474d73f3"))
+	(wire (pts (xy 624.84 650.24) (xy 613.41 650.24)) (stroke (width 0) (type default)) (uuid "c138b0c5-bebc-4c26-a7fe-a04be4385438"))
+	(global_label "USB_HOST_DP" (shape passive) (at 613.41 650.24 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "eb662bfb-04ed-4212-8279-488475cf43a0"))
+	(wire (pts (xy 624.84 652.78) (xy 619.76 652.78)) (stroke (width 0) (type default)) (uuid "ac785749-5480-40f1-b6ef-2c1a6c4734ff"))
+	(wire (pts (xy 619.76 652.78) (xy 619.76 655.32)) (stroke (width 0) (type default)) (uuid "aba0955f-cd93-487a-b858-0ab7872cb843"))
+	(wire (pts (xy 624.84 655.32) (xy 619.76 655.32)) (stroke (width 0) (type default)) (uuid "4993011a-3988-47c6-beb3-0df29bfe84b5"))
+	(wire (pts (xy 619.76 655.32) (xy 619.76 660.4)) (stroke (width 0) (type default)) (uuid "31b6fc35-2e5a-43f7-ac0a-94e1c99cead9"))
+	(junction (at 619.76 655.32) (diameter 0) (color 0 0 0 0) (uuid "6fdd9495-c365-47e7-85ba-b11e44a74512"))
+	(symbol
+		(lib_id "dhsd:GND")
+		(at 619.76 660.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "46dece82-d09a-462d-8ecc-31d4a4649c3a")
+		(property "Reference" "#PWR201" (at 619.76 658.4 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 619.76 663.9 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 619.76 660.4 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 619.76 660.4 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "dea06348-e5c3-487b-bb3b-44e1b09620e9"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "#PWR201") (unit 1))))
+	)
+	(symbol
+		(lib_id "Power_Protection:TPD2EUSB30")
+		(at 568.96 647.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "64d2af32-b1fa-4ff9-a4cd-803f7589ade5")
+		(property "Reference" "U14" (at 568.96 635 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "TPD2EUSB30DRTR" (at 568.96 637.54 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:Texas_DRT-3" (at 568.96 647.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf" (at 568.96 647.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "TPD2EUSB30DRTR" (at 568.96 647.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C97502" (at 568.96 647.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5eb6bdae-71f6-486a-9b6e-1ef05280c8de"))
+		(pin "2" (uuid "754e08cb-3e73-4bdc-9e0c-0ad014dba0dc"))
+		(pin "3" (uuid "cc5c408f-541c-4ce7-af79-e39b1cc2351e"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "U14") (unit 1))))
+	)
+	(wire (pts (xy 558.8 647.7) (xy 551.18 647.7)) (stroke (width 0) (type default)) (uuid "2dce11ce-e4dd-4b1d-a19f-fba178a73fed"))
+	(global_label "USB_HOST_DP" (shape passive) (at 551.18 647.7 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "88a3eb36-389f-49c8-bacf-e60bf2c6607d"))
+	(wire (pts (xy 579.12 647.7) (xy 586.74 647.7)) (stroke (width 0) (type default)) (uuid "1deb5195-a987-44d5-b284-1cb73a726ee3"))
+	(global_label "USB_HOST_DM" (shape passive) (at 586.74 647.7 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid "06c8bbf9-a073-4a5e-b58e-3bd831af269a"))
+	(wire (pts (xy 568.96 657.86) (xy 568.96 660.4)) (stroke (width 0) (type default)) (uuid "c4e8cebd-0792-4ef4-9419-04288d60e0c5"))
+	(symbol
+		(lib_id "dhsd:GND")
+		(at 568.96 660.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "bd4e0072-c3fb-4e7e-8a99-06f6d101cd87")
+		(property "Reference" "#PWR202" (at 568.96 658.4 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 568.96 663.9 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 568.96 660.4 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 568.96 660.4 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "cf675826-4e7f-4651-a836-289b035857da"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "#PWR202") (unit 1))))
+	)
+	(symbol
+		(lib_id "dhsd:TPS2553DBVR")
+		(at 477.52 647.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1a851336-b8eb-48b0-be2c-e184a6ba8643")
+		(property "Reference" "U15" (at 477.52 636.27 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "TPS2553DBVR" (at 477.52 638.81 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 477.52 647.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2553.pdf" (at 477.52 647.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "TPS2553DBVR" (at 477.52 647.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C55266" (at 477.52 647.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4c93c5e7-9418-4c53-a401-5ab352f52a5b"))
+		(pin "2" (uuid "6cab4725-0ee1-4dc3-86ec-4493891c2ea9"))
+		(pin "3" (uuid "570216c7-3182-41ae-8d1f-8e68283c9ab6"))
+		(pin "4" (uuid "f45c02d6-2fc4-4335-a59e-653dacb04846"))
+		(pin "5" (uuid "bfb645b3-275d-4264-a5cf-87d653777251"))
+		(pin "6" (uuid "f3274947-66ca-43b3-9ce2-949d5458b336"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "U15") (unit 1))))
+	)
+	(wire (pts (xy 464.82 645.16) (xy 459.74 645.16)) (stroke (width 0) (type default)) (uuid "6c78cd1f-0a5a-4701-92f1-28855ed51dbb"))
+	(wire (pts (xy 459.74 645.16) (xy 448.31 645.16)) (stroke (width 0) (type default)) (uuid "5a83b99d-4235-46e8-85a7-bd858263c77f"))
+	(wire (pts (xy 459.74 645.16) (xy 459.74 650.24)) (stroke (width 0) (type default)) (uuid "0d9253ca-f21d-4e6d-a06a-192afae43bae"))
+	(wire (pts (xy 459.74 650.24) (xy 464.82 650.24)) (stroke (width 0) (type default)) (uuid "4599aa3d-b636-4335-bb3c-50b6cea4138d"))
+	(wire (pts (xy 448.31 645.16) (xy 434.34 645.16)) (stroke (width 0) (type default)) (uuid "8fda6f74-9354-4a44-9e56-e4c748a62558"))
+	(global_label "AC_5V_IN" (shape passive) (at 434.34 645.16 180) (effects (font (size 1.016 1.016)) (justify right)) (uuid "81e1f7f3-045b-42a8-86d1-89aa03e49045"))
+	(junction (at 459.74 645.16) (diameter 0) (color 0 0 0 0) (uuid "f14d3fdc-3c8e-44d7-9b4d-8e23a7b0ddc9"))
+	(junction (at 448.31 645.16) (diameter 0) (color 0 0 0 0) (uuid "509df52c-41e1-4625-901c-c8e8419f0bc3"))
+	(wire (pts (xy 477.52 656.59) (xy 477.52 668.02)) (stroke (width 0) (type default)) (uuid "e8d7e2b6-cba7-4a5d-8c2d-b9d2e63242d3"))
+	(symbol
+		(lib_id "dhsd:GND")
+		(at 477.52 668.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "e4733f37-a3d2-47b9-98c9-15d1ab8f5ec6")
+		(property "Reference" "#PWR203" (at 477.52 666.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 477.52 671.52 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 477.52 668.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 477.52 668.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "0c2030a6-b163-48e9-b508-1b8fcd84b46f"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "#PWR203") (unit 1))))
+	)
+	(no_connect (at 490.22 650.24) (uuid "ff1e5c98-c1e5-437b-b3c7-9178c9562722"))
+	(symbol
+		(lib_id "Device:C")
+		(at 448.31 656.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1668dda2-723e-4c69-83c8-e1b1e8dd8c79")
+		(property "Reference" "C42" (at 444.5 655.32 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100nF" (at 442 657.86 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 448.31 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 448.31 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "CL05B104KB54PNC" (at 448.31 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C307331" (at 448.31 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "567b34b5-71ee-404d-b0e3-60a05b8884c6"))
+		(pin "2" (uuid "a14cacab-639c-40a5-8c7e-21d03b8c3449"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "C42") (unit 1))))
+	)
+	(wire (pts (xy 448.31 645.16) (xy 448.31 652.78)) (stroke (width 0) (type default)) (uuid "110f3a9b-109b-474e-9587-f58c58e9fbdf"))
+	(wire (pts (xy 448.31 660.4) (xy 448.31 668.02)) (stroke (width 0) (type default)) (uuid "036ea75a-ca82-42b2-b397-4c4fc8ac6a93"))
+	(symbol
+		(lib_id "dhsd:GND")
+		(at 448.31 668.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b0837684-ed3b-41ff-ba75-a2413e566b03")
+		(property "Reference" "#PWR204" (at 448.31 666.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 448.31 671.52 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 448.31 668.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 448.31 668.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6ffe79bd-e41d-47f4-8b52-853d382c60e7"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "#PWR204") (unit 1))))
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 500.38 656.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d1b81c21-d5e1-40f1-9bf1-c15806054e0a")
+		(property "Reference" "R58" (at 504.5 655.32 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "46.4k" (at 505.8 657.86 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 500.38 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 500.38 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "RC-02K4642FT" (at 500.38 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C48971910" (at 500.38 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "974ec15a-a013-42a5-8a7f-8099ad2e0837"))
+		(pin "2" (uuid "ca8584c3-902c-4179-893c-2d67b617aeba"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "R58") (unit 1))))
+	)
+	(wire (pts (xy 490.22 647.7) (xy 500.38 647.7)) (stroke (width 0) (type default)) (uuid "1f118a3e-cb88-447b-a4e9-fceb592cf48c"))
+	(wire (pts (xy 500.38 647.7) (xy 500.38 652.78)) (stroke (width 0) (type default)) (uuid "e783ee21-0560-4f39-a997-d0fb2ec8a422"))
+	(wire (pts (xy 500.38 660.4) (xy 500.38 668.02)) (stroke (width 0) (type default)) (uuid "2b24602e-0324-47fd-9e14-68a4dac1fc7a"))
+	(symbol
+		(lib_id "dhsd:GND")
+		(at 500.38 668.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "1379f607-7013-4422-9ae1-b856c8cd269c")
+		(property "Reference" "#PWR205" (at 500.38 666.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 500.38 671.52 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 500.38 668.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 500.38 668.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3533d816-6db8-49ab-a4c2-29c6e02532a1"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "#PWR205") (unit 1))))
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 523.24 656.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6b796d99-6040-4b96-9153-8abdf8135b90")
+		(property "Reference" "C43" (at 529.59 655.32 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "150uF / 10V" (at 533.4 657.86 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.8" (at 523.24 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 523.24 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "EEEFK1A151P" (at 523.24 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C264054" (at 523.24 656.59 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "86f1a04d-c2ac-42a7-89b9-e6c894a69db9"))
+		(pin "2" (uuid "40b139da-0207-4e4f-a581-89cfa4f36082"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "C43") (unit 1))))
+	)
+	(wire (pts (xy 490.22 645.16) (xy 523.24 645.16)) (stroke (width 0) (type default)) (uuid "70c989a3-8771-4ef9-bf90-1a97258722ea"))
+	(wire (pts (xy 523.24 645.16) (xy 523.24 652.78)) (stroke (width 0) (type default)) (uuid "a2867b83-d8ee-4a7d-81ff-a22f346ba4af"))
+	(wire (pts (xy 523.24 645.16) (xy 533.4 645.16)) (stroke (width 0) (type default)) (uuid "0e04a64e-db86-45e7-878a-33f42b46a68e"))
+	(global_label "USB_HOST_VBUS" (shape passive) (at 533.4 645.16 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid "15068acf-0201-48a2-aac9-4ef83b08210a"))
+	(junction (at 523.24 645.16) (diameter 0) (color 0 0 0 0) (uuid "9fc8b94c-5712-41cb-bc41-9518625b9ac3"))
+	(wire (pts (xy 523.24 660.4) (xy 523.24 668.02)) (stroke (width 0) (type default)) (uuid "cfcc15a2-9980-42bf-ac62-d7f79c4ec8b8"))
+	(symbol
+		(lib_id "dhsd:GND")
+		(at 523.24 668.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d2f9ae16-6632-44c4-b332-38a89fe84dc6")
+		(property "Reference" "#PWR206" (at 523.24 666.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 523.24 671.52 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 523.24 668.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 523.24 668.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "30143a78-9706-4678-9282-afc8ad97f0b3"))
+		(instances (project "mcu-board" (path "/0e71e50d-ec65-4f45-9571-da8a271215be" (reference "#PWR206") (unit 1))))
+	)
+	(text "R58 sets a nominal 0.56 A current limit for a 500 mA USB load." (at 414.02 680.72 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "78485175-05ba-4e16-a929-eb8d40e4c6a8"))
 )
