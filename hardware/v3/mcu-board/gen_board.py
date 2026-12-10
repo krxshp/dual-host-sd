@@ -272,14 +272,6 @@ def write_emmc():
 
 
 def write_simple():
-    # 5.7 x 5.2 mm inductor, pads on the short ends
-    lines = fp_header("L_5.7x5.2", "Inductor 5.7 x 5.2 mm, CXP0530 class")
-    lines.append(fp_pad("1", -1.9, 0, 2.0, 4.4))
-    lines.append(fp_pad("2", 1.9, 0, 2.0, 4.4))
-    lines.append(fp_rect(-2.85, -2.6, 2.85, 2.6, "F.Fab", 0.1))
-    lines.append(fp_rect(-3.3, -3.05, 3.3, 3.05, "F.CrtYd", 0.05))
-    save_fp("L_5.7x5.2", lines)
-
     # 3.0 x 2.0 mm tactile, two pads. Confirm against C256107 before fab.
     lines = fp_header("SW_3x2", "Tactile 3.0 x 2.0 mm, 1TS015 class, two pads")
     lines.append(fp_pad("1", -1.45, 0, 1.0, 1.4))
@@ -392,13 +384,12 @@ def build_parts():
     add(
         "L1",
         "2.2uH",
-        "dhsd:L_5.7x5.2",
+        "dhsd:L_TDK_SPM4012-LR",
         [pin(1, "1", "passive", "left", "SW_3V3"), pin(2, "2", "passive", "right", "+3V3")],
         "pwr",
         36,
         58,
-        mpn="CXP0530-2R2M-AG",
-        lcsc="C7461347",
+        mpn="SPM4012T-2R2M-LR",
     )
     R("R1", "330k", "+3V3", "FB_A", 28, 52, "pwr")
     R("R2", "120k", "FB_A", "FB_3V3", 32, 52, "pwr")
@@ -412,8 +403,8 @@ def build_parts():
 
     add(
         "J1",
-        "B9B-XH-A",
-        "Connector_JST:JST_XH_B9B-XH-A_1x09_P2.50mm_Vertical",
+        "44428-1005",
+        "dhsd:Molex_MicroFit_BMI_44428-1005_2x05",
         [
             pin(1, "GND", "passive", "left", "GND"),
             pin(2, "+12V", "passive", "left", "+12V"),
@@ -424,12 +415,12 @@ def build_parts():
             pin(7, "FAULT", "passive", "right", "LINK_FAULT_J"),
             pin(8, "PGOOD", "passive", "right", "LINK_PG_J"),
             pin(9, "GND", "passive", "left", "GND"),
+            pin(10, "RESERVED", "no_connect", "right", None),
         ],
         "pwr",
         14,
         44,
-        mpn="B9B-XH-A(LF)(SN)",
-        lcsc="C157966",
+        mpn="44428-1005",
     )
     R("R4", "1k", "LINK_RX_J", "UART_RX", 22, 46, "io")
     R("R5", "1k", "UART_TX", "LINK_TX_J", 22, 42, "io")
@@ -739,14 +730,13 @@ def build_parts():
     R("R24", "10k", "TACH", "+3V3", 36, 20, "io")
     add(
         "D1",
-        "SS34",
-        "Diode_SMD:D_SMA",
-        [pin(1, "A", "passive", "left", "GND"), pin(2, "K", "passive", "right", "+12V")],
+        "PMEG4030ER",
+        "Diode_SMD:Nexperia_CFP3_SOD-123W",
+        [pin(2, "A", "passive", "left", "GND"), pin(1, "K", "passive", "right", "+12V")],
         "io",
         42,
         16,
-        mpn="SS34",
-        lcsc="C8678",
+        mpn="PMEG4030ER,115",
     )
     add(
         "J6",
@@ -1103,7 +1093,7 @@ def build_parts():
     add(
         "U5",
         "GL823K",
-        "Package_SO:SSOP-16_3.9x4.9mm_P0.635mm",
+        "dhsd:SSOP-16_GL823K",
         gl,
         "sd",
         78,
@@ -1830,7 +1820,7 @@ def relayout():
     top = {
         # Module. CSI edge faces down. eMMC and the RJ45 sit above it. SD path is to the right.
         "U1": (40, 32, 0),
-        "J1": (12, 36, 90),
+        "J1": (23.575, 14.955, -90),
         "U6": (26, 51, 0),
         "U7": (42, 51, 0),
         "Y1": (50, 51, 90),
@@ -1847,9 +1837,9 @@ def relayout():
         "SW2": (23, 26, 0),
         "SW3": (23, 30, 0),
         "SW4": (23, 34, 0),
-        "SW5": (23, 18, 0),
-        "LED1": (20, 14, 0),
-        "LED2": (26, 14, 0),
+        "SW5": (17.105, 21.855, 0),
+        "LED1": (14.105, 27.555, 0),
+        "LED2": (17.305, 27.555, 0),
         "LED3": (11, 47, 0),
         "LED4": (11, 51, 0),
         "LED5": (11, 55, 0),

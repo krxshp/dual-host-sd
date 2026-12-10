@@ -1,0 +1,121 @@
+#VRML V2.0 utf8
+# Assembly illustration based on Molex SD-44428-001.
+# PCB geometry and mating drawings control mechanical fit.
+DEF BODY Appearance { material Material { diffuseColor 0.14 0.15 0.16 } }
+DEF TIN Appearance { material Material { diffuseColor 0.61 0.63 0.65 specularColor 0.40 0.40 0.40 } }
+DEF GOLD Appearance { material Material { diffuseColor 0.76 0.54 0.22 specularColor 0.44 0.38 0.30 } }
+Group {
+  children [
+    Transform { translation -2.36220 -3.39764 0.21654 children [
+      Shape { appearance USE BODY geometry Box { size 8.66142 4.56693 0.43307 } }
+    ] }
+    Transform { translation -2.36220 -3.39764 4.46850 children [
+      Shape { appearance USE BODY geometry Box { size 8.66142 4.56693 0.43307 } }
+    ] }
+    Transform { translation -6.45669 -3.39764 2.34252 children [
+      Shape { appearance USE BODY geometry Box { size 0.47244 4.56693 4.68504 } }
+    ] }
+    Transform { translation 1.73228 -3.39764 2.34252 children [
+      Shape { appearance USE BODY geometry Box { size 0.47244 4.56693 4.68504 } }
+    ] }
+    Transform { translation -2.36220 -1.35039 2.34252 children [
+      Shape { appearance USE BODY geometry Box { size 7.71654 0.47244 3.81890 } }
+    ] }
+    Transform { translation -4.60630 -5.01969 4.15354 children [
+      Shape { appearance USE BODY geometry Box { size 0.33465 1.31890 0.25591 } }
+    ] }
+    Transform { translation -0.11811 -5.01969 4.15354 children [
+      Shape { appearance USE BODY geometry Box { size 0.33465 1.31890 0.25591 } }
+    ] }
+    Transform { translation 0.00000 0.00000 0.52165 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 2.46063 } }
+    ] }
+    Transform { translation 0.00000 -0.79724 1.75197 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 1.59449 0.25197 } }
+    ] }
+    Transform { translation 0.00000 -3.34646 1.75197 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation 0.00000 1.18110 1.11220 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 3.64173 } }
+    ] }
+    Transform { translation 0.00000 -0.20669 2.93307 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 2.77559 0.25197 } }
+    ] }
+    Transform { translation 0.00000 -3.34646 2.93307 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation -1.18110 0.00000 0.52165 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 2.46063 } }
+    ] }
+    Transform { translation -1.18110 -0.79724 1.75197 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 1.59449 0.25197 } }
+    ] }
+    Transform { translation -1.18110 -3.34646 1.75197 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation -1.18110 1.18110 1.11220 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 3.64173 } }
+    ] }
+    Transform { translation -1.18110 -0.20669 2.93307 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 2.77559 0.25197 } }
+    ] }
+    Transform { translation -1.18110 -3.34646 2.93307 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation -2.36220 0.00000 0.52165 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 2.46063 } }
+    ] }
+    Transform { translation -2.36220 -0.79724 1.75197 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 1.59449 0.25197 } }
+    ] }
+    Transform { translation -2.36220 -3.34646 1.75197 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation -2.36220 1.18110 1.11220 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 3.64173 } }
+    ] }
+    Transform { translation -2.36220 -0.20669 2.93307 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 2.77559 0.25197 } }
+    ] }
+    Transform { translation -2.36220 -3.34646 2.93307 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation -3.54331 0.00000 0.52165 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 2.46063 } }
+    ] }
+    Transform { translation -3.54331 -0.79724 1.75197 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 1.59449 0.25197 } }
+    ] }
+    Transform { translation -3.54331 -3.34646 1.75197 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation -3.54331 1.18110 1.11220 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 3.64173 } }
+    ] }
+    Transform { translation -3.54331 -0.20669 2.93307 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 2.77559 0.25197 } }
+    ] }
+    Transform { translation -3.54331 -3.34646 2.93307 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation -4.72441 0.00000 0.52165 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 2.46063 } }
+    ] }
+    Transform { translation -4.72441 -0.79724 1.75197 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 1.59449 0.25197 } }
+    ] }
+    Transform { translation -4.72441 -3.34646 1.75197 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+    Transform { translation -4.72441 1.18110 1.11220 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 0.25197 3.64173 } }
+    ] }
+    Transform { translation -4.72441 -0.20669 2.93307 children [
+      Shape { appearance USE TIN geometry Box { size 0.25197 2.77559 0.25197 } }
+    ] }
+    Transform { translation -4.72441 -3.34646 2.93307 children [
+      Shape { appearance USE GOLD geometry Box { size 0.25197 3.50394 0.25197 } }
+    ] }
+  ]
+}
