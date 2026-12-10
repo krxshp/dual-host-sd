@@ -22,4 +22,5 @@
 	(pad "10" smd rect (at 5.8499 0.7856) (size 2.6 3.3) (layers "F.Cu" "F.Paste" "F.Mask"))
 	(fp_rect (start -7.5499 -2.0859) (end 7.5499 2.8356) (stroke (width 0.05) (type default)) (fill no) (layer "F.CrtYd"))
 	(fp_rect (start -7.1499 -1.6859) (end 7.1499 2.4356) (stroke (width 0.1) (type default)) (fill no) (layer "F.Fab"))
+	(model "${KIPRJMOD}/footprints/models/AFA07-S08FCA-00.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

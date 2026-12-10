@@ -167,4 +167,5 @@
 	(fp_line (start -6.5 -4.6) (end -5.4 -5.75) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
 	(fp_rect (start -6.9 -6.15) (end 6.9 6.15) (stroke (width 0.05) (type default)) (fill no) (layer "F.CrtYd"))
 	(fp_line (start -6.2 -4.6) (end -5.6 -5.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+	(model "${KIPRJMOD}/footprints/models/THGBMJG6C1LBAIL.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

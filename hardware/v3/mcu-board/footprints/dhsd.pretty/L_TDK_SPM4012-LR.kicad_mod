@@ -24,4 +24,5 @@
 	)
 	(pad "1" smd rect (at -1.65 0) (size 1.65 2.3) (layers "F.Cu" "F.Paste" "F.Mask"))
 	(pad "2" smd rect (at 1.65 0) (size 1.65 2.3) (layers "F.Cu" "F.Paste" "F.Mask"))
+	(model "${KIPRJMOD}/footprints/models/SPM4012-LR.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

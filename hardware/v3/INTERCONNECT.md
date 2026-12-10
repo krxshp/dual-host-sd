@@ -9,10 +9,10 @@ Use the manufacturer’s **component-side** PCB drawings when assigning pad numb
 | 1 | SELV ground | Common | Ground return |
 | 2 | Fused +12 V | AC to MCU | 0.75 A nominal PTC hold current. Available only from the AC board. |
 | 3 | Current-limited +5 V | AC to MCU | Approximately 1.45 A nominal current limit. Feeds the priority input of the MCU power mux. |
-| 4 | Reserved | — | Open on both boards |
-| 5 | Reserved | — | Open on both boards |
-| 6 | OUTLET_REQ | MCU to AC | Active high, 3.3 V logic. AC-side pull-down keeps the normally open outlet relay off during reset or when the MCU is absent. |
-| 7 | Reserved | — | Open on both boards |
+| 4 | UART_AC_TX | AC to MCU | Driven by the restored AC board. Open on the MCU board. |
+| 5 | UART_AC_RX | MCU to AC | Input on the restored AC board. Open on the MCU board. |
+| 6 | OUTLET_REQ | MCU to AC | Active high, 3.3 V logic. The restored AC board uses this as the supervisor’s outlet request input. |
+| 7 | FAULT_N | AC to MCU | Driven by the restored AC board. Open on the MCU board. |
 | 8 | Reserved | — | Open on both boards |
 | 9 | SELV ground | Common | Second ground return |
 | 10 | Reserved | — | Open on both boards |

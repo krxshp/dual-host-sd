@@ -44,7 +44,5 @@
 	(pad "8" thru_hole circle (at -6 -3) (size 1.8 1.8) (drill 1.02) (layers "*.Cu" "*.Mask"))
 	(pad "9" thru_hole circle (at -9 -3) (size 1.8 1.8) (drill 1.02) (layers "*.Cu" "*.Mask"))
 	(pad "10" thru_hole circle (at -12 -3) (size 1.8 1.8) (drill 1.02) (layers "*.Cu" "*.Mask"))
-	(model "${KIPRJMOD}/footprints/models/Molex_44428-1005.wrl"
-		(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))
-	)
+	(model "${KIPRJMOD}/footprints/models/Molex_44428-1005.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

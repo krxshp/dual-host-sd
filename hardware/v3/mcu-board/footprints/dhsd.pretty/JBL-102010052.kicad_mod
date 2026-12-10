@@ -28,5 +28,5 @@
 	(fp_rect (start -7.375 -9.65) (end 7.375 4.85) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
 	(fp_rect (start -8.75 -9.95) (end 8.75 6.5) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
 	(fp_line (start -7.375 -9.65) (end 7.375 -9.65) (stroke (width 0.1) (type dash)) (layer "Dwgs.User"))
-	(model "${KIPRJMOD}/footprints/models/JBL-102010052.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KIPRJMOD}/footprints/models/JBL-102010052.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

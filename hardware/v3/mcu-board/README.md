@@ -6,9 +6,9 @@ Use the checked-in KiCad files for placement review. `gen_board.py` and `route_b
 
 ## Board
 
-The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy both sides. The servo, GPIO, fan and UART connectors face out of the top edge. The microSD socket and USB-C receptacle face right and the RJ45 jack faces down. The camera ribbon inserts perpendicular to the PCB into J3.
+The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy both sides. The servo, GPIO, fan and UART headers stand vertically along the top edge. The microSD socket and USB-C receptacle face right. The RJ45, camera and printer flex face outward along the bottom edge.
 
-J1 mates off the left edge to J3 on the AC board. The two mating edges are 88.00 mm long. See the [interconnect pinout](../INTERCONNECT.md) and [placement measurements](../../../RESULT.md). The PCB contains zero traces, routing vias and copper zones. Routing starts after placement approval.
+J1 mates off the left edge to J3 on the AC board. The two mating edges are 88.00 mm long. See the [interconnect pinout](../INTERCONNECT.md) and [R3b placement measurements](../../../RESULT_R3B.md). The PCB contains zero traces, routing vias and copper zones. Routing starts after placement approval.
 
 ## Power
 
@@ -20,7 +20,7 @@ The 12 V blower supply is available with the AC board. J9 exposes native USB Ser
 
 - Module: Waveshare ESP32-P4-Core, 24 × 20 mm, 1 mm stamp, 16 MB flash, 32 MB PSRAM. A 100-piece quote is still open. The footprint follows the module schematic: pin 1 is ESP_EN at the top of the short side, then counter-clockwise.
 - eMMC: Kioxia THGBMJG6C1LBAIL, LCSC C524518, 8 GB, 153-ball, 11.5 × 13 mm. VCC and VCCQ are both 3.3 V. There is no 1.8 V switch. It is a cache, not the boot device. Boot is the module's own SPI flash.
-- Camera connector: TE 1-1734248-5, LCSC C2922285, with top entry, 15 contacts at 1 mm pitch and the CSI pinout below.
+- Camera connector: Amphenol SFW15R-2STE1LF, LCSC C3167933, with side entry and 15 top-side contacts at 1.0 mm pitch. Insert the ribbon with the exposed contacts facing away from the board.
 
 ## Pin map
 
