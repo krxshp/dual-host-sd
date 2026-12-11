@@ -1,9 +1,9 @@
-(footprint "C14_Inlet_RT-C14B-A00-13-R"
+(footprint "AC_Inlet_Harness_Termination_1x03_P7mm"
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "IEC 60320 C14 Right-Angle PCB Inlet, 10A (RT-C14B-A00-13-R / LCSC C18221890, pad spacing from v2.1 RT-C14-B20B-JJ)")
+	(descr "Three top-side wire terminations for panel-mounted Legion RT-C14B-A00-13-R inlet, L/PE/N, 7 mm pitch")
 	(tags "C14 AC inlet mains through-hole")
 	(property "Reference" "REF**"
 		(at 0 -4.800 0)
@@ -11,46 +11,38 @@
 		(uuid "88733d36-0203-47e2-9e40-8cb6c40a8efa")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(property "Value" "C14_Inlet_RT-C14B-A00-13-R"
+	(property "Value" "AC_Inlet_Harness_Termination_1x03_P7mm"
 		(at 0 10.000 0)
 		(layer "F.Fab")
 		(uuid "eb88d9f5-36ee-4b46-9437-d030553ef77b")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c3a9c47df3f31f75aae51aea6eb8abea.pdf?productCode=C18221890"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "f23297f9-b8df-418d-8021-b8dfc6f41e84")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(property "Description" "IEC 60320 C14 Right-Angle PCB Inlet, 10A (RT-C14B-A00-13-R / LCSC C18221890, pad spacing from v2.1 RT-C14-B20B-JJ)"
+	(property "Description" "Three top-side wire terminations for panel-mounted Legion RT-C14B-A00-13-R inlet, L/PE/N, 7 mm pitch"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "3be30955-0ffe-46aa-8b2f-e2ecc7e5bb59")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(attr through_hole)
+	(attr through_hole exclude_from_pos_files)
 	(fp_rect
-		(start -15.500 -3.200)
-		(end 15.500 19.600)
+		(start -9.2 -2.4)
+		(end 9.2 2.4)
 		(stroke (width 0.1) (type solid))
 		(fill none)
 		(layer "F.Fab")
 		(uuid "58591fa7-35fa-4a13-a62b-c05191f96c2f")
 	)
 	(fp_rect
-		(start -15.700 -3.400)
-		(end 15.700 19.800)
-		(stroke (width 0.12) (type solid))
-		(fill none)
-		(layer "F.SilkS")
-		(uuid "7b570892-c534-4922-b190-98a345d9b1e7")
-	)
-	(fp_rect
-		(start -16.200 -3.900)
-		(end 16.200 20.300)
+		(start -10.2 -4.2)
+		(end 10.2 4.2)
 		(stroke (width 0.05) (type solid))
 		(fill none)
 		(layer "F.CrtYd")

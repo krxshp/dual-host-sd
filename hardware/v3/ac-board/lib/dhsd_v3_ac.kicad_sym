@@ -9,6 +9,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files no)
 		(property "Reference" "J"
 			(at 0 6.35 0)
 			(effects
@@ -25,7 +26,7 @@
 				)
 			)
 		)
-		(property "Footprint" "dhsd_v3_ac:C14_Inlet_RT-C14B-A00-13-R"
+		(property "Footprint" "dhsd_v3_ac:AC_Inlet_Harness_Termination_1x03_P7mm"
 			(at 0 0 0)
 			(effects
 				(font
@@ -34,7 +35,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C18221890.html"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c3a9c47df3f31f75aae51aea6eb8abea.pdf?productCode=C18221890"
 			(at 0 0 0)
 			(effects
 				(font
@@ -43,7 +44,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "IEC 60320 C14 AC Inlet 10A 125/250V Right-Angle PCB (LCSC C18221890)"
+		(property "Description" "Legion 10 A fused panel inlet with three top-side PCB harness terminations (LCSC C18221890)"
 			(at 0 0 0)
 			(effects
 				(font

@@ -1,0 +1,21 @@
+#VRML V2.0 utf8
+# Qualtek 739W-X2/32 nominal vertical envelope and face from the manufacturer drawing.
+Transform { translation 0 1.14173 4.92126 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 9.44882 9.44882 9.84252 } } ] }
+Transform { translation 0 1.14173 10.2362 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 10.6299 10.6299 0.787402 } } ] }
+Transform { translation 0 -3.25788 11.2205 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 10.6299 1.83071 1.1811 } } ] }
+Transform { translation 0 5.16732 11.2205 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 10.6299 2.57874 1.1811 } } ] }
+Transform { translation -4.32087 0.767714 11.2205 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 1.98819 6.22047 1.1811 } } ] }
+Transform { translation 4.32087 0.767714 11.2205 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 1.98819 6.22047 1.1811 } } ] }
+Transform { translation 0 0.669291 11.2205 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 6.65354 0.314961 1.1811 } } ] }
+Transform { translation -2.37205 -0.649606 11.2205 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 1.90945 2.32283 1.1811 } } ] }
+Transform { translation 2.37205 -0.649606 11.2205 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 1.90945 2.32283 1.1811 } } ] }
+Transform { translation 0 2.61811 11.2205 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 shininess 0.24 } } geometry Box { size 3.62205 3.58268 1.1811 } } ] }
+Transform { translation -2.5689 2.61811 10.689 children [ Shape { appearance Appearance { material Material { diffuseColor 0.035 0.035 0.038 shininess 0.1 } } geometry Box { size 1.51575 3.58268 0.11811 } } ] }
+Transform { translation 2.5689 2.61811 10.689 children [ Shape { appearance Appearance { material Material { diffuseColor 0.035 0.035 0.038 shininess 0.1 } } geometry Box { size 1.51575 3.58268 0.11811 } } ] }
+Transform { translation 0 -0.649606 10.689 children [ Shape { appearance Appearance { material Material { diffuseColor 0.035 0.035 0.038 shininess 0.1 } } geometry Box { size 2.83465 2.32283 0.11811 } } ] }
+Transform { translation -2.5 2.54921 10.8307 children [ Shape { appearance Appearance { material Material { diffuseColor 0.67 0.6 0.43 specularColor 0.4 0.39 0.35 shininess 0.54 } } geometry Box { size 0.787402 2.38189 0.149606 } } ] }
+Transform { translation -2.5 2.33268 -1.1811 children [ Shape { appearance Appearance { material Material { diffuseColor 0.67 0.6 0.43 specularColor 0.4 0.39 0.35 shininess 0.54 } } geometry Box { size 1.1811 0.177165 2.3622 } } ] }
+Transform { translation 2.5 2.54921 10.8307 children [ Shape { appearance Appearance { material Material { diffuseColor 0.67 0.6 0.43 specularColor 0.4 0.39 0.35 shininess 0.54 } } geometry Box { size 0.787402 2.38189 0.149606 } } ] }
+Transform { translation 2.5 2.33268 -1.1811 children [ Shape { appearance Appearance { material Material { diffuseColor 0.67 0.6 0.43 specularColor 0.4 0.39 0.35 shininess 0.54 } } geometry Box { size 1.1811 0.177165 2.3622 } } ] }
+Transform { translation 0 -0.688976 10.8307 children [ Shape { appearance Appearance { material Material { diffuseColor 0.67 0.6 0.43 specularColor 0.4 0.39 0.35 shininess 0.54 } } geometry Box { size 1.5748 1.29921 0.149606 } } ] }
+Transform { translation 0 -0.531496 -1.1811 children [ Shape { appearance Appearance { material Material { diffuseColor 0.67 0.6 0.43 specularColor 0.4 0.39 0.35 shininess 0.54 } } geometry Box { size 1.1811 0.15748 2.3622 } } ] }

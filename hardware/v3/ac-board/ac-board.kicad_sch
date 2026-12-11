@@ -22,7 +22,7 @@
 				(exclude_from_sim no)
 				(in_bom yes)
 				(on_board yes)
-				(in_pos_files yes)
+				(in_pos_files no)
 				(duplicate_pin_numbers_are_jumpers no)
 				(property "Reference" "J"
 					(at 0 6.35 0)
@@ -44,7 +44,7 @@
 						)
 					)
 				)
-				(property "Footprint" "dhsd_v3_ac:C14_Inlet_RT-C14B-A00-13-R"
+				(property "Footprint" "dhsd_v3_ac:AC_Inlet_Harness_Termination_1x03_P7mm"
 					(at 0 0 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -55,7 +55,7 @@
 						)
 					)
 				)
-				(property "Datasheet" "https://www.lcsc.com/product-detail/C18221890.html"
+				(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c3a9c47df3f31f75aae51aea6eb8abea.pdf?productCode=C18221890"
 					(at 0 0 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -66,7 +66,7 @@
 						)
 					)
 				)
-				(property "Description" "IEC 60320 C14 AC Inlet 10A 125/250V Right-Angle PCB (LCSC C18221890)"
+				(property "Description" "Legion 10 A fused panel inlet with three top-side PCB harness terminations (LCSC C18221890)"
 					(at 0 0 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -9253,8 +9253,8 @@
 		(uuid "261080d6-cef7-4a50-ba9a-4feea35175f2")
 		(property "Reference" "J1" (at 35.56 48.26 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "RT-C14B-A00-13-R" (at 35.56 63.5 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "dhsd_v3_ac:C14_Inlet_RT-C14B-A00-13-R" (at 35.56 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 35.56 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "dhsd_v3_ac:AC_Inlet_Harness_Termination_1x03_P7mm" (at 35.56 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c3a9c47df3f31f75aae51aea6eb8abea.pdf?productCode=C18221890" (at 35.56 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "C18221890" (at 35.56 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "RT-C14B-A00-13-R" (at 35.56 55.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d5496c55-6b28-476e-926d-a9e708e2c967"))
@@ -9770,7 +9770,7 @@
 		(property "Reference" "J2" (at 246.38 55.88 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "739W-X2/32 (NEMA 5-15R)" (at 246.38 71.12 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "dhsd_v3_ac:Outlet_NEMA_5-15R_Qualtek_739W-X2-32" (at 246.38 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 246.38 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.qualtekusa.com/images/AC_Receptacles/pdfs/739wx232.pdf" (at 246.38 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "739W-X2/32" (at 246.38 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "0ea1c81b-a4a9-4c16-9497-b4fdf012e8b2"))
 		(pin "2" (uuid "bd1e74db-e1a2-4f45-8454-798b6a1c78cc"))
@@ -12427,8 +12427,8 @@
 		(uuid "e5ab14ab-e76e-4e63-ba2b-a49d3dc1cbd5")
 		(property "Reference" "J4" (at 530.86 242.57 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "TYPE-C 16PIN 2MD(073)" (at 530.86 294.64 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12" (at 530.86 266.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "" (at 530.86 266.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "dhsd_v3_ac:USB_C_SHOU_HAN_TYPE-C-16PIN-2MD-073" (at 530.86 266.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20250421/4251387FDD0B70FDBB4F5FD36EE975AA.pdf" (at 530.86 266.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "C2765186" (at 530.86 266.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "TYPE-C 16PIN 2MD(073)" (at 530.86 266.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "A1" (uuid "5c015b9b-d9b0-4087-a872-a2c1aac87410"))

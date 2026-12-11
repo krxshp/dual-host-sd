@@ -63,7 +63,7 @@
 "J7","AUX","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical","PZ254V-11-04P","C492403","1",""
 "J8","UART0","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical","PZ254V-11-04P","C492403","1",""
 "J9","TYPE-C-31-M-12","dhsd:USB_C_HRO_TYPE-C-31-M-12_Edge","TYPE-C-31-M-12","C165948","1",""
-"J10","USB-226-BRW","dhsd:USB_A_XUNPU_USB-226-BRW_Upright","USB-226-BRW","C720524","1","Upright side-entry; XUNPU PCB layout"
+"J10","USB-246-BRW","dhsd:USB_A_XUNPU_USB-246-BRW_Vertical","USB-246-BRW","C720532","1","Vertical top-entry; XUNPU component-side land pattern"
 "J11","AM90","dhsd:USB_A_SHOU_HAN_AM90_Horizontal","AM90","C404965","1","USB-A male; SHOU HAN AM90 Rev A/0 land pattern"
 "L1","2.2uH","dhsd:L_TDK_SPM4012-LR","SPM4012T-2R2M-LR","C695601","1",""
 "LED1","RED","LED_SMD:LED_0603_1608Metric","KT-0603R","C2286","1",""

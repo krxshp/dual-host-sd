@@ -594,18 +594,18 @@
 				)
 			)
 		)
-		(symbol "dhsd:USB-226-BRW"
+		(symbol "dhsd:USB-246-BRW"
 			(pin_names (offset 0.762))
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "J" (at 0 11.43 0) (effects (font (size 1.27 1.27))))
-			(property "Value" "USB-226-BRW" (at 0 13.97 0) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "dhsd:USB_A_XUNPU_USB-226-BRW_Upright" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-			(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a3a0d8f8c417cff46a9020242f2dba17.pdf?productCode=C720524" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-			(symbol "USB-226-BRW_0_1"
+			(property "Value" "USB-246-BRW" (at 0 13.97 0) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "dhsd:USB_A_XUNPU_USB-246-BRW_Vertical" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/21ff7923d2addf2ace516482da74d4cf.pdf?productCode=C720532" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(symbol "USB-246-BRW_0_1"
 				(rectangle (start -7.62 8.89) (end 7.62 -8.89) (stroke (width 0.254) (type default)) (fill (type background)))
 			)
-			(symbol "USB-226-BRW_1_1"
+			(symbol "USB-246-BRW_1_1"
 				(pin power_in line (at -10.16 5.08 0) (length 2.54)
 					(name "VBUS" (effects (font (size 1.016 1.016))))
 					(number "1" (effects (font (size 1.016 1.016))))
@@ -15700,7 +15700,7 @@
 	(text "Dedicated USB 2.0 High-Speed OTG PHY on U1 pads 35 and 36." (at 414.02 613.41 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f5059f85-f367-4fde-bf8d-260e3fa3bb3c"))
 	(text "U15 limits the AC source. J10 receives power from the controlled USB handover circuit." (at 414.02 619.76 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ac8ce6ae-3e41-4c58-91e6-4c5dea2877bf"))
 	(symbol
-		(lib_id "dhsd:USB-226-BRW")
+		(lib_id "dhsd:USB-246-BRW")
 		(at 635 650.24 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15709,11 +15709,11 @@
 		(dnp no)
 		(uuid "281d6952-6a2f-4dd6-9a3b-9e1dd7fc2c30")
 		(property "Reference" "J10" (at 635 637.54 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "USB-226-BRW" (at 635 640.08 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "dhsd:USB_A_XUNPU_USB-226-BRW_Upright" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a3a0d8f8c417cff46a9020242f2dba17.pdf?productCode=C720524" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "USB-226-BRW" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C720524" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "USB-246-BRW" (at 635 640.08 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "dhsd:USB_A_XUNPU_USB-246-BRW_Vertical" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/21ff7923d2addf2ace516482da74d4cf.pdf?productCode=C720532" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "USB-246-BRW" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C720532" (at 635 650.24 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "370f3bba-5cbd-4108-a20f-7a72a6ab03f9"))
 		(pin "2" (uuid "465f3057-2396-4101-9a31-5060001532b5"))
 		(pin "3" (uuid "7bc932d7-8e4a-4120-bb89-3f5a8b965b73"))
