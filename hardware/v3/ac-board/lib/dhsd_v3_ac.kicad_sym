@@ -2,7 +2,7 @@
 	(version 20241209)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "RT-C14B-A00-13-R"
+	(symbol "AC_Inlet_Harness"
 		(pin_names
 			(offset 1.016)
 		)
@@ -18,7 +18,7 @@
 				)
 			)
 		)
-		(property "Value" "RT-C14B-A00-13-R"
+		(property "Value" "DB-14-F1"
 			(at 0 -6.35 0)
 			(effects
 				(font
@@ -35,7 +35,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c3a9c47df3f31f75aae51aea6eb8abea.pdf?productCode=C18221890"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a6149325af62ad8a4727fdf1938c7a2b.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -44,7 +44,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Legion 10 A fused panel inlet with three top-side PCB harness terminations (LCSC C18221890)"
+		(property "Description" "Three top-side harness terminations for the panel-mount C14 inlet, L/PE/N, 7 mm pitch"
 			(at 0 0 0)
 			(effects
 				(font
@@ -53,7 +53,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "RT-C14B-A00-13-R_0_1"
+		(symbol "AC_Inlet_Harness_0_1"
 			(rectangle
 				(start -5.08 5.08)
 				(end 5.08 -5.08)
@@ -66,7 +66,7 @@
 				)
 			)
 		)
-		(symbol "RT-C14B-A00-13-R_1_1"
+		(symbol "AC_Inlet_Harness_1_1"
 			(pin passive line
 				(at 7.62 2.54 180)
 				(length 2.54)
@@ -123,7 +123,7 @@
 			)
 		)
 	)
-	(symbol "NEMA_5-15R_739W"
+	(symbol "AC_Outlet_Harness"
 		(pin_names
 			(offset 1.016)
 		)
@@ -138,7 +138,7 @@
 				)
 			)
 		)
-		(property "Value" "739W-X2/32"
+		(property "Value" "DB-F-M (NEMA 5-15R)"
 			(at 0 -6.35 0)
 			(effects
 				(font
@@ -146,7 +146,7 @@
 				)
 			)
 		)
-		(property "Footprint" "dhsd_v3_ac:Outlet_NEMA_5-15R_Qualtek_739W-X2-32"
+		(property "Footprint" "dhsd_v3_ac:AC_Outlet_Harness_Termination_3Pad"
 			(at 0 0 0)
 			(effects
 				(font
@@ -155,7 +155,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.qualtekusa.com/Catalog/AC_Receptacles/pdfs/739wx232.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/734fbe1355080c34870dc6d2430a43d6.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -164,7 +164,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Qualtek 739W-X2/32 NEMA 5-15R 15A 125VAC UL/cUL PCB-Mount Outlet"
+		(property "Description" "Three top-side harness terminations for the panel-mount NEMA 5-15R outlet, L/N/PE"
 			(at 0 0 0)
 			(effects
 				(font
@@ -173,7 +173,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "NEMA_5-15R_739W_0_1"
+		(symbol "AC_Outlet_Harness_0_1"
 			(rectangle
 				(start -6.35 5.08)
 				(end 6.35 -5.08)
@@ -186,7 +186,7 @@
 				)
 			)
 		)
-		(symbol "NEMA_5-15R_739W_1_1"
+		(symbol "AC_Outlet_Harness_1_1"
 			(pin passive line
 				(at -8.89 2.54 0)
 				(length 2.54)
@@ -1293,4 +1293,340 @@
 			)
 		)
 	)
+
+	(symbol "AO3400A"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "AO3400A_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "AO3400A_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+
+	(symbol "INA181A2IDBVR" (pin_names (offset 0.635)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "INA181A2IDBVR" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Footprint" "dhsd_v3_ac:SOT-23-6_INA181" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Bidirectional 50 V/V shunt amplifier" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "INA181A2IDBVR_0_1" (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+		(symbol "INA181A2IDBVR_1_1" (pin input line (at -12.7 2.54 0) (length 2.54) (name "IN+" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))) )
+			(pin input line (at -12.7 0 0) (length 2.54) (name "IN-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))) )
+			(pin input line (at -12.7 -2.54 0) (length 2.54) (name "REF" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))) )
+			(pin power_in line (at 12.7 2.54 180) (length 2.54) (name "VS" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))) )
+			(pin power_in line (at 12.7 0 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))) )
+			(pin output line (at 12.7 -2.54 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))) )))
+
+	(symbol "SN74LVC1G74DCTR" (pin_names (offset 0.635)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "SN74LVC1G74DCTR" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Footprint" "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Positive edge latch with asynchronous clear" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "SN74LVC1G74DCTR_0_1" (rectangle (start -10.16 -6.35) (end 10.16 6.35) (stroke (width 0.254) (type default)) (fill (type background))))
+		(symbol "SN74LVC1G74DCTR_1_1" (pin input line (at -12.7 3.81 0) (length 2.54) (name "CLK" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))) )
+			(pin input line (at -12.7 1.27 0) (length 2.54) (name "D" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))) )
+			(pin input line (at -12.7 -1.27 0) (length 2.54) (name "CLR#" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))) )
+			(pin input line (at -12.7 -3.81 0) (length 2.54) (name "PRE#" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))) )
+			(pin power_in line (at 12.7 3.81 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))) )
+			(pin power_in line (at 12.7 1.27 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))) )
+			(pin output line (at 12.7 -1.27 180) (length 2.54) (name "Q" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))) )
+			(pin output line (at 12.7 -3.81 180) (length 2.54) (name "Q#" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))) )))
+
+	(symbol "SN74LVC1G08DBVR" (pin_names (offset 0.635)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "SN74LVC1G08DBVR" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Two-input AND gate" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "SN74LVC1G08DBVR_0_1" (rectangle (start -10.16 -5.08) (end 10.16 5.08) (stroke (width 0.254) (type default)) (fill (type background))))
+		(symbol "SN74LVC1G08DBVR_1_1" (pin input line (at -12.7 1.27 0) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))) )
+			(pin input line (at -12.7 -1.27 0) (length 2.54) (name "B" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))) )
+			(pin power_in line (at 12.7 2.54 180) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))) )
+			(pin power_in line (at 12.7 0 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))) )
+			(pin output line (at 12.7 -2.54 180) (length 2.54) (name "Y" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))) )))
+
+	(symbol "APX803L20-31SA-7" (pin_names (offset 0.635)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "APX803L20-31SA-7" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "3.1 V open-drain reset with 220 ms nominal delay" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "APX803L20-31SA-7_0_1" (rectangle (start -10.16 -3.81) (end 10.16 3.81) (stroke (width 0.254) (type default)) (fill (type background))))
+		(symbol "APX803L20-31SA-7_1_1" (pin power_in line (at -12.7 1.27 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))) )
+			(pin power_in line (at -12.7 -1.27 0) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))) )
+			(pin open_collector line (at 12.7 0 180) (length 2.54) (name "RESET#" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))) )))
 )

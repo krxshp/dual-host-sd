@@ -463,18 +463,6 @@
       },
       {
         "netclass": "Mains_Logic",
-        "pattern": "/AMP_INN"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/AMP_INP"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/AMP_OUT"
-      },
-      {
-        "netclass": "Mains_Logic",
         "pattern": "/BL0942_RX"
       },
       {
@@ -495,51 +483,11 @@
       },
       {
         "netclass": "Mains_Logic",
-        "pattern": "/BTN_RESET"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/FAULT_N_M"
-      },
-      {
-        "netclass": "Mains_Logic",
         "pattern": "/GND_MAINS"
       },
       {
         "netclass": "Mains_Logic",
-        "pattern": "/I_PEAK"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/LED_GREEN"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/LED_RED"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/NRST"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/NTC_SENSE"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/OC_TRIP"
-      },
-      {
-        "netclass": "Mains_Logic",
         "pattern": "/OPTO_LED_A"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/OSC32_IN"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/OSC32_OUT"
       },
       {
         "netclass": "Mains_Logic",
@@ -552,46 +500,6 @@
       {
         "netclass": "Mains_Logic",
         "pattern": "/RELAY_EN"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/SWCLK"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/SWDIO"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/TRIAC_EN"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/UART_AC_RX_M"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/UART_AC_TX_M"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "/V_TRIP_REF"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "Net-(D4-A)"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "Net-(D5-A)"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "Net-(Q2-B)"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "Net-(Q3-B)"
       },
       {
         "netclass": "Mains_Logic",
@@ -612,10 +520,6 @@
       {
         "netclass": "Mains_Logic",
         "pattern": "unconnected-(U3-NC-Pad3)"
-      },
-      {
-        "netclass": "Mains_Logic",
-        "pattern": "unconnected-(U4-CF1-Pad6)"
       },
       {
         "netclass": "SELV_Power",
@@ -679,10 +583,6 @@
       },
       {
         "netclass": "SELV_Signal",
-        "pattern": "/FAULT_N"
-      },
-      {
-        "netclass": "SELV_Signal",
         "pattern": "/HOST5V_EN"
       },
       {
@@ -724,6 +624,54 @@
       {
         "netclass": "SELV_Signal",
         "pattern": "unconnected-(J4-SBU2-PadB8)"
+      },
+      {
+        "netclass": "SELV_Signal",
+        "pattern": "/AC_CF1"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/BL0942_CF1"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_BIAS"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_CLEAR_N"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_HI"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_LO"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_SENSE"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_SHUNT_N"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_SHUNT_P"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OUTLET_ARMED"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "Net-(Q2-G)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "unconnected-(U14-Q#-Pad3)"
       }
     ]
   },

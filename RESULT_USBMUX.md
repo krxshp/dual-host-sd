@@ -4,7 +4,7 @@ The MCU board starts at `f8314e8`. J10 shares one USB flash drive between the ES
 
 ## Storage and placement changes
 
-U6 is already a soldered 8 GB Kioxia THGBMJG6C1LBAIL eMMC, LCSC C524518. It uses 3.3 V VCC and VCCQ and four-bit SDMMC on GPIO49–54, module pads 67–72. U6, C28–C32, R37–R42 and their nets carry over. The MCU boots from its module flash. [ESP32-P4 schematic guide](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/schematic-checklist-esp32p4.html)
+At the USB mux baseline U6 was a soldered 8 GB Kioxia THGBMJG6C1LBAIL eMMC, LCSC C524518. It uses 3.3 V VCC and VCCQ and four-bit SDMMC on GPIO49–54, module pads 67–72. U6, C28–C32, R37–R42 and their nets carry over. The MCU boots from its module flash. [ESP32-P4 schematic guide](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/schematic-checklist-esp32p4.html)
 
 | Removed refs | Function |
 |---|---|
@@ -60,6 +60,19 @@ U15 limits AC-derived VBUS. U18 limits printer VBUS. They each use 46.4 kΩ and 
 U20 switches the selected supply to J10. Its 4.7 nF CT gives a typical 12.05 ms 10–90% rise at 5 V. Charging the 150 µF C43 takes about 50 mA during that ramp. C45 puts 1 µF directly on printer VBUS. On detach Q2 discharges C43 through R65, 220 Ω and 0.25 W. The nominal time constant is 33 ms. At 5.5 V, +20% C43 and +5% R65, C43 alone falls below 0.5 V in about 100 ms. The 350 ms firmware disconnect budget leaves about 250 ms below 0.5 V in that calculation. Actual USB device capacitance, VBUS timing, enumeration and HS eye quality require routed hardware measurements. [TPS22918](https://www.ti.com/lit/ds/symlink/tps22918.pdf)
 
 ## Firmware handoff
+
+### AC board UART and outlet control
+
+On the AC-no-MCU revision, cable AC J3 pins 1–9 to the same pin numbers on MCU J1. The connectors use different housings.
+
+| Link pin | Signal at the MCU | ESP32-P4 GPIO / module pad | U7 pins | Direction |
+| --- | --- | --- | --- | --- |
+| 4 | `AC_UART_RX` | 10 / 12 | 3 → 14 | BL0942 TX to MCU RX |
+| 5 | `AC_UART_TX` | 11 / 13 | 12 → 5 | MCU TX to BL0942 RX |
+| 6 | `OUTLET_REQ` | 9 / 11 | 11 → 6 | Active-high outlet enable |
+| 7 | `AC_CF1` | 23 / 19 | 4 → 13 | BL0942 CF1 to MCU |
+
+Use 4800 baud, 8N1 and the native BL0942 protocol. Program 60 Hz mode and select voltage zero-cross on CF1 with `OT_FUNX[1:0] = 0b10` after meter power-up. CF1 starts in energy-pulse mode. Hold GPIO9 low through initialization. A fresh low-to-high edge enables the outlet or re-arms it after a hardware trip. Keep the request low after a suspected trip until the host explicitly requests a restart. The trip latch has no dedicated status output. AC J5 SWD and the STM32 firmware dependency are removed. [AC hardware and firmware details](docs/AC_NO_MCU.md)
 
 | GPIO | Module pin | Net | Reset and active states |
 |---:|---:|---|---|

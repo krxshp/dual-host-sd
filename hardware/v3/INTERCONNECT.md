@@ -1,5 +1,7 @@
 ﻿# v3 AC-to-MCU interconnect
 
+This file records the compact Micro-Fit layout. The AC-no-MCU branch uses the [9-pin harness interface](docs/9-pin-link.md) with the 145 × 90 mm AC PCB.
+
 Use one direct, polarized, coplanar Molex Micro-Fit BMI connection per board. The AC board uses the right-angle female receptacle **44764-1003** at J3. The MCU board uses the right-angle male header **44428-1005**. Both are 10-position, dual-row, 3.00 mm pitch through-hole parts with gold mating surfaces. Mate pin numbers directly, with both boards component-side up and the AC right edge facing the MCU left edge. Support both PCBs independently in the enclosure and mate with power off.
 
 Use the manufacturer’s **component-side** PCB drawings when assigning pad numbers. Use physical contact numbers, even where the footprints are mirrored between the two boards. [AC receptacle](https://www.molex.com/en-us/products/part-detail/0447641003) · [MCU header](https://www.molex.com/en-us/products/part-detail/444281005) · [Molex product specification, including mated drawings](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/443/44300/PS-44300-001-001.pdf)

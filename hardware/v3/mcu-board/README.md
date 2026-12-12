@@ -1,14 +1,27 @@
 # DHSD v3 USB MCU board
 
-KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs from the AC board’s SELV 5 V rail or USB-C VBUS. The schematic, footprints, placement-only PCB and [component BOM](BOM.csv) are in this folder.
+KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs from the AC board’s SELV 5 V rail or USB-C VBUS. The schematic, footprints, PCB and [component BOM](BOM.csv) are in this folder.
 
 Use the checked-in KiCad files for placement review. `gen_board.py` and `route_board.py` describe an earlier revision and are useful in scratch copies. The WS2812B-2020 lands come from `v2.1/easyeda-json/`.
 
 ## Board
 
-The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy both sides. The servo, GPIO, fan and UART headers stand vertically along the top edge. The upright USB-A storage receptacle and USB-C programming receptacle face right. The RJ45, camera and USB-A male printer plug face outward along the bottom edge. [Placement and sourcing](../../../RESULT_USBMUX.md)
+The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy the top side. The servo, GPIO, fan and UART headers stand vertically along the top edge. The upright USB-A storage receptacle and USB-C programming receptacle face right. The RJ45, camera and USB-A male printer plug face outward along the bottom edge. [Placement and sourcing](../../../RESULT_USBMUX.md)
 
-J1 mates off the left edge to J3 on the AC board. The two mating edges are 88.00 mm long. See the [interconnect pinout](../INTERCONNECT.md) and [R3b placement measurements](../../../RESULT_R3B.md). The PCB contains zero traces, routing vias and copper zones. Routing starts after placement approval.
+J1 is the left-edge Micro-Fit header. The checked-in AC board uses a 9-pin XH header. The interboard harness connects pins 1–9 by number. The PCB routes the three new isolated AC signals. The remaining board is at the placement baseline. [Current interconnect](../docs/9-pin-link.md)
+
+## AC board UART and outlet control
+
+On the AC-no-MCU revision, cable AC J3 pins 1–9 to the same pin numbers on MCU J1. The connectors use different housings.
+
+| Link pin | Signal at the MCU | ESP32-P4 GPIO / module pad | U7 pins | Direction |
+| --- | --- | --- | --- | --- |
+| 4 | `AC_UART_RX` | 10 / 12 | 3 → 14 | BL0942 TX to MCU RX |
+| 5 | `AC_UART_TX` | 11 / 13 | 12 → 5 | MCU TX to BL0942 RX |
+| 6 | `OUTLET_REQ` | 9 / 11 | 11 → 6 | Active-high outlet enable |
+| 7 | `AC_CF1` | 23 / 19 | 4 → 13 | BL0942 CF1 to MCU |
+
+Use 4800 baud, 8N1 and the native BL0942 protocol. Program 60 Hz mode and select voltage zero-cross on CF1 with `OT_FUNX[1:0] = 0b10` after meter power-up. CF1 starts in energy-pulse mode. Hold GPIO9 low through initialization. A fresh low-to-high edge enables the outlet or re-arms it after a hardware trip. Keep the request low after a suspected trip until the host explicitly requests a restart. The trip latch has no dedicated status output. AC J5 SWD and the STM32 firmware dependency are removed. [AC hardware and firmware details](../../../docs/AC_NO_MCU.md)
 
 ## Power
 
@@ -19,8 +32,8 @@ The 12 V blower supply is available with the AC board. J9 exposes native USB Ser
 ## Parts chosen at schematic time
 
 - Module: Waveshare ESP32-P4-Core, 24 × 20 mm, 1 mm stamp, 16 MB flash, 32 MB PSRAM. A 100-piece quote is still open. The footprint follows the module schematic: pin 1 is ESP_EN at the top of the short side, then counter-clockwise.
-- eMMC: Kioxia THGBMJG6C1LBAIL, LCSC C524518, 8 GB, 153-ball, 11.5 × 13 mm. VCC and VCCQ are both 3.3 V. There is no 1.8 V switch. It is a cache, not the boot device. Boot is the module's own SPI flash.
-- Camera connector: Amphenol SFW15R-2STE1LF, LCSC C3167933, with side entry and 15 top-side contacts at 1.0 mm pitch. Insert the ribbon with the exposed contacts facing away from the board.
+- eMMC: Samsung KLM8G1GETF-B041, LCSC C499918, 8 GB, 153-ball, 11.5 × 13 mm. VCC and VCCQ are both 3.3 V. There is no 1.8 V switch. It is a cache, not the boot device. Boot is the module's own SPI flash.
+- Camera connector: TE Connectivity 1-84953-5, LCSC C5164008, with side entry and 15 top-side contacts at 1.0 mm pitch. Insert the ribbon with the exposed contacts facing away from the board.
 
 ## Pin map
 

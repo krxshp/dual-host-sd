@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Three top-side wire terminations for panel-mounted Legion RT-C14B-A00-13-R inlet, L/PE/N, 7 mm pitch")
+	(descr "Three top-side harness terminations for the panel-mount C14 inlet, L/PE/N, 7 mm pitch")
 	(tags "C14 AC inlet mains through-hole")
 	(property "Reference" "REF**"
 		(at 0 -4.800 0)
@@ -17,14 +17,14 @@
 		(uuid "eb88d9f5-36ee-4b46-9437-d030553ef77b")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/c3a9c47df3f31f75aae51aea6eb8abea.pdf?productCode=C18221890"
+	(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a6149325af62ad8a4727fdf1938c7a2b.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "f23297f9-b8df-418d-8021-b8dfc6f41e84")
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
-	(property "Description" "Three top-side wire terminations for panel-mounted Legion RT-C14B-A00-13-R inlet, L/PE/N, 7 mm pitch"
+	(property "Description" "Three top-side harness terminations for the panel-mount C14 inlet, L/PE/N, 7 mm pitch"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
