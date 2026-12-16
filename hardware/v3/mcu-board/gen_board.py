@@ -409,11 +409,11 @@ def build_parts():
             pin(1, "GND", "passive", "left", "GND"),
             pin(2, "+12V", "passive", "left", "+12V"),
             pin(3, "+5V", "passive", "left", "+5V"),
-            pin(4, "AC_TX", "passive", "right", "LINK_RX_J"),
-            pin(5, "AC_RX", "passive", "right", "LINK_TX_J"),
+            pin(4, "AC_UART_RX", "passive", "right", "AC_UART_RX"),
+            pin(5, "AC_UART_TX", "passive", "right", "AC_UART_TX"),
             pin(6, "REQ", "passive", "right", "LINK_REQ_J"),
-            pin(7, "FAULT", "passive", "right", "LINK_FAULT_J"),
-            pin(8, "PGOOD", "passive", "right", "LINK_PG_J"),
+            pin(7, "AC_CF1", "passive", "right", "AC_CF1"),
+            pin(8, "RESERVED", "no_connect", "right", None),
             pin(9, "GND", "passive", "left", "GND"),
             pin(10, "RESERVED", "no_connect", "right", None),
         ],
@@ -422,14 +422,7 @@ def build_parts():
         44,
         mpn="44428-1005",
     )
-    R("R4", "1k", "LINK_RX_J", "UART_RX", 22, 46, "io")
-    R("R5", "1k", "UART_TX", "LINK_TX_J", 22, 42, "io")
     R("R6", "1k", "OUTLET_REQ", "LINK_REQ_J", 22, 38, "io")
-    R("R7", "1k", "LINK_FAULT_J", "FAULT_N", 26, 46, "io")
-    R("R8", "1k", "LINK_PG_J", "PGOOD", 26, 42, "io")
-    R("R9", "10k", "UART_RX", "+3V3", 26, 38, "io")
-    R("R10", "10k", "FAULT_N", "+3V3", 30, 46, "io")
-    R("R11", "10k", "PGOOD", "+3V3", 30, 42, "io")
 
     # ---- module ----
     mod_nets = {
@@ -442,14 +435,14 @@ def build_parts():
         9: "EN_READER",
         10: "EN_PRINTER",
         11: "OUTLET_REQ",
-        12: "FAULT_N",
-        13: "PGOOD",
+        12: "AC_UART_RX",
+        13: "AC_UART_TX",
         14: "AUX1",
         15: "AUX2",
         16: "SERVO",
         17: "FAN_PWM",
         18: "TACH",
-        19: "UART_TX",
+        19: "AC_CF1",
         20: "GND",
         27: "GND",
         28: "CSI_D0_N",
@@ -460,7 +453,6 @@ def build_parts():
         33: "CSI_D1_P",
         34: "GND",
         39: "USB_DP",
-        40: "UART_RX",
         41: "CAM_SDA",
         42: "CAM_SCL",
         43: "CAM_EN",

@@ -7,7 +7,7 @@ Planning notes only. No Page edit, no repo edits. Sources: `krxshp/dual-host-sd`
 Krish approved the backup relay (t4006u, "sure do whats best"). These are the final v3 plan decisions for review. The living Page is the Dual-Host SD v3 plan. 120 V North America only. Apiary firmware stays private. No prints or heating without Krish's OK.
 
 - AC board switches the outlet with a triac, plus a backup relay in series. The relay cuts power if the triac fails stuck on. This is a safety backup, not a thermal bypass around the triac, so the triac carries the load while the outlet is on and needs a real heatsink. Everyday on/off still uses the triac (relay closes first, then the triac fires; on turn-off the triac goes off first, then the relay opens with no current).
-- Energy meter is the BL0942. Supervisor is the STM32G031. Isolated UART to the MCU board. 9-pin connector.
+- Energy meter is the BL0942. No supervisor MCU on the AC board; a hardware overcurrent trip latch drops the outlet. Isolated UART and enable link to the MCU board. 9-pin connector.
 - Outlet is normally open: off at power-up, and only on when the MCU or a host command turns it on. Kit firmware still holds the outlet if the MCU goes silent mid-job (no cancel by cutting power).
 - Power in via a C14 inlet (standard 3-prong PC cord). Power out is a North American 3-prong outlet. Spacing and creepage at 120 V only.
 - MCU board keeps the v2.1 architecture with a smarter layout and no module pin cutting.
@@ -87,10 +87,10 @@ A smaller P4-only module (P4-Core class) is locked for production. Ethernet, the
 
 ## Still open
 
-The relay, module path, eMMC-vs-TF, C14 inlet, North American 3-prong outlet type, normally-open default, meter, supervisor, isolated UART, and 9-pin connector are locked. Leftovers:
+The relay, module path, eMMC-vs-TF, C14 inlet, North American 3-prong outlet type, normally-open default, meter, hardware trip, isolated UART, and 9-pin connector are locked. Leftovers:
 
 1. Standalone AC board price target. Landed cost is about $22 before a larger heatsink, enclosure, cord, shipping, and certification. A $34.95 idea was floated; Krish has not picked a number.
 2. USB MCU board job. The placeholder BOM assumes USB port handoff. This does not block the AC board or the SD MCU board.
 3. Exact North American 3-prong outlet part, and whether the standalone board ships in an enclosure with a cord or as a bare board after a certifier has quoted.
 4. Exact 8 GB eMMC part, camera connector pinout, and a 100-piece quote for the smaller P4 module. Pick these at schematic time.
-5. Heatsink size and the final current rating, set by a thermal test, because the series backup relay means the triac carries the load continuously. The small clip-on sink in the first-pass BOM is only a placeholder. Whether the backup relay is latching (so a supervisor reset cannot drop it) is a schematic detail.
+5. Heatsink size and the final current rating, set by a thermal test, because the series backup relay means the triac carries the load continuously. The small clip-on sink in the first-pass BOM is only a placeholder.
