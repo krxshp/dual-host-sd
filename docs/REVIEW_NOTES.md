@@ -263,3 +263,10 @@ Compiled 12 Dec 2026 (America/Toronto). Covers Dual-Host SD hardware v1, v2, v2.
 - LCSC stock fixes: 7 parts.
 - Routing on all MCU boards waits for placement approval.
 - Enclosures queued.
+
+## Revision: AC trip sized for the H2D / H2C load, 15 Dec 2026
+
+- The STM32-era hardware/v3/mcu-usb design, ac-board/WORK-NOTES.md and RESULT_R3B.md are removed. The AC link generation in mcu-board/gen_board.py no longer has FAULT_N or PGOOD.
+- AC trip raised to a 24.0 A peak window (R21 53.6k) with a 1 kOhm / 100 nF sense filter and a 10 kOhm / 2.2 uF delay into U17 74LVC1G17, so H2D/H2C heater-start inrush does not trip it.
+- Ratings raised: F1 20 A 125 V, K1 16 A HF115F, Q1 BTA24 25 A on a 2.6 K/W heatsink, J1 C20 20 A inlet.
+- AC board re-routed with the decoupling caps at their pins. USB MCU board gets output caps C59 and C60 at U15 and U18.

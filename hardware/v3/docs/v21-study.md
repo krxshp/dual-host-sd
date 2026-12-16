@@ -9,7 +9,7 @@ Krish approved the backup relay (t4006u, "sure do whats best"). These are the fi
 - AC board switches the outlet with a triac, plus a backup relay in series. The relay cuts power if the triac fails stuck on. This is a safety backup, not a thermal bypass around the triac, so the triac carries the load while the outlet is on and needs a real heatsink. Everyday on/off still uses the triac (relay closes first, then the triac fires; on turn-off the triac goes off first, then the relay opens with no current).
 - Energy meter is the BL0942. No supervisor MCU on the AC board; a hardware overcurrent trip latch drops the outlet. Isolated UART and enable link to the MCU board. 9-pin connector.
 - Outlet is normally open: off at power-up, and only on when the MCU or a host command turns it on. Kit firmware still holds the outlet if the MCU goes silent mid-job (no cancel by cutting power).
-- Power in via a C14 inlet (standard 3-prong PC cord). Power out is a North American 3-prong outlet. Spacing and creepage at 120 V only.
+- Power in via a C20 20 A inlet (3-prong C19 cord). Power out is a North American 3-prong outlet. Spacing and creepage at 120 V only.
 - MCU board keeps the v2.1 architecture with a smarter layout and no module pin cutting.
 - Smaller ESP32-P4 module (P4-Core class), with our own Ethernet, camera connector, and SD routing on the MCU board. Waveshare P4-ETH is for prototyping only. No chip-down in v3. No ESP32-C6.
 - Printer keeps its muxed SD card (socket + mux + GL823K + 110 mm flex). The MCU's TF cache card is replaced by 8 GB of onboard eMMC.
@@ -87,7 +87,7 @@ A smaller P4-only module (P4-Core class) is locked for production. Ethernet, the
 
 ## Still open
 
-The relay, module path, eMMC-vs-TF, C14 inlet, North American 3-prong outlet type, normally-open default, meter, hardware trip, isolated UART, and 9-pin connector are locked. Leftovers:
+The relay, module path, eMMC-vs-TF, C20 inlet, North American 3-prong outlet type, normally-open default, meter, hardware trip, isolated UART, and 9-pin connector are locked. Leftovers:
 
 1. Standalone AC board price target. Landed cost is about $22 before a larger heatsink, enclosure, cord, shipping, and certification. A $34.95 idea was floated; Krish has not picked a number.
 2. USB MCU board job. The placeholder BOM assumes USB port handoff. This does not block the AC board or the SD MCU board.

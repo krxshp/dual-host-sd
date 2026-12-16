@@ -672,6 +672,22 @@
       {
         "netclass": "Mains_Logic",
         "pattern": "unconnected-(U14-Q#-Pad3)"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_SENSE_F"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_CMP_N"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "/OC_DLY"
+      },
+      {
+        "netclass": "Mains_Logic",
+        "pattern": "unconnected-(U17-NC-Pad1)"
       }
     ]
   },

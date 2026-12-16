@@ -1,6 +1,6 @@
 board,block,function,mpn,lcsc_part,package,qty_per_board,lcsc_stock_2026-12-06,unit_price_usd_at_qty100,extended_usd,flags,notes
-AC board,Mains input,"C14 inlet 10 A (right-angle, PCB)",RT-C14B-A00-13-R,C18221890,Through Hole,1,278,0.539,0.539,low stock,
-AC board,Mains input,"Input fuse 10 A 125 V SMD, UL 248-14 (non-resettable)",0451010.MRL,C44479,2410,1,37865,0.1858,0.186,,0451010.NRL (C3163651) is the same fuse but only 3 in stock. Fast-acting: a slow-blow 0453 type may be needed for printer inrush
+AC board,Mains input,"C20 inlet 20 A 250 V (panel mount, hand-wired to PCB lands)",745W-15/08,,Panel,1,,,,off-LCSC,Qualtek. Use a 14 AWG C19 cord. Replaces the 10 A C14 inlet for the Bambu H2D/H2C load.
+AC board,Mains input,Input fuse 20 A 125 V fast-acting SMD,0679L9200-05,C3164946,2410,1,,,,,Bel Fuse. 50 A AC interrupting rating; the upstream 15/20 A branch breaker covers larger faults.
 AC board,Mains input,"Surge varistor 7 mm, 150 VAC",07D241K,C317758,"Through Hole,P=5mm",1,10350,0.0504,0.050,,
 AC board,Mains input,Mains-rated X2 filter cap 0.1 uF,MPX104K31B3KN20600,C2901341,"Through Hole,P=7.5mm",1,41510,0.0453,0.045,,
 AC board,Mains output,North American 3-prong outlet (v2.1 DB-F-M is a candidate),DB-F-M,C2885804,Through Hole,1,214,0.3209,0.321,low stock,Locked: NA 3-prong output. Confirm a proper NEMA 5-15R class part at schematic time. Low stock (214) on this v2.1 candidate.
@@ -20,21 +20,20 @@ AC board,Power rails,12 V output resettable fuse 0.75 A (placeholder),SMD1206 PT
 AC board,Power rails,10 uF 25 V 0805 (12 V and 5 V input),CL21A106KAYNNNE,C15850,0805,3,1761160,0.0224,0.067,,
 AC board,Power rails,22 uF 25 V 0805 (5 V and 3.3 V output),CGA0805X5R226M250MT,C6119899,0805,4,649090,0.0546,0.218,,
 AC board,Power rails,10 uF 25 V 0603,CL10A106MA8NRNC,C96446,0603,4,1217740,0.0286,0.114,,
-AC board,Switch and breaker,"Triac 600 V 16 A, TO-220",BTA16-600BRG,C9100,TO-220AB,1,24403,0.4996,0.500,,
+AC board,Switch and breaker,"Triac 600 V 25 A, TO-220 insulated tab",BTA24-600BWRG,C916866,TO-220AB,1,,,,,
 AC board,Switch and breaker,"Zero-cross opto-triac driver, SOP-6",MOC3063SR2M,C13411,SOP-6-2.54mm,1,8415,0.4962,0.496,,"Cheaper DIP-6 MOC3063 (C78487, 29,485 in stock) works if through-hole is OK; EL3063S SMD versions have 0 stock"
-AC board,Switch and breaker,"Backup relay 5 V coil, 10 A (in series; cuts power if the triac fails shorted)",SRD-05VDC-SL-C,C35449,"Through Hole,19.2x15.6mm",1,57479,0.253,0.253,,"Locked 7 Dec 2026: safety backup in series with the triac, not a load-bypass relay. Everyday switching is the triac."
-AC board,Switch and breaker,Relay driver transistor NPN,SS8050,C916392,SOT-23,1,1731700,0.0102,0.010,,
+AC board,Switch and breaker,"Backup relay 5 V coil, 16 A 1 Form A (in series; cuts power if the triac fails shorted)",HF115F/005-1HS3,C81373,Through Hole,1,,,,,"Locked 7 Dec 2026: safety backup in series with the triac, not a load-bypass relay. Everyday switching is the triac."
+AC board,Switch and breaker,Relay and opto driver MOSFET,AO3400A,C20917,SOT-23,1,,,,,
 AC board,Switch and breaker,Relay flyback diode 1N4148W,1N4148W,C917030,SOD-123,1,1474700,0.0069,0.007,,
 AC board,Switch and breaker,Triac gate/LED resistors 330 ohm 0402,0402WGF3300TCE,C25104,0402,3,691300,0.0011,0.003,,Two in parallel for the gate (~165 ohm) plus one for the opto LED
-AC board,Switch and breaker,Heatsink for continuous triac load (placeholder size),15*10*20 U ,C4650,-,1,4105,0.0868,0.087,,Placeholder only. Series backup relay means the triac carries the load continuously; size this from the thermal test. Expect a larger sink.
+AC board,Switch and breaker,"Heatsink for continuous triac load, 2.6 K/W",530002B02500G,,TO-220 board mount,1,,,,off-LCSC,Aavid/Boyd. About 13.6 W at 13.75 A; Tj about 113 C at 48 C internal air.
 AC board,Switch and breaker,Current shunt 1 mohm 3 W 2512,HoJLR2512-3W-1mR-1%,C2903470,2512,1,165150,0.0697,0.070,,
 AC board,Hardware trip,Current-sense amplifier (gain 50),INA181A2IDBVR,C2058784,SOT-23-6,1,,,,,Window comparator input
 AC board,Hardware trip,Window comparators,LMV331IDBVR,C34731,SOT-23-5,2,,,,,
 AC board,Hardware trip,Trip latch flip-flop,SN74LVC1G74DCTR,C840104,SSOP-8,1,,,,,
 AC board,Hardware trip,Enable AND gate,SN74LVC1G08DBVR,C7666,SOT-23-5,1,,,,,
-AC board,Hardware trip,Trip-delay Schmitt buffer,SN74LVC1G17DBVR,C19829662,SOT-23-5,1,,,,,
+AC board,Hardware trip,Trip-delay Schmitt buffer,"74LVC1G17GV,125",C6076,SOT-23-5,1,,,,,
 AC board,Hardware trip,Power-on reset supervisor (no MCU),APX803L20-31SA-7,C2067896,SOT-23,1,,,,,
-AC board,Switch and breaker,Fast-trip comparator,LMV331IDBVR,C34731,SOT-23-5,1,196975,0.0897,0.090,,
 AC board,Metering,"Energy-metering chip, UART/SPI",BL0942,C2837510,SSOP-10-150mil,1,20794,0.4236,0.424,,
 AC board,Metering,Voltage divider 470 kohm 0603,RC0603FR-07470KL,C114622,0603,4,512200,0.0026,0.010,,
 AC board,Metering,Filter caps 22 nF 0402,0402B223K500NT,C1532,0402,2,156000,0.0042,0.008,,
