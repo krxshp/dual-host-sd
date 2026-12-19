@@ -16024,9 +16024,9 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(J1-RESERVED-Pad8)")
-			(pinfunction "RESERVED_8")
-			(pintype "no_connect")
+			(net "GND")
+			(pinfunction "GND")
+			(pintype "passive")
 			(uuid "98249c6c-2f2c-4a0a-a09e-cf50fae2201d")
 		)
 		(pad "9" thru_hole circle

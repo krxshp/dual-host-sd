@@ -55,7 +55,7 @@
 "C58","100nF","Capacitor_SMD:C_0603_1608Metric","CC0603KRX7R9BB104","C14663","1","Owner select buffer bypass"
 "D1","PMEG4030ER","Diode_SMD:Nexperia_CFP3_SOD-123W","PMEG4030ER,115","C389355","1",""
 "D2","BAV70,215","Package_TO_SOT_SMD:SOT-23","BAV70,215","C2501","1","Common cathode; auxiliary control supply only"
-"J1","44428-1005","dhsd:Molex_MicroFit_BMI_44428-1005_2x05","44428-1005","","1","Exact catalog code unconfirmed"
+"J1","44428-1005","dhsd:Molex_MicroFit_BMI_44428-1005_2x05","44428-1005","","1","Off-LCSC Molex male 10-pin right-angle Micro-Fit BMI. Source separately and hand-solder at the left edge. Direct mates with AC J3; pins 1–9 active, pin 10 reserved."
 "J2","HR911105A","Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal","HR911105A","C12074","1",""
 "J3","CAM","dhsd:TE_1-84953-5_1x15-1MP_P1.0mm_Horizontal_Edge","1-84953-5","C5164008","1","TE, 15-way top contact"
 "J5","FAN","dhsd:X2510WV-04-N0SN_1x04_P2.54mm_Vertical","X2510WV-04-N0SN","C843333","1",""

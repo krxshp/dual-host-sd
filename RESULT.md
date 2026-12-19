@@ -1,5 +1,7 @@
 # Dual-Host SD v3 R3 MCU placement
 
+This handoff records the original compact placement. [Current AC placement and direct-mate pinout](docs/AC_NO_MCU.md).
+
 The MCU PCB is **70.00 × 88.00 mm** with four layers. Its 88.00 mm left edge mates flush with the AC board at **0.00 mm nominal offset**. The assembled outline is **203.00 × 88.00 mm**. [Interconnect and mating dimensions](hardware/v3/INTERCONNECT.md)
 
 ## MCU changes

@@ -1,5 +1,7 @@
 # Dual-Host SD v3 single-sided placement
 
+This handoff records the earlier single-sided revision. [Current AC placement and direct-mate pinout](docs/AC_NO_MCU.md).
+
 All 158 MCU footprints and all 122 AC footprints are on the component side. The MCU board remains 70 × 88 mm. The checked-in AC board remains 145 × 90 mm and uses its original 9-pin XH link. The archived R3b Micro-Fit AC layout is the mating reference from the USB mux handoff. This revision preserves the checked-in outlines, board mounting holes and interconnect locations. It retains the existing AC routing and the MCU remains unrouted.
 
 ## MCU board

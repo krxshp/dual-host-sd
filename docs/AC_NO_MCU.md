@@ -1,12 +1,12 @@
 # Dual-Host SD v3 AC board without a mains MCU
 
-This revision is for 120 V, 60 Hz North American service. The AC PCB keeps its 145 × 90 mm outline, mounting holes, isolation slots and connector datums. The MCU PCB remains 70 × 88 mm. Assembly components sit on the top side of both boards.
+This revision is for 120 V, 60 Hz North American service. The 133 × 88 mm AC board mates flush to the 70 × 88 mm MCU board along their 88 mm edges. The right-angle 10-pin Molex Micro-Fit BMI 44764-1003 female receptacle at right-edge AC J3 directly mates with the 44428-1005 male header at left-edge MCU J1. Pins 1–9 are active, with SELV returns on 1, 8 and 9, and pin 10 is reserved and open. AC USB-C J4 faces outward along the bottom edge. Both boards have zero bottom-side components.
 
 ## Metering and host interface
 
-The existing U7 CA-IS3742CLW provides two channels in each direction and defaults its outputs low on input-side loss. The wide SOIC is rated 5 kV RMS for one minute. The PCB retains the 6 mm mains-to-SELV copper clearance rule. PS2 HLK-2M05 and U1 ME6211 supply the existing mains-referenced 5 V and 3.3 V rails. PS1 supplies the separate SELV rails. [Isolator datasheet](https://www.lcsc.com/datasheet/C41784140.pdf)
+The existing U7 CA-IS3742CLW provides two channels in each direction and defaults its outputs low on input-side loss. The wide SOIC is rated 5 kV RMS for one minute. The PCB enforces 6.0 mm mains-to-SELV clearance and creepage and retains both 2.0 mm isolation slots. PS2 HLK-2M05 and U1 ME6211 supply the existing mains-referenced 5 V and 3.3 V rails. PS1 supplies the separate SELV rails. [Isolator datasheet](https://www.lcsc.com/datasheet/C41784140.pdf)
 
-Use a harness from the AC J3 side-entry JST XH header to MCU J1 Micro-Fit, pin for pin through pin 9. Pins 1 and 9 are SELV return, pin 2 is fused 12 V, pin 3 is switched 5 V and pin 8 is reserved. MCU J1 pin 10 is reserved.
+The link carries SELV only. Pin 2 carries fused 12 V. Pin 3 carries current-limited 5 V. The isolated signals are assigned below.
 
 | Link pin | AC signal | U7 input → output | MCU GPIO / module pad | Function |
 | --- | --- | --- | --- | --- |
@@ -25,21 +25,23 @@ At the 1 mΩ shunt, R16 and R18 feed the two sense inputs of U5 INA181A2. Its ga
 
 U16 APX803L20-31SA-7 also holds `OC_DLY` low through its open-drain output below its nominal 3.1 V threshold and for a nominal 220 ms after the rail recovers. U14 asynchronously clears its Q output on either fault and sets Q only on a rising request with clear released. U15 ANDs Q with the live request. Its output switches Q2 and the existing MOC3063 input. K1 opens mechanically, and an already-conducting triac turns off at the next load-current zero. Both drivers share the enable gate. The trip threshold and behavior are calculated from the schematic. Bench testing for printer inrush, trip timing and brownout recovery remains outstanding. [Diodes APX803L](https://datasheet.lcsc.com/datasheet/pdf/dc4074d5d434bd67eb5ae6ff49b54b81.pdf) · [TI flip-flop](https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf) · [TI AND gate](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf)
 
-## Seven sourcing changes
+## Sourcing and assembly
+
+Source the Qualtek 745W-15/08 C20 inlet, the low-profile TO-220 heatsink for Q1, and both Molex connectors off-LCSC. Source the HCTL DB-F-M NEMA 5-15R outlet separately as hand-wired panel hardware. C2885804 is its LCSC catalog reference. See the AC BOM for the other hand-soldered parts and mounting hardware.
 
 The stocks below are the LCSC and JLCPCB catalog counts recorded on December 12, 2026. All listed ICs and passives have an SMT assembly listing. J1 and J2 use enclosure-mounted terminals with a hand-wired harness to the PCB lands. The connector catalogs do not establish automated assembly for that harness.
 
 | Board / references | Previous part / LCSC | Replacement / LCSC | LCSC / JLCPCB stock | Fit and assembly |
 | --- | --- | --- | ---: | --- |
 | AC J1 | HCTL DB-14-F1 / C3012023 | Qualtek 745W-15/08 / no LCSC code | Off-LCSC | 20 A, 250 V C20 panel inlet. Existing L/PE/N PCB terminations over a 14 AWG harness. Use a 14 AWG C19 power cord. The fused 10 A C14 class is too small for the H2D/H2C load. |
-| AC J2 | Qualtek 739W-X2/32 / no LCSC code in baseline | HCTL DB-F-M / [C2885804](https://www.lcsc.com/product-detail/C2885804.html) | 209 / 245 | 15 A, 125 V NEMA 5-15R. Existing L/N/PE land centers. Panel mount with tabs and a wave-solder catalog entry. |
+| AC J2 | Qualtek 739W-X2/32 | HCTL DB-F-M / [C2885804](https://www.lcsc.com/product-detail/C2885804.html) | Off-LCSC assembly procurement | 15 A, 125 V NEMA 5-15R panel outlet with hand-wired L/N/PE terminations. |
 | AC L2 | DMBJ CXP0530-2R2M-AG / C7461347 | Sumida 0530CDMCCDS-2R2MC / [C596466](https://www.lcsc.com/product-detail/C596466.html) | 1,584 / 1,772 | Extended SMT. 2.2 µH ±20%, 29 mΩ maximum, 5.8 A temperature-rise rating and 9 A typical saturation. Land pattern follows the Sumida drawing. |
 | MCU U6 | Kioxia THGBMJG6C1LBAIL / C524518 | Samsung KLM8G1GETF-B041 / [C499918](https://www.lcsc.com/product-detail/C499918.html) | 479 / 592 | Extended SMT. 8 GB eMMC 5.1, 153-ball FBGA, 0.50 mm pitch and matching connected power and data balls. |
 | MCU J3 | Amphenol SFW15R-2STE1LF / C3167933 | TE 1-84953-5 / [C5164008](https://www.lcsc.com/product-detail/C5164008.html) | 45 / 45 | Extended SMT. 15-position, 1.00 mm pitch, 0.30 mm FFC and top contacts. 1 A per contact. The housing is wider and rated −40 to +85 °C. |
 | MCU R58 | FH RC-02K4642FT / C48971910 | UNI-ROYAL CQ03WAF4642T5E / [C50670247](https://www.lcsc.com/product-detail/C50670247.html) | 4,000 / 4,018 | Extended SMT. Single 46.4 kΩ, 1% resistor. Uses a 0603 land pattern. R59 remains the stocked 0.1% part. |
 | AC U12 and MCU U12 | ST USBLC6-2SC6 / C7519 | UMW USBLC6-2SC6 / [C2687116](https://www.lcsc.com/product-detail/C2687116.html) | 137,300 / 137,600 | Extended SMT. Pin-compatible SOT-23-6 rail-steering array, 6 V breakdown and lower capacitance. UMW characterizes leakage at 5.0 V. |
 
-The MCU camera socket retains bottom-edge cable entry and top contacts. Its placement shifts 1.05 mm right and 1.30 mm toward the board edge for the new body and solder tabs. J11 shifts 1.95 mm right along the same edge to clear the wider J3. The 0603 R58 shifts 0.50 mm for courtyard clearance. AC J3 uses the same nine through-hole centers with a side-entry housing that faces out over the bottom edge. The AC J1/J2 panel hardware sits outside the PCB assembly shown in the renders. [Inlet drawing](https://datasheet.lcsc.com/datasheet/pdf/a6149325af62ad8a4727fdf1938c7a2b.pdf) · [Outlet drawing](https://datasheet.lcsc.com/datasheet/pdf/734fbe1355080c34870dc6d2430a43d6.pdf) · [Sumida drawing](https://products.sumida.com/products/pdf/0530CDMCCDS.pdf) · [Camera drawing and ratings](https://www.te.com/en/product-1-84953-5.html)
+The MCU camera socket retains bottom-edge cable entry and top contacts. Its placement shifts 1.05 mm right and 1.30 mm toward the board edge for the new body and solder tabs. J11 shifts 1.95 mm right along the same edge to clear the wider J3. The 0603 R58 shifts 0.50 mm for courtyard clearance. The AC J1/J2 panel hardware sits outside the PCB assembly shown in the renders. [Inlet drawing](https://datasheet.lcsc.com/datasheet/pdf/a6149325af62ad8a4727fdf1938c7a2b.pdf) · [Outlet drawing](https://datasheet.lcsc.com/datasheet/pdf/734fbe1355080c34870dc6d2430a43d6.pdf) · [Sumida drawing](https://products.sumida.com/products/pdf/0530CDMCCDS.pdf) · [Camera drawing and ratings](https://www.te.com/en/product-1-84953-5.html)
 
 ## Trip circuit BOM and link header
 
@@ -64,7 +66,7 @@ The MCU camera socket retains bottom-edge cable entry and top contacts. Its plac
 | R21 | UNI-ROYAL 0402WGF5362TCE | [C53398](https://jlcpcb.com/partdetail/C53398) | | |
 | C12, C13, C16, C17, C18 | Samsung CL05B104KB54PNC | [C307331](https://jlcpcb.com/partdetail/C307331) | 3,120,000 / 21,808,359 | Basic |
 | C11, C15 | Same 100 nF, for comparator bypass and bias filtering | [C307331](https://jlcpcb.com/partdetail/C307331) | 3,120,000 / 21,808,359 | Basic |
-| J3 edge-facing link | JST S9B-XH-A(LF)(SN), replaces B9B-XH-A(LF)(SN) C157966 | [C157911](https://jlcpcb.com/partdetail/C157911) | 3,700 / 3,703 | Extended, wave solder |
+| AC J3 / MCU J1 | Molex 44764-1003 / 44428-1005 | Off-LCSC | | Source separately and hand-solder through-hole |
 | U7 retained | Chipanalog CA-IS3742CLW | [C41784140](https://jlcpcb.com/partdetail/C41784140) | 1,397 / 1,397 | Extended |
 
 | Removed reference(s) | Previous part | LCSC |
@@ -110,19 +112,36 @@ Bambu publishes no inrush figure. Forum reports of 1400–1650 W at 120 V are un
 **Ratings.**
 - F1 20 A 125 V fast (Bel 0679L9200-05). Its AC interrupting rating is 50 A, so a larger fault relies on the branch breaker.
 - K1 16 A HF115F/005-1HS3.
-- Q1 BTA24-600BWRG, 25 A, insulated tab: about 13.6 W at 13.75 A. On the 2.6 K/W heatsink Tj is about 113 °C at 48 °C internal air.
+- Q1 BTA24-600BWRG, 25 A, insulated tab, dissipates an estimated 13.6 W at 13.75 A. The earlier 2.6 K/W sizing used the vertical Boyd/Aavid 530002B02500G. This placement restores the compact reference’s 32 × 18 mm low-profile envelope and formed TO-220 model, with the tab down. Production heatsink selection, enclosure fit and thermal performance remain open.
 - J1 C20 20 A inlet with 14 AWG harness and cord. J2 outlet stays 15 A NEMA 5-15R.
-- Mains copper 3–4 mm at 2 oz; 4 mm carries about 14.8 A at a 20 °C rise.
+- The 120 V AC board is at placement review. After approval, route the fuse, relay, triac and outlet load path, including high-current line and neutral, at 5.0 mm on 2 oz copper, 25% wider than 4.0 mm. Retain the ≥6 mm mains-to-SELV isolation barrier and slots.
 - Loads between about 15 and 17 A RMS are left to the house breaker and the 20 A fuse. Bench testing of inrush and trip timing is still outstanding.
-## Verification
 
-KiCad 10.0.4 checks
+## Direct-mate coordinate check
 
-| Board | ERC errors / warnings | DRC errors / warnings | Unrouted | Schematic parity issues |
-| --- | ---: | ---: | ---: | ---: |
-| AC | 0 / 0 | 0 / 0 | 0 | 0 |
-| MCU (USB) | 0 / 0 | 0 / 146 | 430 | 0 |
+The AC right edge and MCU left edge share assembly X = 133.00 mm. Both PCB origins are at their top-left corners. Use the AC coordinates as drawn and translate MCU coordinates by (+133.00, 0.00) mm with both boards component-side up. J3 is at (127.41, 72.00) mm and +90°. J1 is at (15.19, 72.00) mm and −90°. Both land patterns have two rows spaced 3.00 mm in X and five stations spaced 3.00 mm in Y. The two rows mirror across the seam and connect by contact number.
 
-The MCU's 146 warnings concern footprint-library comparison. Its baseline had 149 footprint warnings and 426 unrouted connections before C59 and C60 were added (now 430). The two UART signals and CF1 are routed. Both boards have zero bottom-side footprints. The AC board net classes and isolation rules remain active.
+The fully mated rear-housing datums are at assembly X = 120.96 and 145.36 mm, 24.40 mm apart. The connector centerlines are both Y = 66.00 mm. The 88.00 mm PCB edges, pad stations and connector centerlines have a nominal Y offset of 0.00 mm. [Molex receptacle drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/447/44764/447640602_sd.pdf) · [Molex header product page](https://www.molex.com/en-us/products/part-detail/444281005) · [Molex mated drawing, section 8.2](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/443/44300/PS-44300-001-001.pdf#page=22)
 
-The six 1920 × 1080 PNGs are in `C:\farm\jobs\n1\dhsd-acnomcu-renders`. Each board has separate top, bottom and isometric views.
+| Contact | AC J3 PCB (X, Y) mm | MCU J1 PCB (X, Y) mm | MCU assembly X mm | ΔY mm | AC net | MCU net |
+| ---: | --- | --- | ---: | ---: | --- | --- |
+| 1 | (127.41, 72.00) | (15.19, 72.00) | 148.19 | 0.00 | `/GND_SELV` | `GND` |
+| 2 | (127.41, 69.00) | (15.19, 69.00) | 148.19 | 0.00 | `/+12V_FUSED` | `+12V` |
+| 3 | (127.41, 66.00) | (15.19, 66.00) | 148.19 | 0.00 | `/+5V_MCU` | `AC_5V_IN` |
+| 4 | (127.41, 63.00) | (15.19, 63.00) | 148.19 | 0.00 | `/UART_AC_TX` | `/AC_UART_RX` |
+| 5 | (127.41, 60.00) | (15.19, 60.00) | 148.19 | 0.00 | `/UART_AC_RX` | `/AC_UART_TX` |
+| 6 | (124.41, 72.00) | (18.19, 72.00) | 151.19 | 0.00 | `/OUTLET_REQ` | `LINK_REQ_J` |
+| 7 | (124.41, 69.00) | (18.19, 69.00) | 151.19 | 0.00 | `/AC_CF1` | `/AC_CF1` |
+| 8 | (124.41, 66.00) | (18.19, 66.00) | 151.19 | 0.00 | `/GND_SELV` | `GND` |
+| 9 | (124.41, 63.00) | (18.19, 63.00) | 151.19 | 0.00 | `/GND_SELV` | `GND` |
+| 10 | (124.41, 60.00) | (18.19, 60.00) | 151.19 | 0.00 | NC (reserved) | NC (reserved) |
+
+Pin 8 is now a third SELV return on both schematics and PCBs. It requires a connection in each board’s routing pass. Pin 10 is physically present and electrically open in both schematics.
+
+## Placement verification
+
+KiCad 10.0.4 reported AC ERC **0 errors and 0 warnings**. AC DRC reported **248 total errors**, all unconnected items, and **0 warnings**. The placement, courtyard, clearance, creepage, board-edge, silkscreen and footprint checks reported zero violations. Schematic parity reported zero issues. The AC PCB contains zero tracks, vias or zones. The AC and MCU PCBs have zero bottom-side footprints.
+
+H1–H4 are at (5.00, 5.00), (128.00, 5.00), (5.00, 83.00) and (128.00, 83.00) mm. Their Ø3.2 mm bores have 3.40 mm of nominal clearance to the nearest board edges. The two isolation slots span X = 90.50–92.50 mm at Y = 36.00–50.00 and 66.00–82.00 mm. Bottom-edge J4 and its CC, ESD and bypass cluster clear H4 and its courtyard. U7 pin 10 at (96.15, 61.175) mm is 1.92 mm center-to-center from C36 pad 1 at (98.07, 61.175) mm.
+
+The bypass placement audit covered the LDO (C2/C3/C14), BL0942 (C9/C10), INA181 and trip logic (C7/C11?C13/C16?C18), both isolator domains (C30/C31/C36), the buck stages (C20?C26/C32/C33/C35), the load switches (C24/C27/C28/C34/C37) and the USB ESD array (C38). The buck output capacitors sit on the output side of their inductors. The 3D views use the compact reference models for J3 and Q1/HS1 and show land patterns where component models are unavailable.

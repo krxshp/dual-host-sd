@@ -301,7 +301,7 @@
         "pcb_color": "rgba(230, 50, 50, 0.902)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 1.5,
+        "track_width": 5.0,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.5,
@@ -339,7 +339,7 @@
         "pcb_color": "rgba(50, 120, 230, 0.902)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 1.5,
+        "track_width": 5.0,
         "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.5,
@@ -615,7 +615,7 @@
       },
       {
         "netclass": "SELV_Signal",
-        "pattern": "unconnected-(J3-Pin_8-Pad8)"
+        "pattern": "unconnected-(J3-Pin_10-Pad10)"
       },
       {
         "netclass": "SELV_Signal",

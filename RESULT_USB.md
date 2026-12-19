@@ -1,5 +1,7 @@
 # Dual-Host SD v3 USB MCU placement review
 
+This handoff records the earlier USB variant. [Current AC placement and direct-mate pinout](docs/AC_NO_MCU.md).
+
 The MCU variant starts from the final R3b board at `7354df3`. It adds an upright USB-A host receptacle at the right edge and retains the microSD socket, its printer/MCU mux, and the right-edge USB-C programming port. The MCU PCB remains 70.00 × 88.00 mm. All 128 R3b footprints retain their positions, rotations and board sides. The AC Micro-Fit mating datum and the two 88.00 mm edges align with 0.00 mm nominal offset, forming the 203.00 × 88.00 mm assembled rectangle. [R3b placement](RESULT_R3B.md) · [Interconnect](hardware/v3/INTERCONNECT.md)
 
 ## Upright USB-A sourcing

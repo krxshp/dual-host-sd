@@ -2,6 +2,8 @@
 
 Planning notes only. No Page edit, no repo edits. Sources: `krxshp/dual-host-sd` v2.1 EasyEDA PCB (`PCB_dualhostsd_v2.1_2026-11-08.json`) and schematic (`SCH_dualhostsd_v2.1_2026-11-07.json`), flex ordering notes, v2 BOM, `/workspace/dualhostsd/PINOUT.md`, firmware `PINOUT-TRUTH.md` (pins confirmed 18 Oct 2026), and project capability notes. Apiary firmware was read only and stays private.
 
+This study records earlier design decisions. [Current AC placement and direct-mate pinout](../../../docs/AC_NO_MCU.md).
+
 ## Decisions locked 7 Dec 2026, America/Toronto
 
 Krish approved the backup relay (t4006u, "sure do whats best"). These are the final v3 plan decisions for review. The living Page is the Dual-Host SD v3 plan. 120 V North America only. Apiary firmware stays private. No prints or heating without Krish's OK.

@@ -8,11 +8,15 @@ Use the checked-in KiCad files for placement review. `gen_board.py` and `route_b
 
 The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy the top side. The servo, GPIO, fan and UART headers stand vertically along the top edge. The upright USB-A storage receptacle and USB-C programming receptacle face right. The RJ45, camera and USB-A male printer plug face outward along the bottom edge. [Placement and sourcing](../../../RESULT_USBMUX.md)
 
-J1 is the left-edge Micro-Fit header. The checked-in AC board uses a 9-pin XH header. The interboard harness connects pins 1–9 by number. The PCB routes the three new isolated AC signals. The remaining board is at the placement baseline. [Current interconnect](../docs/9-pin-link.md)
+The 133 × 88 mm AC board mates flush to the 70 × 88 mm MCU board along their 88 mm edges. The right-angle 10-pin Molex Micro-Fit BMI 44764-1003 female receptacle at right-edge AC J3 directly mates with the 44428-1005 male header at left-edge MCU J1. Pins 1–9 are active, with SELV returns on 1, 8 and 9, and pin 10 is reserved and open. AC USB-C J4 faces outward along the bottom edge. Both boards have zero bottom-side components. The MCU PCB routes the three isolated AC signals.
+
+The 120 V AC board is at placement review. After approval, route the fuse, relay, triac and outlet load path, including high-current line and neutral, at 5.0 mm on 2 oz copper, 25% wider than 4.0 mm. Retain the ≥6 mm mains-to-SELV isolation barrier and slots.
+
+Source the Qualtek 745W-15/08 C20 inlet, the low-profile TO-220 heatsink for Q1, and both Molex connectors off-LCSC. Source the HCTL DB-F-M NEMA 5-15R outlet separately as hand-wired panel hardware. C2885804 is its LCSC catalog reference. See the AC BOM for the other hand-soldered parts and mounting hardware. [Current interconnect](../INTERCONNECT.md)
 
 ## AC board UART and outlet control
 
-On the AC-no-MCU revision, cable AC J3 pins 1–9 to the same pin numbers on MCU J1. The connectors use different housings.
+Mate AC J3 directly to MCU J1 component-side up and match the numbered contacts.
 
 | Link pin | Signal at the MCU | ESP32-P4 GPIO / module pad | U7 pins | Direction |
 | --- | --- | --- | --- | --- |

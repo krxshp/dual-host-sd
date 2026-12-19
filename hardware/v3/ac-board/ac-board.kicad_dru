@@ -3,6 +3,7 @@
 (rule "Reinforced_Mains_to_SELV"
   (condition "(A.NetClass == 'Mains_L' || A.NetClass == 'Mains_N' || A.NetClass == 'Mains_PE' || A.NetClass == 'Mains_Logic') && (B.NetClass == 'SELV_Power' || B.NetClass == 'SELV_Signal')")
   (constraint clearance (min 6.0mm))
+  (constraint creepage (min 6.0mm))
 )
 
 (rule "Mains_L_to_N"
@@ -43,4 +44,15 @@
 (rule "Mains_Edge_Clearance"
   (condition "A.NetClass == 'Mains_L' || A.NetClass == 'Mains_N' || A.NetClass == 'Mains_PE'")
   (constraint edge_clearance (min 1.5mm))
+)
+
+# Apply the load-path width to routed tracks on the six high-current nets.
+(rule "Mains_Load_Path_Width"
+  (condition "A.Type == 'Track' && (A.NetName == '/AC_L_IN' || A.NetName == '/AC_L_FUSED' || A.NetName == '/AC_L_RELAY' || A.NetName == '/OUTLET_L' || A.NetName == '/AC_N' || A.NetName == '/OUTLET_N')")
+  (constraint track_width (min 5.0mm) (opt 5.0mm))
+)
+
+(rule "Triac_Drive_Width"
+  (condition "A.Type == 'Track' && (A.NetName == '/OPTO_MT2' || A.NetName == '/TRIAC_GATE')")
+  (constraint track_width (opt 0.4mm))
 )

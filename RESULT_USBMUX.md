@@ -1,5 +1,7 @@
 # Dual-Host SD v3 USB mux placement
 
+This handoff records the earlier USB mux placement. [Current AC placement and direct-mate pinout](docs/AC_NO_MCU.md).
+
 The MCU board starts at `f8314e8`. J10 shares one USB flash drive between the ESP32-P4 and the printer. J11 is the only printer interface. The printer owns the drive at reset and can use it with the MCU unpowered. This revision is placement only.
 
 ## Storage and placement changes

@@ -1,17 +1,9 @@
-# AC-to-MCU harness
+# AC-to-MCU direct interconnect
 
-The AC board uses J3, a 9-position side-entry JST XH header. The MCU board uses J1, a 10-position Molex Micro-Fit BMI header. Use a polarized harness with contacts 1–9 wired one-to-one. Leave MCU J1 pin 10 open.
+The 133 × 88 mm AC board mates flush to the 70 × 88 mm MCU board along their 88 mm edges. The right-angle 10-pin Molex Micro-Fit BMI 44764-1003 female receptacle at right-edge AC J3 directly mates with the 44428-1005 male header at left-edge MCU J1. Pins 1–9 are active, with SELV returns on 1, 8 and 9, and pin 10 is reserved and open. AC USB-C J4 faces outward along the bottom edge. Both boards have zero bottom-side components.
 
-| AC J3 / MCU J1 | Signal | Direction | Function |
-| --- | --- | --- | --- |
-| 1 | GND | Common | SELV return |
-| 2 | +12 V | AC to MCU | Fused SELV supply |
-| 3 | +5 V | AC to MCU | Switched SELV supply |
-| 4 | UART_AC_TX / AC_UART_RX | AC to MCU | BL0942 UART TX to ESP32-P4 GPIO10 |
-| 5 | UART_AC_RX / AC_UART_TX | MCU to AC | ESP32-P4 GPIO11 to BL0942 UART RX |
-| 6 | OUTLET_REQ | MCU to AC | Active-high outlet request, GPIO9 |
-| 7 | AC_CF1 | AC to MCU | BL0942 CF1, GPIO23 |
-| 8 | Reserved | — | Open |
-| 9 | GND | Common | Second SELV return |
+The 120 V AC board is at placement review. After approval, route the fuse, relay, triac and outlet load path, including high-current line and neutral, at 5.0 mm on 2 oz copper, 25% wider than 4.0 mm. Retain the ≥6 mm mains-to-SELV isolation barrier and slots.
 
-All four signal channels pass through U7 on the AC board. The relay trip latch is local to the mains-referenced domain. [Firmware and trip details](../../../docs/AC_NO_MCU.md)
+Source the Qualtek 745W-15/08 C20 inlet, the low-profile TO-220 heatsink for Q1, and both Molex connectors off-LCSC. Source the HCTL DB-F-M NEMA 5-15R outlet separately as hand-wired panel hardware. C2885804 is its LCSC catalog reference. See the AC BOM for the other hand-soldered parts and mounting hardware.
+
+[Contact map and mating datums](../INTERCONNECT.md) · [Pin-by-pin placement verification and hardware trip](../../../docs/AC_NO_MCU.md)

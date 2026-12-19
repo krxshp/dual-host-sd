@@ -1,105 +1,273 @@
-board,block,function,mpn,lcsc_part,package,qty_per_board,lcsc_stock_2026-12-06,unit_price_usd_at_qty100,extended_usd,flags,notes
-AC board,Mains input,"C20 inlet 20 A 250 V (panel mount, hand-wired to PCB lands)",745W-15/08,,Panel,1,,,,off-LCSC,Qualtek. Use a 14 AWG C19 cord. Replaces the 10 A C14 inlet for the Bambu H2D/H2C load.
-AC board,Mains input,Input fuse 20 A 125 V fast-acting SMD,0679L9200-05,C3164946,2410,1,,,,,Bel Fuse. 50 A AC interrupting rating; the upstream 15/20 A branch breaker covers larger faults.
-AC board,Mains input,"Surge varistor 7 mm, 150 VAC",07D241K,C317758,"Through Hole,P=5mm",1,10350,0.0504,0.050,,
-AC board,Mains input,Mains-rated X2 filter cap 0.1 uF,MPX104K31B3KN20600,C2901341,"Through Hole,P=7.5mm",1,41510,0.0453,0.045,,
-AC board,Mains output,North American 3-prong outlet (v2.1 DB-F-M is a candidate),DB-F-M,C2885804,Through Hole,1,214,0.3209,0.321,low stock,Locked: NA 3-prong output. Confirm a proper NEMA 5-15R class part at schematic time. Low stock (214) on this v2.1 candidate.
-AC board,Power rails,"AC-DC brick 12 V 1.8 A (reinforced, cURus/CB/TUV)",IRM-20-12,C5278499,DIP-4,1,3787,6.3462,6.346,,
-AC board,Power rails,"AC-DC 5 V 0.4 A, isolated, feeds the mains-side brain",HLK-2M05,C209909,"SIP,30x16mm",1,1345,2.0355,2.035,,
-AC board,Power rails,5 V buck 2 A (12 V in),AP63205WU-7,C2071056,TSOT-23-6,1,24774,0.2775,0.278,,
-AC board,Power rails,5 V buck inductor 4.7 uH,CXP0520-4R7M-AG(4.7uh),C7461344,"SMD,5.7x5.2mm",1,1085,0.0891,0.089,,
-AC board,Power rails,3.3 V buck 2 A adjustable (5 V in),TLV62569DBVR,C141836,SOT-23-5,1,297100,0.0515,0.051,,Fixed-3.3 V parts AP63203 (C780769) and ME3108B33M6G (C2683416) are out of stock today
-AC board,Power rails,3.3 V buck inductor 2.2 uH,CXP0530-2R2M-AG(2.2uh),C7461347,"SMD,5.7x5.2mm",1,2370,0.099,0.099,,
-AC board,Power rails,3.3 V divider 120 kohm 0402,0402WGF1203TCE,C25750,0402,1,105200,0.001,0.001,,
-AC board,Power rails,3.3 V divider 330 kohm 0402,0402WGF3303TCE,C25778,0402,1,329600,0.0013,0.001,,
-AC board,Power rails,3.3 V divider 100 kohm 0402,0402WGF1003TCE,C25741,0402,1,4400000,0.001,0.001,,
-AC board,Power rails,Mains-side 3.3 V LDO,ME6211C33M5G-N,C82942,SOT-23-5,1,252030,0.0427,0.043,,
-AC board,Power rails,"5 V output / host power-cycle switch, current-limited",SY6280AAC,C55136,SOT-23-5,1,137935,0.0688,0.069,,
-AC board,Power rails,"USB-C 5 V port switch, current-limited (1.5 A)",SY6280AAC,C55136,SOT-23-5,1,137935,0.0688,0.069,,
-AC board,Power rails,12 V output resettable fuse 0.75 A (placeholder),SMD1206 PTC 16 V 0.75 A (not chosen),,1206,1,,0.1,0.100,,ESTIMATE: no matching LCSC part found; pick at schematic stage
-AC board,Power rails,10 uF 25 V 0805 (12 V and 5 V input),CL21A106KAYNNNE,C15850,0805,3,1761160,0.0224,0.067,,
-AC board,Power rails,22 uF 25 V 0805 (5 V and 3.3 V output),CGA0805X5R226M250MT,C6119899,0805,4,649090,0.0546,0.218,,
-AC board,Power rails,10 uF 25 V 0603,CL10A106MA8NRNC,C96446,0603,4,1217740,0.0286,0.114,,
-AC board,Switch and breaker,"Triac 600 V 25 A, TO-220 insulated tab",BTA24-600BWRG,C916866,TO-220AB,1,,,,,
-AC board,Switch and breaker,"Zero-cross opto-triac driver, SOP-6",MOC3063SR2M,C13411,SOP-6-2.54mm,1,8415,0.4962,0.496,,"Cheaper DIP-6 MOC3063 (C78487, 29,485 in stock) works if through-hole is OK; EL3063S SMD versions have 0 stock"
-AC board,Switch and breaker,"Backup relay 5 V coil, 16 A 1 Form A (in series; cuts power if the triac fails shorted)",HF115F/005-1HS3,C81373,Through Hole,1,,,,,"Locked 7 Dec 2026: safety backup in series with the triac, not a load-bypass relay. Everyday switching is the triac."
-AC board,Switch and breaker,Relay and opto driver MOSFET,AO3400A,C20917,SOT-23,1,,,,,
-AC board,Switch and breaker,Relay flyback diode 1N4148W,1N4148W,C917030,SOD-123,1,1474700,0.0069,0.007,,
-AC board,Switch and breaker,Triac gate/LED resistors 330 ohm 0402,0402WGF3300TCE,C25104,0402,3,691300,0.0011,0.003,,Two in parallel for the gate (~165 ohm) plus one for the opto LED
-AC board,Switch and breaker,"Heatsink for continuous triac load, 2.6 K/W",530002B02500G,,TO-220 board mount,1,,,,off-LCSC,Aavid/Boyd. About 13.6 W at 13.75 A; Tj about 113 C at 48 C internal air.
-AC board,Switch and breaker,Current shunt 1 mohm 3 W 2512,HoJLR2512-3W-1mR-1%,C2903470,2512,1,165150,0.0697,0.070,,
-AC board,Hardware trip,Current-sense amplifier (gain 50),INA181A2IDBVR,C2058784,SOT-23-6,1,,,,,Window comparator input
-AC board,Hardware trip,Window comparators,LMV331IDBVR,C34731,SOT-23-5,2,,,,,
-AC board,Hardware trip,Trip latch flip-flop,SN74LVC1G74DCTR,C840104,SSOP-8,1,,,,,
-AC board,Hardware trip,Enable AND gate,SN74LVC1G08DBVR,C7666,SOT-23-5,1,,,,,
-AC board,Hardware trip,Trip-delay Schmitt buffer,"74LVC1G17GV,125",C6076,SOT-23-5,1,,,,,
-AC board,Hardware trip,Power-on reset supervisor (no MCU),APX803L20-31SA-7,C2067896,SOT-23,1,,,,,
-AC board,Metering,"Energy-metering chip, UART/SPI",BL0942,C2837510,SSOP-10-150mil,1,20794,0.4236,0.424,,
-AC board,Metering,Voltage divider 470 kohm 0603,RC0603FR-07470KL,C114622,0603,4,512200,0.0026,0.010,,
-AC board,Metering,Filter caps 22 nF 0402,0402B223K500NT,C1532,0402,2,156000,0.0042,0.008,,
-AC board,Link to host,4-channel digital isolator 5 kV (2 each way),CA-IS3742CLW,C41784140,SOIC-16-300mil,1,1397,0.5441,0.544,,
-AC board,Link to host,Board-to-board connector 9-pin XH,B9B-XH-A(LF)(SN),C157966,"Through Hole,P=2.5mm",1,6240,0.1248,0.125,,
-AC board,Link to host,USB-C receptacle (5 V out),TYPE-C 16PIN 2MD(073),C2765186,SMD,1,1113520,0.076,0.076,,
-AC board,Link to host,USB-C CC pull-up 22 kohm 0603,0603WAF2202T5E,C31850,0603,2,572900,0.0029,0.006,,
-AC board,Link to host,USB ESD protection,USBLC6-2SC6,C7519,SOT-23-6L,1,18830,0.1377,0.138,,
-AC board,Passives,100 nF 0402 (decoupling),CL05B104KB54PNC,C307331,0402,20,1447800,0.0087,0.174,,
-AC board,Passives,1 uF 0402,CL05A105KA5NQNC,C52923,0402,4,245300,0.0057,0.023,,
-AC board,Passives,"Resistors 1 kohm 0402 (filters, LEDs, gain)",0402WGF1001TCE,C11702,0402,8,12332700,0.001,0.008,,
-AC board,Passives,Resistors 10 kohm 0402 (pull-ups),0402WGF1002TCE,C25744,0402,6,3405000,0.001,0.006,,
-AC board,Passives,Resistors 47 kohm 0402 (gain stage),0402WGF4702TCE,C25792,0402,2,2510300,0.0017,0.003,,
-AC board,Fab,"PCB 2-layer 2 oz, ~100x65 mm + assembly incl. through-hole labour",PCB + assembly (ESTIMATE),,-,1,,6.0,6.000,,"ESTIMATE not a quote: 2 layer, JLC SMT plus hand/THT work for inlet, outlet, brick, triac"
-SD MCU board,MCU module,"Smaller ESP32-P4 module, P4-only (Waveshare ESP32-P4-Core class)",Waveshare ESP32-P4-Core (or similar),,module 24x20,1,,9.99,9.990,,"Retail price qty 1, not an LCSC part. Ask for a 100-piece quote. Waveshare P4-ETH is for prototyping only. We route Ethernet, camera, and SD ourselves."
-SD MCU board,Ethernet,Ethernet PHY IP101GRI,IP101GRI,C910373,QFN-32-EP(4x4),1,257,1.2002,1.200,low stock,257 in stock: low
-SD MCU board,Ethernet,RJ45 jack with magnetics,HR911105A,C12074,Through Hole,1,72583,1.0195,1.020,,
-SD MCU board,Ethernet,25 MHz crystal 3225,X322525MOB4SI,C9006,SMD3225-4P,1,190655,0.0747,0.075,,
-SD MCU board,Ethernet,Crystal caps 22 pF 0402,0402CG220J500NT,C1555,0402,2,1021100,0.0017,0.003,,
-SD MCU board,Ethernet,RMII series resistors 33 ohm 0402,0402WGF330JTCE,C25105,0402,4,1290000,0.0009,0.004,,
-SD MCU board,Ethernet,Strap / pull resistors 4.7 kohm 0402,0402WGF4701TCE,C25900,0402,4,5553200,0.0012,0.005,,
-SD MCU board,Link to AC board,Board-to-board connector 9-pin XH,B9B-XH-A(LF)(SN),C157966,"Through Hole,P=2.5mm",1,6240,0.1248,0.125,,
-SD MCU board,Common,100 nF 0402 (decoupling),CL05B104KB54PNC,C307331,0402,16,1447800,0.0087,0.139,,
-SD MCU board,Common,10 uF 0603 25 V,CL10A106MA8NRNC,C96446,0603,6,1217740,0.0286,0.172,,
-SD MCU board,Common,4.7 uF 0402,CL05A475MP5NRNC,C23733,0402,2,1458950,0.0095,0.019,,
-SD MCU board,Common,1 uF 0402,CL05A105KA5NQNC,C52923,0402,2,245300,0.0057,0.011,,
-SD MCU board,Common,10 kohm 0402 (pull-ups),0402WGF1002TCE,C25744,0402,8,3405000,0.001,0.008,,
-SD MCU board,Common,Button tactile SMD,1TS015A-2400-0600-CT,C256107,"SMD,3x2mm",3,21260,0.0608,0.182,,
-SD MCU board,SD sharing,Mux 2:1 (PI3A27518),PI3A27518ZDEX,C3001682,TQFN-24(4x4),1,1190,0.6718,0.672,,
-SD MCU board,SD sharing,USB card reader GL823K,GL823K-HCY04,C284879,SSOP-16-150mil,1,105405,0.3243,0.324,,
-SD MCU board,SD sharing,Reverse-blocking load switch TPS22917,TPS22917DBVR,C2681320,SOT-23-6,2,24130,0.2788,0.558,,
-SD MCU board,SD sharing,microSD socket (printer / farm card),JBL-102010052,C49441431,SMD,1,8915,0.0576,0.058,,"This is the printer's muxed card, kept. MCU cache is onboard eMMC, not this socket."
-SD MCU board,Storage,"8 GB eMMC, 3.3 V VCC and VCCQ, 4-bit cache",THGBMJG6C1LBAIL,C524518,FBGA-153 11.5x13,1,730,3.6131,3.613,,"Schematic pick 7 Dec 2026. Kioxia 8 GB eMMC 5.1, 3.3 V I/O, no 1.8 V switch. LCSC price at qty 100 from the 7 Dec listing."
-SD MCU board,SD sharing,Flex connector 8-pin 1 mm FPC,AFA07-S08FCA-00,C262714,"SMD,P=1mm,Surface Mount,Right Angle",1,39785,0.0937,0.094,,
-SD MCU board,SD sharing,"SD flex (110 mm, 2-layer ENIG, stiffeners)",SD flex PCB (ESTIMATE),,-,1,,3.0,3.000,,"ESTIMATE, not a quote. Flex pricing varies a lot with size and quantity"
-SD MCU board,Camera,"Camera FPC 15-pin 1 mm, Raspberry Pi CSI pinout",AFA07-S15FCA-00,C262721,"SMD,P=1mm,Surface Mount,Right Angle",1,6285,0.0957,0.096,,"Pinout written 7 Dec 2026: Raspberry Pi 15-pin CSI. Pin 11 is GPIO31 enable, pin 12 is GPIO34, pin 13 SCL GPIO30, pin 14 SDA GPIO29, pin 15 is 3.3 V."
-SD MCU board,Peripherals,Addressable LEDs WS2812B-2020,WS2812B-2020-V6,C52917434,SMD2020-4P,4,843185,0.0743,0.297,,
-SD MCU board,Peripherals,Blower header 4-pin,KF2510-4AGW-GW,C722747,"Through Hole,Right Angle,P=2.54mm",1,5540,0.0375,0.037,,
-SD MCU board,Peripherals,Servo header 3-pin,PZ254R-11-03P,C492411,"Through Hole,Right Angle,P=2.54mm",1,78020,0.0263,0.026,,
-SD MCU board,Peripherals,Blower driver MOSFET,AO3400A,C20917,SOT-23,1,446490,0.0595,0.059,,
-SD MCU board,Peripherals,Blower flyback diode SS34,SS34,C8678,SMA(DO-214AC),1,953180,0.0347,0.035,,
-SD MCU board,Power,"3.3 V buck from the switched 5 V, one rail for the module and the board",TLV62569DBVR,C141836,SOT-23-5,1,297100,0.0515,0.052,,Same part as the AC board buck. 330k + 120k over 100k sets 3.3 V. Module VBAT is tied to this rail.
-SD MCU board,Power,3.3 V buck inductor 2.2 uH,CXP0530-2R2M-AG(2.2uh),C7461347,"SMD,5.7x5.2mm",1,2370,0.099,0.099,,
-SD MCU board,USB,USB series 22 ohm 0402 on D+ and D-,22 ohm 0402,,0402,2,,0.001,0.002,,Between GPIO26/GPIO27 and the GL823K
-SD MCU board,USB,USB ESD on the card-reader pair,USBLC6-2SC6,C7519,SOT-23-6,1,18830,0.1377,0.138,,
-SD MCU board,Peripherals,"WS2812 level shifter, 3.3 V in, 5 V out",SN74AHCT1G125DBVR,,SOT-23-5,1,,0.05,0.050,,LEDs run from 5 V. Confirm the in-stock SOT-23-5 at order time.
-SD MCU board,Ethernet,PHY ISET resistor 6.19 kohm 1 percent 0402,6.19k 1% 0402,,0402,1,,0.002,0.002,,Required by the IP101GRI
-SD MCU board,Fab,PCB 4-layer 80.0 x 65.5 mm + SMT assembly,PCB + assembly (ESTIMATE),,-,1,,6.0,6.000,,"ESTIMATE not a quote. 80.0 x 65.5 mm. RJ45 on the top edge, headers along the bottom, microSD on the right. Both sides loaded."
-USB MCU board,MCU module,"Smaller ESP32-P4 module, P4-only (Waveshare ESP32-P4-Core class)",Waveshare ESP32-P4-Core (or similar),,module 24x20,1,,9.99,9.990,,"Retail price qty 1, not an LCSC part. Same module class as the SD MCU board. P4-ETH is prototyping only."
-USB MCU board,Ethernet,Ethernet PHY IP101GRI,IP101GRI,C910373,QFN-32-EP(4x4),1,257,1.2002,1.200,low stock,257 in stock: low
-USB MCU board,Ethernet,RJ45 jack with magnetics,HR911105A,C12074,Through Hole,1,72583,1.0195,1.020,,
-USB MCU board,Ethernet,25 MHz crystal 3225,X322525MOB4SI,C9006,SMD3225-4P,1,190655,0.0747,0.075,,
-USB MCU board,Ethernet,Crystal caps 22 pF 0402,0402CG220J500NT,C1555,0402,2,1021100,0.0017,0.003,,
-USB MCU board,Ethernet,RMII series resistors 33 ohm 0402,0402WGF330JTCE,C25105,0402,4,1290000,0.0009,0.004,,
-USB MCU board,Ethernet,Strap / pull resistors 4.7 kohm 0402,0402WGF4701TCE,C25900,0402,4,5553200,0.0012,0.005,,
-USB MCU board,Link to AC board,Board-to-board connector 9-pin XH,B9B-XH-A(LF)(SN),C157966,"Through Hole,P=2.5mm",1,6240,0.1248,0.125,,
-USB MCU board,Common,100 nF 0402 (decoupling),CL05B104KB54PNC,C307331,0402,16,1447800,0.0087,0.139,,
-USB MCU board,Common,10 uF 0603 25 V,CL10A106MA8NRNC,C96446,0603,6,1217740,0.0286,0.172,,
-USB MCU board,Common,4.7 uF 0402,CL05A475MP5NRNC,C23733,0402,2,1458950,0.0095,0.019,,
-USB MCU board,Common,1 uF 0402,CL05A105KA5NQNC,C52923,0402,2,245300,0.0057,0.011,,
-USB MCU board,Common,10 kohm 0402 (pull-ups),0402WGF1002TCE,C25744,0402,8,3405000,0.001,0.008,,
-USB MCU board,Common,Button tactile SMD,1TS015A-2400-0600-CT,C256107,"SMD,3x2mm",3,21260,0.0608,0.182,,
-USB MCU board,USB,USB-C receptacle (to target),TYPE-C 16PIN 2MD(073),C2765186,SMD,1,1113520,0.076,0.076,,
-USB MCU board,USB,USB-C receptacle (to PC / service),TYPE-C 16PIN 2MD(073),C2765186,SMD,1,1113520,0.076,0.076,,
-USB MCU board,USB,"Target VBUS switch, current-limited",SY6280AAC,C55136,SOT-23-5,1,137935,0.0688,0.069,,
-USB MCU board,USB,USB ESD protection,USBLC6-2SC6,C7519,SOT-23-6L,2,18830,0.1377,0.275,,
-USB MCU board,USB,CC resistors 5.1 kohm 0402,0402WGF5101TCE,C25905,0402,4,2939800,0.0008,0.003,,
-USB MCU board,Peripherals,Addressable LEDs WS2812B-2020,WS2812B-2020-V6,C52917434,SMD2020-4P,2,843185,0.0743,0.149,,
-USB MCU board,Fab,PCB 4-layer ~55x45 mm + SMT assembly,PCB + assembly (ESTIMATE),,-,1,,4.0,4.000,,ESTIMATE not a quote. USB board function not yet defined: this BOM is a placeholder
+Board,Reference,Value,Footprint,MPN,LCSC,Quantity,Sourcing note
+AC board,C1,100nF X2,Capacitor_THT:C_Rect_L10.0mm_W4.0mm_P7.50mm_MKS4,MPX104K31B3KN20600,C2901341,1,LCSC-listed through-hole X2 capacitor. Hand-solder.
+AC board,C2,10uF 25V,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+AC board,C3,10uF 25V,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+AC board,C4,22nF,Capacitor_SMD:C_0402_1005Metric,0402B223K500NT,C1532,1,
+AC board,C5,22nF,Capacitor_SMD:C_0402_1005Metric,0402B223K500NT,C1532,1,
+AC board,C6,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C7,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C9,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C10,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+AC board,C11,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C12,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C13,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C14,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C15,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C16,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C17,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C18,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C19,2.2uF 10V X5R,Capacitor_SMD:C_0402_1005Metric,CL05A225KP5NSNC,C107369,1,Trip delay capacitor
+AC board,C20,10uF 25V,Capacitor_SMD:C_0805_2012Metric,CL21A106KAYNNNE,C15850,1,
+AC board,C21,10uF 25V,Capacitor_SMD:C_0805_2012Metric,CL21A106KAYNNNE,C15850,1,
+AC board,C22,22uF 25V,Capacitor_SMD:C_0805_2012Metric,CGA0805X5R226M250MT,C6119899,1,
+AC board,C23,22uF 25V,Capacitor_SMD:C_0805_2012Metric,CGA0805X5R226M250MT,C6119899,1,
+AC board,C24,10uF 25V,Capacitor_SMD:C_0805_2012Metric,CL21A106KAYNNNE,C15850,1,
+AC board,C25,22uF 25V,Capacitor_SMD:C_0805_2012Metric,CGA0805X5R226M250MT,C6119899,1,
+AC board,C26,22uF 25V,Capacitor_SMD:C_0805_2012Metric,CGA0805X5R226M250MT,C6119899,1,
+AC board,C27,10uF 25V,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+AC board,C28,10uF 25V,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+AC board,C29,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,Sense RC filter
+AC board,C30,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C31,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C32,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C33,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C34,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C35,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C36,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C37,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,C38,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+AC board,D1,1N4148W,Diode_SMD:D_SOD-123,1N4148W,C917030,1,
+AC board,F1,0679L9200-05 (20A 125V),dhsd_v3_ac:Fuse_2410_Littelfuse_0451,0679L9200-05,C3164946,1,"Bel Fuse fast-acting 2410, 50 A AC interrupting rating"
+AC board,F2,0.75A 16V PTC,Fuse:Fuse_1206_3216Metric,SMD1206B075TF/16,C269118,1,
+AC board,H1,M3_NPTH,MountingHole:MountingHole_3.2mm_M3_ISO14580,,,1,PCB drill. Source M3 mounting hardware separately.
+AC board,H2,M3_NPTH,MountingHole:MountingHole_3.2mm_M3_ISO14580,,,1,PCB drill. Source M3 mounting hardware separately.
+AC board,H3,M3_NPTH,MountingHole:MountingHole_3.2mm_M3_ISO14580,,,1,PCB drill. Source M3 mounting hardware separately.
+AC board,H4,M3_NPTH,MountingHole:MountingHole_3.2mm_M3_ISO14580,,,1,PCB drill. Source M3 mounting hardware separately.
+AC board,HS1,TO-220 low-profile heatsink (placement envelope),dhsd_v3_ac:Heatsink_TO220_32x18mm_Keepout,,,1,Off-LCSC. Reference 32 x 18 mm tab-down placement envelope. Source production heatsink separately after mechanical and thermal verification.
+AC board,J1,745W-15/08 (C20 20A),dhsd_v3_ac:AC_Inlet_Harness_Termination_1x03_P7mm,745W-15/08,,1,"Off-LCSC (Qualtek) 20 A C20 panel inlet, 14 AWG harness to the PCB lands. Use a 14 AWG C19 cord."
+AC board,J2,DB-F-M (NEMA 5-15R),dhsd_v3_ac:AC_Outlet_Harness_Termination_3Pad,DB-F-M,C2885804,1,Off-LCSC assembly procurement. Source the panel outlet separately and hand-wire it to the PCB lands. C2885804 is the LCSC catalog reference.
+AC board,J3,44764-1003 (MCU link),dhsd_v3_ac:Molex_MicroFit_BMI_44764-1003_2x05_P3.00mm_Horizontal,44764-1003,,1,"Off-LCSC Molex female 10-pin right-angle Micro-Fit BMI. Source separately and hand-solder at the right edge. Direct mates with MCU J1; pins 1–9 active, pin 10 reserved."
+AC board,J4,TYPE-C 16PIN 2MD(073),dhsd_v3_ac:USB_C_SHOU_HAN_TYPE-C-16PIN-2MD-073,TYPE-C 16PIN 2MD(073),C2765186,1,Bottom-edge outward-facing USB-C power output. SMD signal pads and through-hole shell anchors.
+AC board,K1,HF115F/005-1HS3,dhsd_v3_ac:Relay_SPST_Hongfa_HF115F-1HS3,HF115F/005-1HS3,C81373,1,LCSC-listed 16 A 1 Form A backup relay in series with the triac. Hand-solder.
+AC board,L1,4.7uH,dhsd_v3_ac:Inductor_SMD_5.7x5.2mm_CXP05xx,CXP0520-4R7M-AG(4.7uh),C7461344,1,
+AC board,L2,2.2uH,dhsd_v3_ac:Inductor_Sumida_0530CDMCCDS,0530CDMCCDS-2R2MC,C596466,1,
+AC board,NT1,KELVIN_TIE,NetTie:NetTie-2_SMD_Pad0.5mm,,,1,Copper-only net tie
+AC board,PS1,IRM-20-12,Converter_ACDC:Converter_ACDC_MeanWell_IRM-20-xx_THT,IRM-20-12,C5278499,1,LCSC-listed AC/DC module. Hand-solder.
+AC board,PS2,HLK-2M05,Converter_ACDC:Converter_ACDC_Hi-Link_HLK-2Mxx,HLK-2M05,C209909,1,LCSC-listed AC/DC module. Hand-solder.
+AC board,Q1,BTA24-600BWRG,dhsd_v3_ac:TO-220-3_Horizontal_TabDown_Heatsink,BTA24-600BWRG,C916866,1,"Hand-solder and mount flat, tab-down on HS1. LCSC-listed insulated-tab triac."
+AC board,Q2,AO3400A,Package_TO_SOT_SMD:SOT-23,AO3400A,C20917,1,
+AC board,R1,1m 3W 1%,Resistor_SMD:R_2512_6332Metric,HoJLR2512-3W-1mR-1%,C2903470,1,
+AC board,R2,470k,Resistor_SMD:R_1206_3216Metric,1206W4F4703T5E,C17997,1,1206 for L-to-logic spacing
+AC board,R3,470k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07470KL,C114622,1,
+AC board,R4,470k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07470KL,C114622,1,
+AC board,R5,470k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07470KL,C114622,1,
+AC board,R6,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+AC board,R7,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+AC board,R8,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+AC board,R9,330,Resistor_SMD:R_0402_1005Metric,0402WGF3300TCE,C25104,1,
+AC board,R10,330,Resistor_SMD:R_0402_1005Metric,0402WGF3300TCE,C25104,1,
+AC board,R11,330,Resistor_SMD:R_0402_1005Metric,0402WGF3300TCE,C25104,1,
+AC board,R12,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+AC board,R13,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,R14,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+AC board,R15,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,R16,0R,Resistor_SMD:R_0402_1005Metric,0402WGF0000TCE,C17168,1,
+AC board,R17,100R,Resistor_SMD:R_0402_1005Metric,0402WGF1000TCE,C25076,1,
+AC board,R18,0R,Resistor_SMD:R_0402_1005Metric,0402WGF0000TCE,C17168,1,
+AC board,R19,100R,Resistor_SMD:R_0402_1005Metric,0402WGF1000TCE,C25076,1,
+AC board,R20,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,R21,53.6k,Resistor_SMD:R_0402_1005Metric,0402WGF5362TCE,C53398,1,
+AC board,R22,100k,Resistor_SMD:R_0402_1005Metric,0402WGF1003TCE,C25741,1,
+AC board,R23,330k,Resistor_SMD:R_0402_1005Metric,0402WGF3303TCE,C25778,1,
+AC board,R24,120k,Resistor_SMD:R_0402_1005Metric,0402WGF1203TCE,C25750,1,
+AC board,R25,100k,Resistor_SMD:R_0402_1005Metric,0402WGF1003TCE,C25741,1,
+AC board,R26,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,R27,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,Trip delay resistor
+AC board,R28,22k,Resistor_SMD:R_0603_1608Metric,0603WAF2202T5E,C31850,1,
+AC board,R29,22k,Resistor_SMD:R_0603_1608Metric,0603WAF2202T5E,C31850,1,
+AC board,R30,4.7k,Resistor_SMD:R_0402_1005Metric,0402WGF4701TCE,C25900,1,
+AC board,R31,4.7k,Resistor_SMD:R_0402_1005Metric,0402WGF4701TCE,C25900,1,
+AC board,R32,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,Sense RC filter
+AC board,R37,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,R38,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,R39,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,R40,330,Resistor_SMD:R_0402_1005Metric,0402WGF3300TCE,C25104,1,
+AC board,R41,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,R42,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+AC board,RV1,07D241K (150VAC),Varistor:RV_Disc_D7mm_W3.5mm_P5mm,07D241K,C317758,1,LCSC-listed through-hole MOV. Hand-solder.
+AC board,U1,ME6211C33M5G-N,Package_TO_SOT_SMD:SOT-23-5,ME6211C33M5G-N,C82942,1,
+AC board,U3,MOC3063SR2M,Package_DIP:SMDIP-6_W9.53mm_Clearance8mm,MOC3063SR2M,C13411,1,
+AC board,U4,BL0942,Package_SO:SSOP-10_3.9x4.9mm_P1.00mm,BL0942,C2837510,1,
+AC board,U5,INA181A2IDBVR,dhsd_v3_ac:SOT-23-6_INA181,INA181A2IDBVR,C2058784,1,
+AC board,U6,LMV331IDBVR,Package_TO_SOT_SMD:SOT-23-5,LMV331IDBVR,C34731,1,
+AC board,U7,CA-IS3742CLW,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,CA-IS3742CLW,C41784140,1,Reinforced 2+2 digital isolation
+AC board,U8,AP63205WU-7,Package_TO_SOT_SMD:TSOT-23-6,AP63205WU-7,C2071056,1,
+AC board,U9,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,TLV62569DBVR,C141836,1,
+AC board,U10,SY6280AAC,Package_TO_SOT_SMD:SOT-23-5,SY6280AAC,C55136,1,
+AC board,U11,SY6280AAC,Package_TO_SOT_SMD:SOT-23-5,SY6280AAC,C55136,1,
+AC board,U12,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,C2687116,1,UMW USB ESD array
+AC board,U13,LMV331IDBVR,Package_TO_SOT_SMD:SOT-23-5,LMV331IDBVR,C34731,1,
+AC board,U14,SN74LVC1G74DCTR,Package_SO:SSOP-8_2.95x2.8mm_P0.65mm,SN74LVC1G74DCTR,C840104,1,
+AC board,U15,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,SN74LVC1G08DBVR,C7666,1,
+AC board,U16,APX803L20-31SA-7,Package_TO_SOT_SMD:SOT-23,APX803L20-31SA-7,C2067896,1,
+AC board,U17,"74LVC1G17GV,125",Package_TO_SOT_SMD:SOT-23-5,"74LVC1G17GV,125",C6076,1,Trip delay Schmitt buffer
+AC board,PCB,Bare PCB,,,,1,"133 x 88 mm, 2-layer 2 oz, top-side assembly only. J3 right edge, J4 bottom edge, 5.0 mm load path after placement approval."
+USB MCU board,C1,10uF,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+USB MCU board,C2,22uF,Capacitor_SMD:C_0805_2012Metric,CGA0805X5R226M250MT,C6119899,1,
+USB MCU board,C3,10uF,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+USB MCU board,C4,10uF,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+USB MCU board,C5,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C6,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C7,10uF,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+USB MCU board,C8,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C9,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C10,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C11,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C12,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C13,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C14,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C15,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C16,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C17,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C18,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C19,10uF,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+USB MCU board,C20,22pF,Capacitor_SMD:C_0402_1005Metric,0402CG220J500NT,C1555,1,
+USB MCU board,C21,22pF,Capacitor_SMD:C_0402_1005Metric,0402CG220J500NT,C1555,1,
+USB MCU board,C22,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C23,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C24,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C25,10uF,Capacitor_SMD:C_0603_1608Metric,CL10A106MA8NRNC,C96446,1,
+USB MCU board,C26,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C27,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C28,4.7uF,Capacitor_SMD:C_0402_1005Metric,CL05A475MP5NRNC,C23733,1,
+USB MCU board,C29,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C30,4.7uF,Capacitor_SMD:C_0402_1005Metric,CL05A475MP5NRNC,C23733,1,
+USB MCU board,C31,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C32,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C37,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C38,22uF,Capacitor_SMD:C_0805_2012Metric,CGA0805X5R226M250MT,C6119899,1,
+USB MCU board,C39,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C40,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C41,1uF,Capacitor_SMD:C_0402_1005Metric,CL05A105KA5NQNC,C52923,1,
+USB MCU board,C42,100nF,Capacitor_SMD:C_0402_1005Metric,CL05B104KB54PNC,C307331,1,
+USB MCU board,C43,150uF / 10V,Capacitor_SMD:CP_Elec_6.3x5.8,EEEFK1A151P,C264054,1,"Shared J10 VBUS bulk, after U20"
+USB MCU board,C44,100nF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB104,C14663,1,USB data mux bypass
+USB MCU board,C45,1uF,Capacitor_SMD:C_0603_1608Metric,CL10A105KB8NNNC,C15849,1,Printer input bypass
+USB MCU board,C46,1uF,Capacitor_SMD:C_0603_1608Metric,CL10A105KB8NNNC,C15849,1,Power mux VIN1 bypass
+USB MCU board,C47,1uF,Capacitor_SMD:C_0603_1608Metric,CL10A105KB8NNNC,C15849,1,Power mux VIN2 bypass
+USB MCU board,C48,1uF,Capacitor_SMD:C_0603_1608Metric,CL10A105KB8NNNC,C15849,1,Load-switch VIN bypass
+USB MCU board,C49,4.7nF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB472,C106218,1,Load-switch CT
+USB MCU board,C50,1uF,Capacitor_SMD:C_0603_1608Metric,CL10A105KB8NNNC,C15849,1,Auxiliary LDO input
+USB MCU board,C51,1uF,Capacitor_SMD:C_0603_1608Metric,CL10A105KB8NNNC,C15849,1,Auxiliary LDO output
+USB MCU board,C52,100nF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB104,C14663,1,Detect buffer bypass
+USB MCU board,C53,100nF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB104,C14663,1,Printer VBUS detect filter
+USB MCU board,C54,100nF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB104,C14663,1,Reset timer bypass
+USB MCU board,C55,4.7uF,Capacitor_SMD:C_0805_2012Metric,CL21B475KAFNNNE,C98195,1,Reset timer capacitor
+USB MCU board,C56,100nF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB104,C14663,1,Blanking logic bypass
+USB MCU board,C57,100nF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB104,C14663,1,Owner select delay
+USB MCU board,C58,100nF,Capacitor_SMD:C_0603_1608Metric,CC0603KRX7R9BB104,C14663,1,Owner select buffer bypass
+USB MCU board,D1,PMEG4030ER,Diode_SMD:Nexperia_CFP3_SOD-123W,"PMEG4030ER,115",C389355,1,
+USB MCU board,D2,"BAV70,215",Package_TO_SOT_SMD:SOT-23,"BAV70,215",C2501,1,Common cathode; auxiliary control supply only
+USB MCU board,J1,44428-1005,dhsd:Molex_MicroFit_BMI_44428-1005_2x05,44428-1005,,1,"Off-LCSC Molex male 10-pin right-angle Micro-Fit BMI. Source separately and hand-solder at the left edge. Direct mates with AC J3; pins 1–9 active, pin 10 reserved."
+USB MCU board,J2,HR911105A,Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal,HR911105A,C12074,1,
+USB MCU board,J3,CAM,dhsd:TE_1-84953-5_1x15-1MP_P1.0mm_Horizontal_Edge,1-84953-5,C5164008,1,"TE, 15-way top contact"
+USB MCU board,J5,FAN,dhsd:X2510WV-04-N0SN_1x04_P2.54mm_Vertical,X2510WV-04-N0SN,C843333,1,
+USB MCU board,J6,SERVO,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,PZ254V-11-03P,C2937625,1,
+USB MCU board,J7,AUX,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,PZ254V-11-04P,C492403,1,
+USB MCU board,J8,UART0,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,PZ254V-11-04P,C492403,1,
+USB MCU board,J9,TYPE-C-31-M-12,dhsd:USB_C_HRO_TYPE-C-31-M-12_Edge,TYPE-C-31-M-12,C165948,1,
+USB MCU board,J10,USB-246-BRW,dhsd:USB_A_XUNPU_USB-246-BRW_Vertical,USB-246-BRW,C720532,1,Vertical top-entry; XUNPU component-side land pattern
+USB MCU board,J11,AM90,dhsd:USB_A_SHOU_HAN_AM90_Horizontal,AM90,C404965,1,USB-A male; SHOU HAN AM90 Rev A/0 land pattern
+USB MCU board,L1,2.2uH,dhsd:L_TDK_SPM4012-LR,SPM4012T-2R2M-LR,C695601,1,
+USB MCU board,LED1,RED,LED_SMD:LED_0603_1608Metric,KT-0603R,C2286,1,
+USB MCU board,LED2,GREEN,LED_SMD:LED_0603_1608Metric,KT-0603G,C12624,1,
+USB MCU board,LED3,WS2812B-2020,dhsd:WS2812B-2020-V6,WS2812B-2020-V6,C52917434,1,
+USB MCU board,LED4,WS2812B-2020,dhsd:WS2812B-2020-V6,WS2812B-2020-V6,C52917434,1,
+USB MCU board,LED5,WS2812B-2020,dhsd:WS2812B-2020-V6,WS2812B-2020-V6,C52917434,1,
+USB MCU board,LED6,WS2812B-2020,dhsd:WS2812B-2020-V6,WS2812B-2020-V6,C52917434,1,
+USB MCU board,Q1,AO3400A,Package_TO_SOT_SMD:SOT-23,AO3400A,C20917,1,
+USB MCU board,Q2,AO3400A,Package_TO_SOT_SMD:SOT-23,AO3400A,C20917,1,Active discharge independent of selected VBUS
+USB MCU board,R1,330k,Resistor_SMD:R_0402_1005Metric,0402WGF3303TCE,C25778,1,
+USB MCU board,R2,120k,Resistor_SMD:R_0402_1005Metric,0402WGF1203TCE,C25750,1,
+USB MCU board,R3,100k,Resistor_SMD:R_0402_1005Metric,0402WGF1003TCE,C25741,1,
+USB MCU board,R6,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+USB MCU board,R12,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R13,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R15,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R16,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R17,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R18,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+USB MCU board,R19,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+USB MCU board,R20,100,Resistor_SMD:R_0402_1005Metric,0402WGF1000TCE,C25076,1,
+USB MCU board,R21,100,Resistor_SMD:R_0402_1005Metric,0402WGF1000TCE,C25076,1,
+USB MCU board,R22,100k,Resistor_SMD:R_0402_1005Metric,0402WGF1003TCE,C25741,1,
+USB MCU board,R23,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R24,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R25,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+USB MCU board,R26,1k,Resistor_SMD:R_0402_1005Metric,0402WGF1001TCE,C11702,1,
+USB MCU board,R27,33,Resistor_SMD:R_0402_1005Metric,0402WGF330JTCE,C25105,1,
+USB MCU board,R28,33,Resistor_SMD:R_0402_1005Metric,0402WGF330JTCE,C25105,1,
+USB MCU board,R29,33,Resistor_SMD:R_0402_1005Metric,0402WGF330JTCE,C25105,1,
+USB MCU board,R30,33,Resistor_SMD:R_0402_1005Metric,0402WGF330JTCE,C25105,1,
+USB MCU board,R31,4.7k,Resistor_SMD:R_0402_1005Metric,0402WGF4701TCE,C25900,1,
+USB MCU board,R32,4.7k,Resistor_SMD:R_0402_1005Metric,0402WGF4701TCE,C25900,1,
+USB MCU board,R33,4.7k,Resistor_SMD:R_0402_1005Metric,0402WGF4701TCE,C25900,1,
+USB MCU board,R34,4.7k,Resistor_SMD:R_0402_1005Metric,0402WGF4701TCE,C25900,1,
+USB MCU board,R35,6.19k,Resistor_SMD:R_0402_1005Metric,0402WGF6191TCE,C25914,1,
+USB MCU board,R36,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R37,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R38,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R39,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R40,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R41,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R42,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R43,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R44,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R47,5.1k,Resistor_SMD:R_0402_1005Metric,0402WGF5101TCE,C25905,1,
+USB MCU board,R48,5.1k,Resistor_SMD:R_0402_1005Metric,0402WGF5101TCE,C25905,1,
+USB MCU board,R49,22,Resistor_SMD:R_0402_1005Metric,0402WGF220JTCE,C25092,1,
+USB MCU board,R50,22,Resistor_SMD:R_0402_1005Metric,0402WGF220JTCE,C25092,1,
+USB MCU board,R51,31.6k,Resistor_SMD:R_0402_1005Metric,0402WGF3162TCE,C11463,1,
+USB MCU board,R52,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R53,47k,Resistor_SMD:R_0402_1005Metric,0402WGF4702TCE,C25792,1,
+USB MCU board,R54,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R55,47k,Resistor_SMD:R_0402_1005Metric,0402WGF4702TCE,C25792,1,
+USB MCU board,R56,10k,Resistor_SMD:R_0402_1005Metric,0402WGF1002TCE,C25744,1,
+USB MCU board,R57,100k,Resistor_SMD:R_0402_1005Metric,0402WGF1003TCE,C25741,1,
+USB MCU board,R58,46.4k,Resistor_SMD:R_0603_1608Metric,CQ03WAF4642T5E,C50670247,1,1% current-limit resistor
+USB MCU board,R59,46.4k,Resistor_SMD:R_0603_1608Metric,RT0603BRD0746K4L,C861420,1,"Printer current limit, 0.1%"
+USB MCU board,R60,10k,Resistor_SMD:R_0603_1608Metric,0603WAF1002T5E,C25804,1,Default printer
+USB MCU board,R61,10k,Resistor_SMD:R_0603_1608Metric,0603WAF1002T5E,C25804,1,Enable data and VBUS by default
+USB MCU board,R62,10k,Resistor_SMD:R_0603_1608Metric,0603WAF1002T5E,C25804,1,VBUS detect upper leg
+USB MCU board,R63,15k,Resistor_SMD:R_0603_1608Metric,0603WAF1502T5E,C22809,1,VBUS detect lower leg
+USB MCU board,R64,10k,Resistor_SMD:R_0603_1608Metric,0603WAF1002T5E,C25804,1,Pre-switch bleed during source handover
+USB MCU board,R65,220,Resistor_SMD:R_0805_2012Metric,RC0805JR-7W220RL,C163392,1,"VBUS discharge, 1/4 W"
+USB MCU board,R66,180k,Resistor_SMD:R_0603_1608Metric,RC0603FR-07180KL,C123419,1,"Reset timer resistance, 1%"
+USB MCU board,R67,1k,Resistor_SMD:R_0603_1608Metric,0603WAF1001T5E,C21190,1,Owner select delay
+USB MCU board,R68,100k,Resistor_SMD:R_0603_1608Metric,0603WAF1003T5E,C25803,1,Default load switch off if USB auxiliary power is absent
+USB MCU board,SW1,SW,dhsd:SW_3x2,1TS015A-2400-0600-CT,C256107,1,
+USB MCU board,SW2,SW,dhsd:SW_3x2,1TS015A-2400-0600-CT,C256107,1,
+USB MCU board,SW3,SW,dhsd:SW_3x2,1TS015A-2400-0600-CT,C256107,1,
+USB MCU board,SW4,SW,dhsd:SW_3x2,1TS015A-2400-0600-CT,C256107,1,
+USB MCU board,SW5,SW,dhsd:SW_3x2,1TS015A-2400-0600-CT,C256107,1,
+USB MCU board,U1,ESP32-P4-Core,dhsd:ESP32-P4-Core,ESP32-P4-Core,,1,Exact Waveshare module catalog code unconfirmed
+USB MCU board,U2,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,TLV62569DBVR,C141836,1,
+USB MCU board,U6,KLM8G1GETF-B041,dhsd:KLM8G1GETF-B041,KLM8G1GETF-B041,C499918,1,Samsung 8 GB eMMC 5.1
+USB MCU board,U7,IP101GRI,Package_DFN_QFN:QFN-32-1EP_4x4mm_P0.4mm_EP2.65x2.65mm,IP101GRI,C910373,1,
+USB MCU board,U8,74AHCT1G125,Package_TO_SOT_SMD:SOT-23-5,SN74AHCT1G125DBVR,C7484,1,
+USB MCU board,U12,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,USBLC6-2SC6,C2687116,1,UMW USB ESD array
+USB MCU board,U13,TPS2121RUXR,Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm,TPS2121RUXR,C485916,1,
+USB MCU board,U14,TPD2EUSB30DRTR,Package_TO_SOT_SMD:Texas_DRT-3,TPD2EUSB30DRTR,C97502,1,0.7 pF typical per line
+USB MCU board,U15,TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,TPS2553DBVR,C55266,1,Current limit for AC source into U19
+USB MCU board,U16,TS3USB221RSER,Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm,TS3USB221RSER,C130085,1,1.0 GHz typical; TI RSE0010A
+USB MCU board,U17,TPD2EUSB30ADRTR,Package_TO_SOT_SMD:Texas_DRT-3,TPD2EUSB30ADRTR,C94934,1,0.7 pF typical per data line
+USB MCU board,U18,TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,TPS2553DBVR,C55266,1,Printer source current limit
+USB MCU board,U19,TPS2116DRLR,Package_TO_SOT_SMD:SOT-583-8,TPS2116DRLR,C3235557,1,Manual mode; reverse current blocking
+USB MCU board,U20,TPS22918DBVR,Package_TO_SOT_SMD:SOT-23-6,TPS22918DBVR,C131941,1,"Active-high, slew-limited stick power"
+USB MCU board,U21,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,TLV75533PDBVR,C404027,1,Powered by system or printer
+USB MCU board,U22,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G17DCKR,C10425,1,Schmitt VBUS detect with Ioff
+USB MCU board,U23,SN74LVC1G123DCUR,dhsd:Texas_DCU0008A_VSSOP-8,SN74LVC1G123DCUR,C352969,1,Falling-edge reset handover holdoff
+USB MCU board,U24,SN74LVC2G02DCUR,dhsd:Texas_DCU0008A_VSSOP-8,SN74LVC2G02DCUR,C133589,1,"NOR plus inverter interlocks data, VBUS and discharge"
+USB MCU board,U25,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G17DCKR,C10425,1,Delays select so reset blanking starts first
+USB MCU board,Y1,25MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,X322525MOB4SI,C9006,1,
+USB MCU board,PCB,Bare PCB,,,,1,"70 x 88 mm, 4-layer, top-side assembly only. J1 left edge, flush direct mate to AC over the 88 mm edge."

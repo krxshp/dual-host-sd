@@ -1,5 +1,7 @@
 # Dual-Host SD: every revision and how Krish reviewed it
 
+These notes record earlier board revisions chronologically. [Current AC placement and direct-mate pinout](AC_NO_MCU.md).
+
 Compiled 12 Dec 2026 (America/Toronto). Covers Dual-Host SD hardware v1, v2, v2.1 and every v3 revision through the single-sided run, plus the enclosures and the LCSC stock check.
 
 ## Sources and limits (read first)
