@@ -3581,10 +3581,10 @@
 				(name "NC" (effects (font (size 1.27 1.27))))
 				(number "7" (effects (font (size 1.27 1.27))))
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 17.78 1.27 0)
 				(length 2.54)
-				(name "LED" (effects (font (size 1.27 1.27))))
+				(name "CHS_GND" (effects (font (size 1.27 1.27))))
 				(number "8" (effects (font (size 1.27 1.27))))
 			)
 			(pin no_connect line

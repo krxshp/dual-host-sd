@@ -435,10 +435,6 @@
       },
       {
         "netclass": "Mains_L",
-        "pattern": "unconnected-(K1-Pad4)"
-      },
-      {
-        "netclass": "Mains_L",
         "pattern": "unconnected-(U3-NC-Pad5)"
       },
       {

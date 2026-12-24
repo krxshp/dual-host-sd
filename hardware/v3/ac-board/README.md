@@ -14,7 +14,7 @@ KiCad 10 project for the Dual-Host SD v3 AC / mains board. 120 V North America o
 ## Board physical & safety specs
 
 - **Stackup:** 2-layer, 2 oz (0.070 mm) copper, 1.6 mm FR4.
-- The 120 V AC board is at placement review. After approval, route the fuse, relay, triac and outlet load path, including high-current line and neutral, at 5.0 mm on 2 oz copper, 25% wider than 4.0 mm. Retain the ≥6 mm mains-to-SELV isolation barrier and slots.
+- The routed 120 V board uses 5 mm load traces on 2 oz copper and an external 15 A Class CC fuse holder. Keep the assembly de-energized pending the [release checks](../../../FINAL_CHECKS.md).
 - **Ground domains:**
   - `GND_MAINS` (HLK-2M05 / BL0942 / trip logic) is single-point Kelvin-bonded to `AC_N` at the 1 mOhm shunt (`NT1`) and sits at **hazardous live mains potential**.
   - `GND_SELV` (IRM-20-12 secondary, 5 V and 3.3 V bucks, SY6280 switches, J3 Micro-Fit BMI, USB-C 5 V out) is separated by a reinforced isolation barrier (>=6.0 mm clearance/creepage plus routed 2.0 mm PCB isolation slots). Never bond `GND_SELV` to `GND_MAINS`, `AC_N`, or `PE`.
@@ -23,7 +23,7 @@ KiCad 10 project for the Dual-Host SD v3 AC / mains board. 120 V North America o
 ## Files in this folder
 
 - `ac-board.kicad_sch` — Complete v3 AC board schematic (0 ERC errors, 0 warnings).
-- `ac-board.kicad_pcb` — 133 × 88 mm two-layer 2 oz placement review PCB with top-side assembly.
+- `ac-board.kicad_pcb` — 133 × 88 mm two-layer 2 oz routed review PCB with top-side assembly.
 - `ac-board.kicad_pro` & `ac-board.kicad_dru` — Project settings, net classes, and 120 VAC PD2 / reinforced isolation DRC rules.
 - `lib/dhsd_v3_ac.kicad_sym` & `lib/dhsd_v3_ac.pretty/` — Local symbol and footprint libraries (registered via `sym-lib-table` and `fp-lib-table`).
 - `renders/` — Exported schematic PDF/SVG, front/back PCB SVG/PDF plots, and top/bottom 3D PNG renders.
@@ -31,5 +31,5 @@ KiCad 10 project for the Dual-Host SD v3 AC / mains board. 120 V North America o
 ## Load and protection ratings (Bambu Lab H2D / H2C)
 
 - Design load: H2D rated 1320 W at 110 V (https://bambulab.com/en-us/h2d/tech-specs), H2C rated 1250 W at 110 V (https://bambulab.com/en-us/h2c/specs). Scaled resistively that is about 13.1 A at 120 V and 13.75 A at 126 V.
-- F1 Bel 0679L9200-05 20 A 125 V fast (50 A AC interrupting rating). K1 Hongfa HF115F/005-1HS3 16 A. Q1 BTA24-600BWRG 25 A insulated tab flat, tab-down on the 32 × 18 mm HS1 placement envelope. The production heatsink part and thermal fit remain open. J1 C20 20 A inlet with 14 AWG harness. J2 outlet stays NEMA 5-15R 15 A.
+- F1 requires an external rejection holder and an Eaton LP-CC-15 15 A fuse. K1 Hongfa HF115F/005-1HS3 16 A. Q1 BTA24-600BWRG 25 A insulated tab flat, tab-down on the 32 × 18 mm HS1 placement envelope. The production heatsink part and thermal fit remain open. J1 C20 20 A inlet with 14 AWG harness. J2 outlet stays NEMA 5-15R 15 A.
 - Trip: 24.0 A peak window with a 1 kOhm / 100 nF sense filter and a 10 kOhm / 2.2 uF trip delay through U17 74LVC1G17. Trip math in [docs/AC_NO_MCU.md](../../../docs/AC_NO_MCU.md).

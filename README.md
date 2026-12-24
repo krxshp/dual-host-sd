@@ -1,4 +1,7 @@
 # dual-host-sd
+
+**v3 engineering review** · [Boards](hardware/v3/README.md) · [Electrical results and release holds](FINAL_CHECKS.md). Do not energize the AC assembly. The overview below covers earlier hardware.
+
 Dual host SD card PCB designed to be controlled by RP2040 MCU over ethernet to accurately control 3D printer automation. This specific version is used in a 3D printing farm consisting of Bambu A1 Minis.
 
 <img src="v2/PCB%20Layout.png" alt="PCB Layout" width="400">

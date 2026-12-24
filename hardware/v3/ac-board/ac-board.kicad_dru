@@ -9,21 +9,25 @@
 (rule "Mains_L_to_N"
   (condition "A.NetClass == 'Mains_L' && B.NetClass == 'Mains_N'")
   (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm))
 )
 
 (rule "Mains_L_to_PE"
   (condition "A.NetClass == 'Mains_L' && B.NetClass == 'Mains_PE'")
   (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm))
 )
 
 (rule "Mains_N_to_PE"
   (condition "A.NetClass == 'Mains_N' && B.NetClass == 'Mains_PE'")
   (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm))
 )
 
 (rule "Mains_L_to_Logic"
-  (condition "A.NetClass == 'Mains_L' && B.NetClass == 'Mains_Logic' && A.Reference != 'R2'")
+  (condition "A.NetClass == 'Mains_L' && B.NetClass == 'Mains_Logic'")
   (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm))
 )
 
 (rule "Mains_L_Same_Phase_Switch"
@@ -55,4 +59,28 @@
 (rule "Triac_Drive_Width"
   (condition "A.Type == 'Track' && (A.NetName == '/OPTO_MT2' || A.NetName == '/TRIAC_GATE')")
   (constraint track_width (opt 0.4mm))
+)
+
+(rule "Mains_Logic_to_PE"
+  (condition "A.NetClass == 'Mains_Logic' && B.NetClass == 'Mains_PE'")
+  (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm))
+)
+
+(rule "Open_path_AC_L_IN"
+  (condition "(A.NetName == '/AC_L_IN') && (B.NetName == '/AC_L_FUSED' || B.NetName == '/AC_L_RELAY' || B.NetName == '/TRIAC_GATE' || B.NetName == '/OUTLET_L' || B.NetName == '/OPTO_MT2')")
+  (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm))
+)
+
+(rule "Open_path_AC_L_FUSED"
+  (condition "(A.NetName == '/AC_L_FUSED') && (B.NetName == '/AC_L_RELAY' || B.NetName == '/TRIAC_GATE' || B.NetName == '/OUTLET_L' || B.NetName == '/OPTO_MT2')")
+  (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm))
+)
+
+(rule "Open_path_AC_L_RELAY"
+  (condition "(A.NetName == '/AC_L_RELAY' || A.NetName == '/TRIAC_GATE') && (B.NetName == '/OUTLET_L' || B.NetName == '/OPTO_MT2')")
+  (constraint clearance (min 2.5mm))
+  (constraint creepage (min 2.5mm))
 )

@@ -10,7 +10,7 @@
 		(rev "0.1")
 		(company "Krish Patel")
 		(comment 1 "120 VAC North America only (PD2). Mains creepage >=2.5mm; Mains-SELV >=6.0mm copper clearance.")
-		(comment 2 "Triac (BTA16-600BRG) + series backup relay (SRD-05VDC-SL-C). Normally open, OFF at power-up.")
+		(comment 2 "Triac (BTA24-600BWRG) + series backup relay (HF115F/005-1HS3). Normally open, OFF at power-up.")
 		(comment 3 "Hardware current trip clears the outlet latch. OUTLET_REQ must rise again to re-arm.")
 		(comment 4 "Ground domains: GND_MAINS (tied to AC_N at shunt Kelvin node, LIVE!) vs GND_SELV (isolated). Never bond!")
 	)
@@ -787,7 +787,7 @@
 				)
 				(embedded_fonts no)
 			)
-		(symbol "Relay:SANYOU_SRD_Form_C"
+		(symbol "dhsd_v3_ac:HF115F_1HS3"
 				(exclude_from_sim no)
 				(in_bom yes)
 				(on_board yes)
@@ -804,7 +804,7 @@
 						(justify left)
 					)
 				)
-				(property "Value" "SANYOU_SRD_Form_C"
+				(property "Value" "HF115F_1HS3"
 					(at 11.43 1.27 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -815,7 +815,7 @@
 						(justify left)
 					)
 				)
-				(property "Footprint" "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C"
+				(property "Footprint" "dhsd_v3_ac:Relay_SPST_Hongfa_HF115F-1HS3"
 					(at 11.43 -1.27 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -827,7 +827,7 @@
 						(justify left)
 					)
 				)
-				(property "Datasheet" "http://www.sanyourelay.ca/public/products/pdf/SRD.pdf"
+				(property "Datasheet" "https://www.hongfa.com/pdf/HF115F.pdf"
 					(at 0 0 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -838,7 +838,7 @@
 						)
 					)
 				)
-				(property "Description" "Sanyo SRD relay, Single Pole Miniature Power Relay,"
+				(property "Description" "Hongfa 16 A Form A, double terminals"
 					(at 0 0 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -849,7 +849,7 @@
 						)
 					)
 				)
-				(property "ki_keywords" "Single Pole Relay SPDT"
+				(property "ki_keywords" "Single Pole Relay SPST NO"
 					(at 0 0 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -860,7 +860,7 @@
 						)
 					)
 				)
-				(property "ki_fp_filters" "Relay*SPDT*SANYOU*SRD*Series*Form*C*"
+				(property "ki_fp_filters" "Relay*SPST*Hongfa*HF115F*"
 					(at 0 0 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -871,7 +871,7 @@
 						)
 					)
 				)
-				(symbol "SANYOU_SRD_Form_C_0_0"
+				(symbol "HF115F_1HS3_0_0"
 					(polyline
 						(pts
 							(xy 7.62 5.08) (xy 7.62 2.54) (xy 6.985 3.175) (xy 7.62 3.81)
@@ -885,7 +885,7 @@
 						)
 					)
 				)
-				(symbol "SANYOU_SRD_Form_C_0_1"
+				(symbol "HF115F_1HS3_0_1"
 					(rectangle
 						(start -10.16 5.08)
 						(end 10.16 -5.08)
@@ -1029,19 +1029,7 @@
 						)
 					)
 				)
-				(symbol "SANYOU_SRD_Form_C_1_1"
-					(polyline
-						(pts
-							(xy 2.54 3.81) (xy 3.175 3.175) (xy 2.54 2.54) (xy 2.54 5.08)
-						)
-						(stroke
-							(width 0)
-							(type default)
-						)
-						(fill
-							(type outline)
-						)
-					)
+				(symbol "HF115F_1HS3_1_1"
 					(pin passive line
 						(at 5.08 -7.62 90)
 						(length 2.54)
@@ -1089,24 +1077,6 @@
 							)
 						)
 						(number "3"
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-					)
-					(pin passive line
-						(at 2.54 7.62 270)
-						(length 2.54)
-						(name ""
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-						(number "4"
 							(effects
 								(font
 									(size 1.27 1.27)
@@ -8479,19 +8449,18 @@
 	(text "3. MAINS-SIDE POWER (HLK-2M05 + 3.3V LDO) & HARDWARE TRIP LATCH AND ENABLE" (exclude_from_sim no) (at 22.86 264.16 0) (effects (font (size 2.032 2.032) (bold yes)) (justify left top)) (uuid "a007b501-bb27-471d-9068-5d661f0af2ec"))
 	(text "REINFORCED ISOLATION BARRIER\n(>=6.0 mm creepage / >=4.0 mm clearance or slot)\nLEFT: MAINS DOMAIN (LIVE!)\nRIGHT: SELV DOMAIN (ISOLATED)" (exclude_from_sim no) (at 271.78 22.86 0) (effects (font (size 1.524 1.524) (bold yes)) (justify left top)) (uuid "04e792e2-72a4-4eb2-80b5-76e6d0d9d4fc"))
 	(text "4. SELV POWER RAILS (+12V FUSED, +5V BUCK, +3.3V BUCK)" (exclude_from_sim no) (at 347.98 22.86 0) (effects (font (size 2.032 2.032) (bold yes)) (justify left top)) (uuid "b2d89846-f1d8-4c1d-9780-6ff4d75a6f66"))
-	(text "5. SELV LOAD SWITCHES, 9-PIN MCU LINK & USB-C 5V OUT" (exclude_from_sim no) (at 347.98 203.2 0) (effects (font (size 2.032 2.032) (bold yes)) (justify left top)) (uuid "7b899694-82b5-45a7-9fb7-417361ac96e6"))
+	(text "5. SELV LOAD SWITCHES, 10-PIN MCU LINK & USB-C 5V OUT" (exclude_from_sim no) (at 347.98 203.2 0) (effects (font (size 2.032 2.032) (bold yes)) (justify left top)) (uuid "7b899694-82b5-45a7-9fb7-417361ac96e6"))
 	(text "6. SAFETY RULES, GROUND DOMAINS & MECHANICALS" (exclude_from_sim no) (at 347.98 332.74 0) (effects (font (size 2.032 2.032) (bold yes)) (justify left top)) (uuid "30c794b9-77b7-47c9-bc1a-3007a648e927"))
 	(text "Note: F1 (0451010.MRL) is fast-acting; evaluate 0453 slow-blow for printer inrush.\nR9||R10 (~165R) BOM 0402: upgrade to 1206 pulse-rated on rev 0.2 if surge testing requires." (exclude_from_sim no) (at 22.86 114.3 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ff6a536e-8a04-48e7-9c94-b0f2b0cdba3d"))
 	(text "STAR GROUND: Single-point Kelvin bond\nAC_N <-> GND_MAINS at R1 supply pad." (exclude_from_sim no) (at 25.4 182.88 0) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "0da7d742-9d54-4c10-9ec5-a1e59f24e25c"))
 	(text "CAUTION: J1 LIVE MAINS!" (exclude_from_sim no) (at 231.14 383.54 0) (effects (font (size 1.27 1.27) (bold yes)) (justify left top)) (uuid "9a1b31eb-0b8d-4612-a2c5-c5c305254392"))
-	(text "120 VAC NORTH AMERICA ONLY (POLLUTION DEGREE 2) - PCB SPACING & SAFETY RULES:\n- Mains domain (AC_L_IN, AC_L_FUSED, AC_L_RELAY, OUTLET_L, AC_N, OUTLET_N, PE):\n  Minimum 2.5 mm creepage and clearance between L-N, L-PE, N-PE, and across open switch.\n- Reinforced isolation barrier (MAINS domain <-> SELV domain):\n  Minimum 6.0 mm copper clearance. Keep routed PCB isolation slots.\n  Only IRM-20-12 (PS1) and CA-IS3742CLW (U7) cross the barrier. No copper under barrier.\n- GND_MAINS is referenced to AC_N at R1 Kelvin tie (NT1): TREAT AS LIVE MAINS!\n  NEVER bond GND_SELV to GND_MAINS, AC_N, or PE.\n- Outlet switch: BTA16-600BRG triac in series with SRD-05VDC-SL-C backup relay (NO contact).\n  Normally open, OFF at power-up. The hardware latch gates K1 and Q1 together.\n- Continuous load flows through triac Q1: leave edge clearance for a real heatsink (HS1 TBD).\n- Panel-mounted J1 and J2 connect to their PCB harness terminations." (exclude_from_sim no) (at 408.94 340.36 0) (effects (font (size 1.397 1.397)) (justify left top)) (uuid "42b1d47e-578d-4c2d-874f-10e80590c5a4"))
+	(text "120 VAC NORTH AMERICA ONLY (POLLUTION DEGREE 2) - PCB SPACING & SAFETY RULES:\n- Mains domain (AC_L_IN, AC_L_FUSED, AC_L_RELAY, OUTLET_L, AC_N, OUTLET_N, PE):\n  Minimum 2.5 mm creepage and clearance between L-N, L-PE, N-PE, and across open switch.\n- Reinforced isolation barrier (MAINS domain <-> SELV domain):\n  Minimum 6.0 mm copper clearance. Keep routed PCB isolation slots.\n  Only IRM-20-12 (PS1) and CA-IS3742CLW (U7) cross the barrier. No copper under barrier.\n- GND_MAINS is referenced to AC_N at R1 Kelvin tie (NT1): TREAT AS LIVE MAINS!\n  NEVER bond GND_SELV to GND_MAINS, AC_N, or PE.\n- Outlet switch: BTA24-600BWRG triac in series with HF115F/005-1HS3 backup relay (NO contact).\n  Normally open, OFF at power-up. The hardware latch gates K1 and Q1 together.\n- Continuous load flows through triac Q1: leave edge clearance for a real heatsink (HS1 TBD).\n- Panel-mounted J1 and J2 connect to their PCB harness terminations." (exclude_from_sim no) (at 408.94 340.36 0) (effects (font (size 1.397 1.397)) (justify left top)) (uuid "42b1d47e-578d-4c2d-874f-10e80590c5a4"))
 	(junction (at 81.28 53.34) (diameter 0) (color 0 0 0 0) (uuid "fa3edab8-ad77-44b5-b0bc-0f78997a034f"))
 	(junction (at 99.06 53.34) (diameter 0) (color 0 0 0 0) (uuid "7d3d6428-d024-4c92-972d-b25bd28aabc4"))
 	(junction (at 81.28 73.66) (diameter 0) (color 0 0 0 0) (uuid "c17af445-ce10-496a-8feb-9ea4fbbc4608"))
 	(junction (at 99.06 73.66) (diameter 0) (color 0 0 0 0) (uuid "3f262209-87fc-47b8-aac6-b8d9b9890e13"))
 	(junction (at 104.14 104.14) (diameter 0) (color 0 0 0 0) (uuid "20ec213b-2a20-44cb-b583-87ed623ec14a"))
 	(junction (at 91.44 208.28) (diameter 0) (color 0 0 0 0) (uuid "28266828-4179-4d13-9fc0-6b7b2a857116"))
-	(no_connect (at 139.7 55.88) (uuid "01f3a760-1507-4718-a41a-7a4b57f2290f"))
 	(no_connect (at 177.8 96.52) (uuid "64571a7f-8f00-4f60-a10d-4acae9f7d3af"))
 	(no_connect (at 187.96 96.52) (uuid "d2685f5f-9d8f-4c0a-9d09-7921f86a51c4"))
 	(no_connect (at 53.34 335.28) (uuid "c9d6c1d9-de19-4a83-a2f4-94c2b8a57fe9"))
@@ -8971,11 +8940,11 @@
 		(fields_autoplaced yes)
 		(uuid "86791f5b-6a4b-48b9-9602-b45aa086bfd4")
 		(property "Reference" "F1" (at 60.96 49.53 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "0679L9200-05 (20A 125V)" (at 60.96 57.15 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "dhsd_v3_ac:Fuse_2410_Littelfuse_0451" (at 60.96 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "https://www.belfuse.com/resources/datasheets/circuitprotection/ds-cp-0679l-series.pdf" (at 60.96 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C3164946" (at 60.96 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "0679L9200-05" (at 60.96 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "LP-CC-15 (15A Class CC)" (at 60.96 57.15 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "dhsd_v3_ac:Fuse_Class_CC_Harness_P8mm" (at 60.96 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.eaton.com/us/en-us/skuPage.LP-CC-15.html" (at 60.96 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "" (at 60.96 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "LP-CC-15" (at 60.96 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "636f1665-c7bd-485f-8a72-139810e4921d"))
 		(pin "2" (uuid "11fd3029-0a79-4316-916a-92dfd293a4ce"))
 		(instances
@@ -9090,7 +9059,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Relay:SANYOU_SRD_Form_C")
+		(lib_id "dhsd_v3_ac:HF115F_1HS3")
 		(at 137.16 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9108,7 +9077,6 @@
 		(pin "1" (uuid "434f8085-c79b-4957-8b7d-087654b6c907"))
 		(pin "2" (uuid "ae494a70-a6a2-40e6-9f22-2265a218d4da"))
 		(pin "3" (uuid "be522ef6-06eb-408c-86b1-5d814d0c9d70"))
-		(pin "4" (uuid "732a8a70-d48c-4fdb-bf79-8d1941dd9f36"))
 		(pin "5" (uuid "55eef2ab-782e-4145-9f23-08550379ac55"))
 		(instances
 			(project "ac-board"
@@ -9242,8 +9210,8 @@
 		(property "Reference" "Q1" (at 200.66 50.8 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "BTA24-600BWRG" (at 200.66 53.34 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "dhsd_v3_ac:TO-220-3_Horizontal_TabDown_Heatsink" (at 195.58 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/bta24.pdf" (at 195.58 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C916866" (at 195.58 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/btb24.pdf" (at 195.58 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C83957" (at 195.58 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "BTA24-600BWRG" (at 195.58 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "312f3b30-fbfb-4a19-ae2f-34a42345e599"))
 		(pin "2" (uuid "41aa64ca-2272-49ce-b124-d90f9073cce4"))
@@ -9541,10 +9509,10 @@
 		(uuid "548d63e7-6b69-4434-9c4a-a85b633f6ef2")
 		(property "Reference" "R2" (at 30.48 204.47 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "470k" (at 30.48 212.09 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 30.48 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric" (at 30.48 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 30.48 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C17997" (at 30.48 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "1206W4F4703T5E" (at 30.48 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C2758872" (at 30.48 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "HP122WF4703T4E" (at 30.48 208.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "3869c621-8efe-482a-ad34-356a57a1e13e"))
 		(pin "2" (uuid "d1714222-77f9-467b-9ac8-d661200f4f5b"))
 		(instances
@@ -10845,11 +10813,11 @@
 		(fields_autoplaced yes)
 		(uuid "c69e87e7-653b-4d36-82a1-e7f12a5280bc")
 		(property "Reference" "R30" (at 407.67 247.65 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "4.7k" (at 407.67 250.19 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "5.1k" (at 407.67 250.19 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 403.86 248.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 403.86 248.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C25900" (at 403.86 248.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "0402WGF4701TCE" (at 403.86 248.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C25905" (at 403.86 248.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "0402WGF5101TCE" (at 403.86 248.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "03fe6c9e-bc6b-4f15-9e0c-b4a5cfcf1e7d"))
 		(pin "2" (uuid "5090a214-717f-4a84-8e59-ae8d1ec507e5"))
 		(instances
@@ -10983,11 +10951,11 @@
 		(fields_autoplaced yes)
 		(uuid "c3bdce62-4b60-4a26-ab1c-0646e1275401")
 		(property "Reference" "R31" (at 407.67 306.07 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "4.7k" (at 407.67 308.61 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "12k" (at 407.67 308.61 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 403.86 307.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 403.86 307.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C25900" (at 403.86 307.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "0402WGF4701TCE" (at 403.86 307.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C25752" (at 403.86 307.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "0402WGF1202TCE" (at 403.86 307.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "c5eab367-24d2-412f-9950-39bd07f8097b"))
 		(pin "2" (uuid "b04507d0-b080-42b2-919b-e75bb7a8dfe0"))
 		(instances
@@ -11140,11 +11108,11 @@
 		(fields_autoplaced yes)
 		(uuid "0e1ee4de-09ff-469f-8821-9cec2b9e09af")
 		(property "Reference" "R28" (at 468.63 285.75 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "22k" (at 468.63 288.29 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "56k" (at 468.63 288.29 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 464.82 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 464.82 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C31850" (at 464.82 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "0603WAF2202T5E" (at 464.82 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C23206" (at 464.82 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "0603WAF5602T5E" (at 464.82 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "e3a13c55-3afe-46e2-8823-6198339cef11"))
 		(pin "2" (uuid "06f186b4-df19-4a42-88ad-351c5a32fe4a"))
 		(instances
@@ -11167,11 +11135,11 @@
 		(fields_autoplaced yes)
 		(uuid "5287d96e-2fdf-4d1f-8632-b3d1bdc7287e")
 		(property "Reference" "R29" (at 481.33 285.75 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "22k" (at 481.33 288.29 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "56k" (at 481.33 288.29 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 477.52 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 477.52 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C31850" (at 477.52 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "0603WAF2202T5E" (at 477.52 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C23206" (at 477.52 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "0603WAF5602T5E" (at 477.52 287.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d507303a-d835-4c5d-9073-114aee67b2cb"))
 		(pin "2" (uuid "8b013c98-184f-458e-a3d7-ea31b841a5f9"))
 		(instances

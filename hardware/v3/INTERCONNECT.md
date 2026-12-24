@@ -10,7 +10,7 @@ Use the manufacturer’s **component-side** PCB drawings when assigning pad numb
 |---:|---|---|---|
 | 1 | SELV ground | Common | Ground return |
 | 2 | Fused +12 V | AC to MCU | 0.75 A nominal PTC hold current. Available only from the AC board. |
-| 3 | Current-limited +5 V | AC to MCU | Approximately 1.45 A nominal current limit. Feeds the priority input of the MCU power mux. |
+| 3 | Current-limited +5 V | AC to MCU | Approximately 1.33 A nominal current limit. Feeds the priority input of the MCU power mux. |
 | 4 | UART_AC_TX | AC to MCU | BL0942 TX through isolator U7. MCU GPIO10 (AC_UART_RX). |
 | 5 | UART_AC_RX | MCU to AC | MCU GPIO11 (AC_UART_TX) through U7 to BL0942 RX. |
 | 6 | OUTLET_REQ | MCU to AC | Active high, 3.3 V logic, MCU GPIO9. 10 kΩ pull-down on the AC side. Clocks and gates the hardware trip latch; no supervisor MCU. |
@@ -19,10 +19,10 @@ Use the manufacturer’s **component-side** PCB drawings when assigning pad numb
 | 9 | SELV ground | Common | Ground return |
 | 10 | Reserved | — | Open on both boards |
 
-Line, neutral and protective earth stay on the 120 V AC board. The relay isolates the outlet contacts from its SELV coil. The two rail loads share the AC power supply budget. The MCU power mux blocks reverse current into the connector when the MCU runs from USB-C.
+Line, neutral and protective earth stay on the 120 V AC board. The relay coil and its driver are mains-referenced. U7 isolates the logic link and PS1 supplies SELV. The two rail loads share the AC power supply budget. The MCU power mux blocks reverse current into the connector when the MCU runs from USB-C.
 
 Both mating edges measure **88.00 mm**. The MCU left edge aligns with the AC right edge at X = **133.00 mm** in the assembly frame. Top and bottom edges and the 66.00 mm connector centerlines agree at **0.00 mm offset**. The assembled PCB outline is **203.00 × 88.00 mm**. The nominal J3/J1 pin 1 setbacks are 5.59 mm and 15.19 mm. The body datums span the Molex 24.40 mm fully mated dimension. [Verified pad coordinates](../../docs/AC_NO_MCU.md#direct-mate-coordinate-check) [Molex mated drawing, section 8.2](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/443/44300/PS-44300-001-001.pdf#page=22)
 
-The 120 V AC board is at placement review. After approval, route the fuse, relay, triac and outlet load path, including high-current line and neutral, at 5.0 mm on 2 oz copper, 25% wider than 4.0 mm. Retain the ≥6 mm mains-to-SELV isolation barrier and slots.
+The routed 120 V board uses 5 mm load traces on 2 oz copper and an external 15 A Class CC fuse holder. Keep the assembly de-energized pending the [release checks](../../FINAL_CHECKS.md).
 
 Source the Qualtek 745W-15/08 C20 inlet, the low-profile TO-220 heatsink for Q1, and both Molex connectors off-LCSC. Source the HCTL DB-F-M NEMA 5-15R outlet separately as hand-wired panel hardware. C2885804 is its LCSC catalog reference. See the AC BOM for the other hand-soldered parts and mounting hardware.

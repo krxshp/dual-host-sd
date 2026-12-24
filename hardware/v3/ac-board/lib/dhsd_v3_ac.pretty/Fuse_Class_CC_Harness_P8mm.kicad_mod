@@ -1,0 +1,7 @@
+(footprint "Fuse_Class_CC_Harness_P8mm" (version 20241229) (generator "pcbnew") (layer "F.Cu") (descr "Top-entry wire lands to separate Class CC rejection holder. Install LP-CC-15 in series.")
+(attr through_hole exclude_from_pos_files)
+ (fp_rect (start -6.5 -2.5) (end 6.5 2.5) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+ (fp_text user "15A FUSE" (at 0 -3.6 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+ (pad "1" thru_hole rect (at -4 0) (size 4 4) (drill 2.2) (layers "*.Cu" "*.Mask") )
+ (pad "2" thru_hole circle (at 4 0) (size 4 4) (drill 2.2) (layers "*.Cu" "*.Mask") )
+)

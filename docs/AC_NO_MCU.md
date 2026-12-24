@@ -110,12 +110,12 @@ Bambu publishes no inrush figure. Forum reports of 1400–1650 W at 120 V are un
 - The APX803 output is open-drain, so it shares OC_DLY without fighting U17.
 
 **Ratings.**
-- F1 20 A 125 V fast (Bel 0679L9200-05). Its AC interrupting rating is 50 A, so a larger fault relies on the branch breaker.
+- F1 is an Eaton LP-CC-15 in an external Class CC rejection holder, connected to the two harness lands.
 - K1 16 A HF115F/005-1HS3.
-- Q1 BTA24-600BWRG, 25 A, insulated tab, dissipates an estimated 13.6 W at 13.75 A. The earlier 2.6 K/W sizing used the vertical Boyd/Aavid 530002B02500G. This placement restores the compact reference’s 32 × 18 mm low-profile envelope and formed TO-220 model, with the tab down. Production heatsink selection, enclosure fit and thermal performance remain open.
+- Q1 BTA24-600BWRG, 25 A, insulated tab, dissipates an estimated 13.6 W at 13.75 A. The earlier 2.6 K/W sizing used the vertical Boyd/Aavid 530002B02500G. This placement restores the compact reference’s 32 × 18 mm low-profile envelope and a staggered lead pattern, with the tab down. Production heatsink selection, enclosure fit and thermal performance remain open.
 - J1 C20 20 A inlet with 14 AWG harness and cord. J2 outlet stays 15 A NEMA 5-15R.
-- The 120 V AC board is at placement review. After approval, route the fuse, relay, triac and outlet load path, including high-current line and neutral, at 5.0 mm on 2 oz copper, 25% wider than 4.0 mm. Retain the ≥6 mm mains-to-SELV isolation barrier and slots.
-- Loads between about 15 and 17 A RMS are left to the house breaker and the 20 A fuse. Bench testing of inrush and trip timing is still outstanding.
+- The routed 120 V board uses 5 mm load traces on 2 oz copper and an external 15 A Class CC fuse holder. Keep the assembly de-energized pending the [release checks](../FINAL_CHECKS.md).
+- F1 and the branch protection need fault coordination. The peak trip cannot enforce a 15 A RMS limit.
 
 ## Direct-mate coordinate check
 
@@ -136,11 +136,11 @@ The fully mated rear-housing datums are at assembly X = 120.96 and 145.36 mm, 24
 | 9 | (124.41, 63.00) | (18.19, 63.00) | 151.19 | 0.00 | `/GND_SELV` | `GND` |
 | 10 | (124.41, 60.00) | (18.19, 60.00) | 151.19 | 0.00 | NC (reserved) | NC (reserved) |
 
-Pin 8 is now a third SELV return on both schematics and PCBs. It requires a connection in each board’s routing pass. Pin 10 is physically present and electrically open in both schematics.
+Pin 8 is now a third SELV return on both schematics and PCBs. It is routed on all three PCBs. Pin 10 is physically present and electrically open in both schematics.
 
-## Placement verification
+## Historical placement verification before routing
 
-KiCad 10.0.4 reported AC ERC **0 errors and 0 warnings**. AC DRC reported **248 total errors**, all unconnected items, and **0 warnings**. The placement, courtyard, clearance, creepage, board-edge, silkscreen and footprint checks reported zero violations. Schematic parity reported zero issues. The AC PCB contains zero tracks, vias or zones. The AC and MCU PCBs have zero bottom-side footprints.
+For the current results see [the final review](../FINAL_CHECKS.md). Before routing, KiCad 10.0.4 reported AC ERC **0 errors and 0 warnings**. AC DRC reported **248 total errors**, all unconnected items, and **0 warnings**. The placement, courtyard, clearance, creepage, board-edge, silkscreen and footprint checks reported zero violations. Schematic parity reported zero issues. The AC PCB contains zero tracks, vias or zones. The AC and MCU PCBs have zero bottom-side footprints.
 
 H1–H4 are at (5.00, 5.00), (128.00, 5.00), (5.00, 83.00) and (128.00, 83.00) mm. Their Ø3.2 mm bores have 3.40 mm of nominal clearance to the nearest board edges. The two isolation slots span X = 90.50–92.50 mm at Y = 36.00–50.00 and 66.00–82.00 mm. Bottom-edge J4 and its CC, ESD and bypass cluster clear H4 and its courtyard. U7 pin 10 at (96.15, 61.175) mm is 1.92 mm center-to-center from C36 pad 1 at (98.07, 61.175) mm.
 

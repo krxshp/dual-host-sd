@@ -2,15 +2,15 @@
 
 KiCad 10 project for the Dual-Host SD v3 MCU board. The board runs from the AC board’s SELV 5 V rail or USB-C VBUS. The schematic, footprints, PCB and [component BOM](BOM.csv) are in this folder.
 
-Use the checked-in KiCad files for placement review. `gen_board.py` and `route_board.py` describe an earlier revision and are useful in scratch copies. The WS2812B-2020 lands come from `v2.1/easyeda-json/`.
+Review the routed KiCad files and the [release holds](../../../FINAL_CHECKS.md). `gen_board.py` and `route_board.py` describe an earlier revision and are useful in scratch copies. The WS2812B-2020 lands come from `v2.1/easyeda-json/`.
 
 ## Board
 
 The four-layer PCB has a 70.00 × 88.00 mm rectangular outline. Components occupy the top side. The servo, GPIO, fan and UART headers stand vertically along the top edge. The upright USB-A storage receptacle and USB-C programming receptacle face right. The RJ45, camera and USB-A male printer plug face outward along the bottom edge. [Placement and sourcing](../../../RESULT_USBMUX.md)
 
-The 133 × 88 mm AC board mates flush to the 70 × 88 mm MCU board along their 88 mm edges. The right-angle 10-pin Molex Micro-Fit BMI 44764-1003 female receptacle at right-edge AC J3 directly mates with the 44428-1005 male header at left-edge MCU J1. Pins 1–9 are active, with SELV returns on 1, 8 and 9, and pin 10 is reserved and open. AC USB-C J4 faces outward along the bottom edge. Both boards have zero bottom-side components. The MCU PCB routes the three isolated AC signals.
+The 133 × 88 mm AC board mates flush to the 70 × 88 mm MCU board along their 88 mm edges. The right-angle 10-pin Molex Micro-Fit BMI 44764-1003 female receptacle at right-edge AC J3 directly mates with the 44428-1005 male header at left-edge MCU J1. Pins 1–9 are active, with SELV returns on 1, 8 and 9, and pin 10 is reserved and open. AC USB-C J4 faces outward along the bottom edge. Both boards have zero bottom-side components. All four isolated signals are routed.
 
-The 120 V AC board is at placement review. After approval, route the fuse, relay, triac and outlet load path, including high-current line and neutral, at 5.0 mm on 2 oz copper, 25% wider than 4.0 mm. Retain the ≥6 mm mains-to-SELV isolation barrier and slots.
+The routed 120 V board uses 5 mm load traces on 2 oz copper and an external 15 A Class CC fuse holder. Keep the assembly de-energized pending the [release checks](../../../FINAL_CHECKS.md).
 
 Source the Qualtek 745W-15/08 C20 inlet, the low-profile TO-220 heatsink for Q1, and both Molex connectors off-LCSC. Source the HCTL DB-F-M NEMA 5-15R outlet separately as hand-wired panel hardware. C2885804 is its LCSC catalog reference. See the AC BOM for the other hand-soldered parts and mounting hardware. [Current interconnect](../INTERCONNECT.md)
 
@@ -31,7 +31,7 @@ Use 4800 baud, 8N1 and the native BL0942 protocol. Program 60 Hz mode and select
 
 J1 brings current-limited 5 V and fused 12 V from the AC board. The TPS2121 selects between J1’s 5 V and USB-C VBUS with priority for the AC source. A TLV62569 makes one 3.3 V rail from 5 V (330 kΩ + 120 kΩ over 100 kΩ, so 0.6 V × 5.5 = 3.3 V). The ESP32-P4-Core and its VBAT pin use that rail.
 
-The 12 V blower supply is available with the AC board. J9 exposes native USB Serial/JTAG for programming, debug and serial data. J10 uses the AC board's 5 V rail through a TPS2553DBVR current-limited switch. A 150 µF capacitor buffers VBUS at the host port. The MCU can run and be programmed from USB-C alone. USB-A storage power requires the AC board.
+The 12 V blower supply is available with the AC board. J9 exposes native USB Serial/JTAG for programming, debug and serial data. J10 receives the selected host supply through U15 or U18, U19 and U20. A 150 µF capacitor buffers VBUS at the host port. The MCU can run and be programmed from USB-C alone. MCU ownership of storage requires AC-derived 5 V. The printer can supply the drive independently.
 
 ## Parts chosen at schematic time
 
@@ -83,7 +83,7 @@ Ethernet is RMII group 2, so the buttons on GPIO32 and the LED on GPIO33 stay pu
 
 ## Shared USB storage
 
-J10 takes a normal USB flash drive. Connect J11 to the printer?s USB-A host through a USB-A female-to-male extension. J11 takes VBUS in and switches the drive?s D+/D? pair through U16. The printer is the default owner. See the [firmware timing and pin-level net table](../../../RESULT_USBMUX.md#firmware-handoff).
+J10 takes a normal USB flash drive. Connect J11 to the printer’s USB-A host through a USB-A female-to-male extension. J11 takes VBUS in and switches the drive’s D+/D− pair through U16. The printer is the default owner. See the [firmware timing and pin-level net table](../../../RESULT_USBMUX.md#firmware-handoff).
 
 ## Camera connector
 
